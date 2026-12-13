@@ -160,10 +160,34 @@ export function initDesktop() {
                 <span class="status-item">♡</span>
                 <span class="status-item">⌁</span>
                 <span class="status-item">◒</span>
+                <button
+                    class="widget-restore-toggle"
+                    type="button"
+                    data-widget-restore-toggle
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls="widget-restore-menu">
+                    Widgets
+                </button>
                 <div id="desktop-clock"></div>
             </div>
 
         </header>
+
+        <div
+            class="widget-restore-menu"
+            id="widget-restore-menu"
+            data-widget-restore-menu
+            role="group"
+            aria-label="Restore closed widgets"
+            hidden>
+            <p class="widget-restore-heading">CLOSED WIDGETS</p>
+            <div
+                class="widget-restore-list"
+                data-widget-restore-list
+                aria-live="polite">
+            </div>
+        </div>
 
 
         <!-- DESKTOP AREA -->

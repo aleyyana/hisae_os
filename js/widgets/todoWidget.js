@@ -13,23 +13,23 @@ const STORAGE_KEY = "hisae-todo-list";
 
 const defaultTasks = [
     {
-        id: "homework",
-        text: "always do ur homework!!",
+        id: "videos",
+        text: "dont' forget to edit ur videos",
         completed: false
     },
     {
-        id: "focus",
-        text: "stay focused & determined !!",
+        id: "cat",
+        text: "buy cat food",
         completed: false
     },
     {
         id: "water",
-        text: "remember to drink water <3",
+        text: "remember to drink water ♡",
         completed: false
     },
     {
         id: "selfcare",
-        text: "take a little time for yourself ♡",
+        text: "prepare your next stream",
         completed: false
     }
 ];

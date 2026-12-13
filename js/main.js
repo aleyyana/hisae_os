@@ -44,6 +44,10 @@ function initHisaeOS() {
 
 }
 
+import { getWidgetEngine } from "./widgets/widgetEngine.js";
+
+window.widgetEngine = getWidgetEngine;
+
 
 /* =========================================
    START SYSTEM

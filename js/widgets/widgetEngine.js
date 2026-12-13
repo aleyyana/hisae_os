@@ -69,6 +69,8 @@ export class WidgetEngine {
             () => this.handlePointerUp()
         );
 
+        this.initRestoreMenu();
+
         Object.keys(widgetRegistry).forEach(id => {
 
             const saved = this.settings[id];
@@ -81,6 +83,82 @@ export class WidgetEngine {
 
     }
 
+    initRestoreMenu() {
+
+        const toggle = document.querySelector("[data-widget-restore-toggle]");
+        const menu = document.querySelector("[data-widget-restore-menu]");
+        const list = menu?.querySelector("[data-widget-restore-list]");
+
+        if (!toggle || !menu || !list) return;
+
+        const closeMenu = () => {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        };
+
+        const renderMenu = () => {
+            list.replaceChildren();
+
+            const removedWidgets = this.getRemovedWidgets();
+
+            if (!removedWidgets.length) {
+                const emptyState = document.createElement("p");
+                emptyState.className = "widget-restore-empty";
+                emptyState.textContent = "All widgets are already visible.";
+                list.appendChild(emptyState);
+                return;
+            }
+
+            removedWidgets.forEach(id => {
+                const button = document.createElement("button");
+                const name = widgetRegistry[id].name;
+
+                button.type = "button";
+                button.className = "widget-restore-item";
+                button.dataset.restoreWidget = id;
+                button.textContent = name;
+                button.setAttribute("aria-label", `Restore ${name} widget`);
+
+                list.appendChild(button);
+            });
+        };
+
+        toggle.addEventListener("click", event => {
+            event.stopPropagation();
+
+            if (!menu.hidden) {
+                closeMenu();
+                return;
+            }
+
+            renderMenu();
+            menu.hidden = false;
+            toggle.setAttribute("aria-expanded", "true");
+        });
+
+        menu.addEventListener("click", event => {
+            const button = event.target.closest("[data-restore-widget]");
+
+            if (!button) return;
+
+            this.restoreWidget(button.dataset.restoreWidget);
+            closeMenu();
+        });
+
+        document.addEventListener("click", event => {
+            if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key !== "Escape" || menu.hidden) return;
+
+            closeMenu();
+            toggle.focus();
+        });
+
+    }
 
 
 /* =====================================
@@ -131,9 +209,9 @@ addWidget(id) {
 
 
 
-    /* =====================================
-       REMOVE WIDGET
-    ===================================== */
+   /* =====================================
+   REMOVE WIDGET
+===================================== */
 
     removeWidget(id) {
 
@@ -141,10 +219,11 @@ addWidget(id) {
 
         if (!widget) return;
 
-        widget.cleanup?.();
+        if (typeof widget.cleanup === "function") {
+            widget.cleanup();
+        }
 
         widget.element.remove();
-
         this.widgets.delete(id);
 
         this.settings[id] = {
@@ -153,28 +232,53 @@ addWidget(id) {
         };
 
         this.saveSettings();
-
     }
 
 
+   /* =====================================
+   RESTORE WIDGET
+===================================== */
+
+    restoreWidget(id) {
+
+        if (!widgetRegistry[id]) return;
+
+        if (this.widgets.has(id)) return;
+
+        this.settings[id] = {
+            ...this.settings[id],
+            visible: true
+        };
+
+        this.addWidget(id);
+
+        this.saveSettings();
+    }
+
     /* =====================================
-       RESTORE WIDGETS
+        GET REMOVED WIDGETS
     ===================================== */
 
-    restoreWidgets() {
+    getRemovedWidgets() {
 
-        Object.keys(widgetRegistry).forEach(id => {
-            this.addWidget(id);
+        return Object.keys(widgetRegistry).filter(id => {
+            return this.settings[id]?.visible === false;
         });
 
     }
-
 
     /* =====================================
        DRAG START
     ===================================== */
 
     handlePointerDown(event) {
+
+            // Ignore interactive elements
+        if (
+            event.target.closest(
+                "button, input, textarea, select, [contenteditable='true']"
+            )
+        ) return;
 
         const header = event.target.closest(".widget-header");
 
