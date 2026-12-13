@@ -1,0 +1,54 @@
+
+/* =========================================
+   HISAE OS
+   Main Entry Point
+   Version 1.0
+========================================= */
+
+// CSS
+import "../css/themes.css";
+import "../css/main.css";
+import "../css/desktop.css";
+import "../css/windows.css";
+import "../css/widgets.css";
+
+// CORE
+import { initDesktop } from "./core/desktop.js";
+import { initWindowManager } from "./core/windowManager.js";
+import { initWidgetEngine } from "./widgets/widgetEngine.js";
+
+// COMPONENTS
+import { initClock } from "./components/clock.js";
+
+
+/* =========================================
+   SYSTEM INITIALIZATION
+========================================= */
+
+function initHisaeOS() {
+
+    console.log("♡ Hisae OS is starting...");
+
+    // 1. Core
+    initDesktop();
+
+        // 2. Window Manager
+    initWindowManager();
+
+    initWidgetEngine();
+
+    // 3Components
+    initClock();
+
+    console.log("♡ Hisae OS successfully initialized!");
+
+}
+
+
+/* =========================================
+   START SYSTEM
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    initHisaeOS();
+});

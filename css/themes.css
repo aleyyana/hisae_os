@@ -1,0 +1,153 @@
+
+/* =========================================
+   HISAE OS — VELVET ARCHIVE THEME
+========================================= */
+
+:root {
+
+    /* =====================================
+       CORE PALETTE
+    ===================================== */
+
+    --obsidian-maroon: #1A0D0E;
+    --velvet-crimson: #45171B;
+    --deep-garnet: #733438;
+    --dusty-rosewood: #A16462;
+    --champagne-glow: #D5BCB5;
+
+
+    /* =====================================
+       EXTENDED PALETTE
+    ===================================== */
+
+    --black-cherry: #100809;
+    --wine-shadow: #2D1014;
+    --rose-taupe: #B88783;
+    --antique-blush: #E5D2CC;
+    --warm-ivory: #F4EAE4;
+
+
+    /* =====================================
+       BACKGROUNDS
+    ===================================== */
+
+    --color-background: var(--obsidian-maroon);
+    --color-background-secondary: var(--wine-shadow);
+
+    --color-surface: var(--velvet-crimson);
+    --color-surface-hover: var(--deep-garnet);
+
+    --color-surface-light: var(--champagne-glow);
+
+
+    /* =====================================
+       TEXT
+    ===================================== */
+
+    --color-text: var(--warm-ivory);
+    --color-text-secondary: var(--champagne-glow);
+    --color-text-muted: var(--rose-taupe);
+
+    --color-text-dark: var(--obsidian-maroon);
+
+
+    /* =====================================
+       ACCENTS
+    ===================================== */
+
+    --color-primary: var(--deep-garnet);
+    --color-secondary: var(--dusty-rosewood);
+    --color-accent: var(--champagne-glow);
+
+    --color-highlight: var(--rose-taupe);
+
+
+    /* =====================================
+       GLASS EFFECTS
+    ===================================== */
+
+    --glass-bg: rgba(69, 23, 27, 0.88);
+    --glass-bg-light: rgba(213, 188, 181, 0.12);
+
+    --glass-border: rgba(213, 188, 181, 0.18);
+
+    --glass-blur: blur(24px);
+
+
+    /* =====================================
+       WINDOWS
+    ===================================== */
+
+    --window-bg: #F4EAE4;
+    --window-titlebar: #E5D2CC;
+    --window-border: rgba(69, 23, 27, 0.18);
+
+    --window-text: #45171B;
+
+    --window-radius: 12px;
+
+    --window-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.38);
+
+
+    /* =====================================
+       DOCK
+    ===================================== */
+
+    --dock-bg: rgba(26, 13, 14, 0.82);
+    --dock-border: rgba(213, 188, 181, 0.2);
+
+    --dock-radius: 22px;
+
+
+    /* =====================================
+       SPACING
+    ===================================== */
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+
+    /* =====================================
+       TYPOGRAPHY
+    ===================================== */
+
+    --font-main: "DM Sans", sans-serif;
+    --font-display: "Cormorant Garamond", serif;
+
+
+    /* =====================================
+       RADIUS
+    ===================================== */
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+
+    /* =====================================
+       SHADOWS
+    ===================================== */
+
+    --shadow-soft:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    --shadow-strong:
+        0 20px 60px rgba(0, 0, 0, 0.4);
+
+
+    /* =====================================
+       Z-INDEX
+    ===================================== */
+
+    --z-desktop: 1;
+    --z-windows: 10;
+    --z-dock: 100;
+    --z-menubar: 200;
+    --z-modal: 500;
+
+}
