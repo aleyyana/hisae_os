@@ -95,6 +95,44 @@ export const appRegistry = {
     maximizable: true
     },
 
-    
+    discord: {
+    id: "discord",
+    name: "Discord",
+    icon: "discord",
+    width: 1200,
+    height: 760,
+    minWidth: 900,
+    minHeight: 600,
+    resizable: true,
+    minimizable: true,
+    maximizable: true
+    },
+
+    trash: {
+    id: "trash",
+    name: "Trash",
+    icon: "trash",
+    width: 800,
+    height: 500,
+    minWidth: 600,
+    minHeight: 400,
+    resizable: true,
+    minimizable: true,
+    maximizable: true
+    },
+
+    safari: {
+        id: "safari",
+        name: "Safari",
+        icon: "safari",
+        width: 1200,
+        height: 780,
+        minWidth: 850,
+        minHeight: 580,
+        resizable: true,
+        minimizable: true,
+        maximizable: true
+    },
+
 
 };

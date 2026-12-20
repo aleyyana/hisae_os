@@ -12,6 +12,9 @@ import { renderCalendar } from "../apps/calendar/calendar.js";
 import { renderNotes } from "../apps/notes/notes.js";
 import { renderMessages } from "../apps/messages/messages.js";
 import { renderMail } from "../apps/mail/mail.js";
+import { renderDiscord } from "../apps/discord/discord.js";
+import { renderTrash } from "../components/trash/trash.js";
+import { renderSafari } from "../apps/safari/safari.js";
 
 class WindowManager {
 
@@ -43,6 +46,9 @@ renderApp(appId, container) {
         notes: renderNotes,
         messages: renderMessages,
         mail: renderMail,
+        discord: renderDiscord,
+        trash: renderTrash,
+        safari: renderSafari,
     };
 
     const renderer = renderers[appId];

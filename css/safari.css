@@ -1,0 +1,1056 @@
+
+.safari-app {
+    --sf-bg: #f7f3ef;
+    --sf-panel: #fffdfb;
+    --sf-border: #e8ded8;
+    --sf-text: #49363a;
+    --sf-muted: #a18d89;
+    --sf-burgundy: #80515b;
+    --sf-rose: #ead9d7;
+    --sf-champagne: #c5a77e;
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--sf-bg);
+    color: var(--sf-text);
+    font-family: inherit;
+}
+
+/* TABS */
+
+.safari-tabbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 7px 14px 0;
+    background: #eee6e0;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.safari-window-dots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.safari-window-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c98d88;
+}
+
+.safari-window-dots span:nth-child(2) {
+    background: #d7b77d;
+}
+
+.safari-window-dots span:nth-child(3) {
+    background: #91a58a;
+}
+
+.safari-tabs {
+    display: flex;
+    align-self: stretch;
+    align-items: end;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.safari-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+    max-width: 210px;
+    height: 35px;
+    padding: 0 10px;
+    border-radius: 8px 8px 0 0;
+    background: rgba(255,255,255,.35);
+    color: var(--sf-muted);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.safari-tab.active {
+    background: var(--sf-panel);
+    color: var(--sf-text);
+}
+
+.safari-tab-favicon {
+    color: var(--sf-burgundy);
+    font-size: 14px;
+}
+
+.safari-tab-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.safari-tab-close,
+.safari-new-tab {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sf-muted);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.safari-tab-close:hover,
+.safari-new-tab:hover {
+    background: var(--sf-rose);
+    color: var(--sf-burgundy);
+}
+
+.safari-new-tab {
+    flex-shrink: 0;
+    margin-bottom: 5px;
+    font-size: 19px;
+}
+
+/* TOOLBAR */
+
+.safari-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 56px;
+    padding: 8px 20px;
+    background: var(--sf-panel);
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.safari-navigation,
+.safari-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.safari-navigation button,
+.safari-toolbar-actions button {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sf-text);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.safari-navigation button:hover,
+.safari-toolbar-actions button:hover {
+    background: var(--sf-rose);
+    color: var(--sf-burgundy);
+}
+
+.safari-navigation button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.safari-address-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    max-width: 650px;
+    height: 34px;
+    margin: 0 auto;
+    padding: 0 11px;
+    border: 1px solid var(--sf-border);
+    border-radius: 9px;
+    background: #f7f3ef;
+}
+
+.safari-lock {
+    color: var(--sf-muted);
+    font-size: 12px;
+}
+
+.safari-address-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--sf-text);
+    text-align: center;
+    font: inherit;
+    font-size: 10px;
+}
+
+.safari-address-input:focus {
+    text-align: left;
+}
+
+.safari-address-clear {
+    border: 0;
+    background: transparent;
+    color: var(--sf-muted);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* BOOKMARK BAR */
+
+.safari-bookmarks {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 37px;
+    padding: 5px 20px;
+    overflow-x: auto;
+    background: var(--sf-panel);
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.safari-bookmark {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sf-muted);
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.safari-bookmark span {
+    color: var(--sf-champagne);
+}
+
+.safari-bookmark:hover {
+    background: var(--sf-rose);
+    color: var(--sf-burgundy);
+}
+
+/* PAGE AREA */
+
+.safari-page {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--sf-bg);
+}
+
+.safari-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 17px;
+    border-top: 1px solid var(--sf-border);
+    background: var(--sf-panel);
+    color: var(--sf-muted);
+    font-size: 9px;
+}
+
+/* START PAGE */
+
+.safari-start-page {
+    display: grid;
+    place-items: center;
+    min-height: 100%;
+    padding: 45px 25px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(234,217,215,.6), transparent 55%),
+        var(--sf-bg);
+}
+
+.safari-start-content {
+    width: min(660px, 100%);
+    text-align: center;
+}
+
+.safari-start-eyebrow {
+    color: var(--sf-champagne);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.safari-start-content h1,
+.safari-search-results h1 {
+    margin: 15px 0 8px;
+    color: var(--sf-text);
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 5vw, 42px);
+    font-weight: 400;
+}
+
+.safari-start-content > p,
+.safari-search-results > p {
+    margin: 0 0 28px;
+    color: var(--sf-muted);
+    font-size: 12px;
+}
+
+.safari-start-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 510px;
+    height: 47px;
+    margin: 0 auto 43px;
+    padding: 0 17px;
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    background: rgba(255,253,251,.9);
+    box-shadow: 0 8px 25px rgba(73,54,58,.04);
+}
+
+.safari-start-search > span {
+    color: var(--sf-burgundy);
+    font-size: 21px;
+}
+
+.safari-start-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--sf-text);
+    font: inherit;
+    font-size: 11px;
+}
+
+.safari-start-section {
+    margin-bottom: 18px;
+    color: var(--sf-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.safari-favourites {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 17px;
+}
+
+.safari-favourite {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: 85px;
+    padding: 9px 5px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sf-text);
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.safari-favourite:hover {
+    background: rgba(255,255,255,.65);
+}
+
+.safari-favourite-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--sf-border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fffdfb, #ead9d7);
+    color: var(--sf-burgundy);
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.safari-start-footer {
+    margin-top: 55px;
+    color: var(--sf-muted);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.safari-start-footer span {
+    color: var(--sf-burgundy);
+}
+
+/* WEBSITE TEMPLATE */
+
+.safari-webpage {
+    min-height: 100%;
+    padding: 35px clamp(22px, 7vw, 90px);
+    background: #fffdfb;
+}
+
+.safari-site-header {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--sf-border);
+    text-align: center;
+}
+
+.safari-site-brand {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.safari-site-subtitle {
+    margin-top: 7px;
+    color: var(--sf-muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.safari-site-hero {
+    max-width: 750px;
+    margin: 55px auto 42px;
+    text-align: center;
+}
+
+.safari-site-hero > span,
+.safari-article-date {
+    color: var(--sf-champagne);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.safari-site-hero h1 {
+    margin: 15px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.safari-site-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.safari-article {
+    padding: 23px;
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.safari-article h2 {
+    margin: 12px 0;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.safari-article p {
+    color: #806f70;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.safari-article-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #f2e7e4;
+    color: var(--sf-burgundy);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.safari-site-footer {
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid var(--sf-border);
+    color: var(--sf-muted);
+    font-size: 9px;
+    text-align: center;
+}
+
+/* SITE THEMES */
+
+.theme-dark {
+    background: #28232a;
+    color: #f5eae3;
+}
+
+.theme-dark .safari-site-brand,
+.theme-dark .safari-site-hero h1,
+.theme-dark .safari-article h2 {
+    color: #f5eae3;
+}
+
+.theme-dark .safari-article {
+    border-color: #51434a;
+    background: #362d34;
+}
+
+.theme-dark .safari-article p {
+    color: #c2b1ad;
+}
+
+.theme-dark .safari-site-header,
+.theme-dark .safari-site-footer {
+    border-color: #51434a;
+}
+
+.theme-editorial {
+    background: #f0e9e2;
+}
+
+.theme-editorial .safari-site-brand {
+    font-size: 36px;
+    letter-spacing: 5px;
+}
+
+.theme-video .safari-site-hero {
+    padding: 45px 15px;
+    background: #f3e7e3;
+}
+
+.theme-video .safari-site-hero h1 {
+    color: #8c4d58;
+}
+
+.theme-pin .safari-article {
+    box-shadow: 0 8px 22px rgba(73,54,58,.06);
+}
+
+/* SEARCH RESULTS */
+
+.safari-search-results {
+    max-width: 700px;
+    margin: 65px auto;
+    padding: 0 25px;
+}
+
+.safari-search-result {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    background: var(--sf-panel);
+    color: var(--sf-text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.safari-search-result:hover {
+    border-color: var(--sf-champagne);
+    background: #faf4ef;
+}
+
+.safari-result-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--sf-rose);
+    color: var(--sf-burgundy);
+}
+
+.safari-search-result > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.safari-search-result strong {
+    font-size: 11px;
+}
+
+.safari-search-result small {
+    color: var(--sf-muted);
+    font-size: 9px;
+}
+
+.safari-no-results {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background: var(--sf-panel);
+    color: var(--sf-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .safari-toolbar {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .safari-navigation,
+    .safari-toolbar-actions {
+        gap: 2px;
+    }
+
+    .safari-navigation button,
+    .safari-toolbar-actions button {
+        width: 25px;
+    }
+
+    .safari-tab {
+        min-width: 80px;
+    }
+
+    .safari-bookmarks {
+        padding-left: 8px;
+    }
+
+    .safari-start-page {
+        padding: 30px 15px;
+    }
+
+    .safari-favourites {
+        gap: 5px;
+    }
+}
+
+
+/* TWITCH PAGE */
+
+.twitch-page {
+    --tw-bg: #17141e;
+    --tw-panel: #211d2b;
+    --tw-purple: #a970ff;
+    --tw-text: #f5efff;
+    --tw-muted: #aaa0b7;
+
+    min-height: 100%;
+    background: var(--tw-bg);
+    color: var(--tw-text);
+    font-family: Arial, sans-serif;
+}
+
+.twitch-topbar {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 55px;
+    padding: 0 22px;
+    background: #211d2b;
+    font-size: 11px;
+}
+
+.twitch-logo {
+    color: #b98aff;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.twitch-logo span {
+    font-size: 13px;
+}
+
+.twitch-top-search {
+    flex: 1;
+    max-width: 340px;
+    margin-left: auto;
+    padding: 9px 13px;
+    border-radius: 7px;
+    background: #35303f;
+    color: var(--tw-muted);
+}
+
+.twitch-top-avatar,
+.twitch-avatar {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a970ff, #654276);
+    color: white;
+    font-weight: bold;
+}
+
+.twitch-layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    min-height: 100%;
+}
+
+.twitch-following {
+    padding: 22px 13px;
+    background: #211d2b;
+}
+
+.twitch-following h3 {
+    color: var(--tw-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.twitch-sidebar-heading {
+    margin-top: 25px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.twitch-followed {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 10px;
+}
+
+.twitch-followed small {
+    margin-left: auto;
+    color: var(--tw-muted);
+    font-size: 9px;
+}
+
+.twitch-live-dot {
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: #eb525d;
+}
+
+.twitch-main {
+    min-width: 0;
+    padding-bottom: 35px;
+}
+
+.twitch-channel-banner {
+    display: flex;
+    align-items: center;
+    min-height: 145px;
+    padding: 25px 40px;
+    background:
+        radial-gradient(circle at 80% 30%, #76518f 0, transparent 35%),
+        linear-gradient(110deg, #38243f, #241c31 65%, #63456c);
+}
+
+.twitch-banner-content > span {
+    color: #d3b5ff;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.twitch-banner-content h1 {
+    margin: 10px 0 4px;
+    font-family: Georgia, serif;
+    font-size: 31px;
+}
+
+.twitch-banner-content p {
+    margin: 0;
+    color: #d0c0dc;
+    font-size: 11px;
+}
+
+.twitch-channel-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 30px;
+}
+
+.twitch-profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #a970ff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b47bc0, #52385f);
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.twitch-profile-info h2 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.twitch-profile-info p {
+    margin: 6px 0 0;
+    color: var(--tw-muted);
+    font-size: 10px;
+}
+
+.twitch-offline-label {
+    margin-left: auto;
+    color: #c1a8d7;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.twitch-stream-area {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    min-height: 290px;
+    margin: 0 25px;
+    background: #0f0d13;
+}
+
+.twitch-player {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 290px;
+    background:
+        radial-gradient(ellipse at center, #34233d, #17121e 65%);
+}
+
+.twitch-offline-screen {
+    text-align: center;
+}
+
+.twitch-offline-icon {
+    color: #c7a2ff;
+    font-size: 35px;
+}
+
+.twitch-offline-screen h2 {
+    margin: 12px 0 7px;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 22px;
+}
+
+.twitch-offline-screen p {
+    color: #d4c2e0;
+    font-size: 11px;
+}
+
+.twitch-offline-screen small {
+    color: #998aa4;
+    font-size: 9px;
+}
+
+.twitch-player-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    display: flex;
+    gap: 15px;
+    color: #d3b5ff;
+    font-size: 11px;
+}
+
+.twitch-chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #211d2b;
+}
+
+.twitch-chat-header {
+    padding: 16px 12px;
+    border-bottom: 1px solid #393143;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    text-align: center;
+}
+
+.twitch-chat-messages {
+    flex: 1;
+    padding: 12px;
+}
+
+.twitch-chat-messages p {
+    margin: 0 0 13px;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.twitch-chat-messages strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #c9a5ff;
+}
+
+.twitch-chat-messages span {
+    color: #e4dbe9;
+}
+
+.twitch-chat-input {
+    margin: 10px;
+    padding: 11px;
+    border-radius: 7px;
+    background: #35303f;
+    color: #a99db2;
+    font-size: 9px;
+}
+
+.twitch-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px;
+    gap: 25px;
+    margin: 35px 30px;
+}
+
+.twitch-about h2,
+.twitch-schedule h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.twitch-about-main p {
+    max-width: 580px;
+    color: #c0b5ca;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.twitch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 17px;
+}
+
+.twitch-tags span {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #30243c;
+    color: #caa8ff;
+    font-size: 8px;
+    letter-spacing: .5px;
+}
+
+.twitch-about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #211d2b;
+}
+
+.twitch-about-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.twitch-about-stats strong {
+    font-size: 16px;
+}
+
+.twitch-about-stats small {
+    color: var(--tw-muted);
+    font-size: 9px;
+}
+
+.twitch-schedule {
+    margin: 35px 30px;
+}
+
+.twitch-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.twitch-schedule-card {
+    padding: 15px;
+    border: 1px solid #393143;
+    border-radius: 9px;
+    background: #211d2b;
+}
+
+.twitch-schedule-card span {
+    color: #c9a5ff;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.twitch-schedule-card strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.twitch-schedule-card p {
+    color: var(--tw-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+@media (max-width: 850px) {
+    .twitch-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .twitch-following {
+        display: none;
+    }
+
+    .twitch-stream-area {
+        grid-template-columns: 1fr;
+    }
+
+    .twitch-chat {
+        display: none;
+    }
+
+    .twitch-schedule-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .twitch-about {
+        grid-template-columns: 1fr;
+    }
+
+    .twitch-about-stats {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .twitch-channel-banner {
+        padding: 20px;
+    }
+
+    .twitch-banner-content h1 {
+        font-size: 24px;
+    }
+}

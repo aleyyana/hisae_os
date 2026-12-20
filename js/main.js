@@ -19,6 +19,9 @@ import "../css/calendar.css";
 import "../css/notes.css";
 import "../css/messages.css";
 import "../css/mail.css";
+import "../css/discord.css";
+import "../css/trash.css";
+import "../css/safari.css";
 
 // CORE
 import { initDesktop } from "./core/desktop.js";

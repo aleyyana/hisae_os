@@ -187,6 +187,110 @@ const icons = {
         </svg>
     `,
 
+    discord: `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+                <linearGradient id="discord-bg" x1="10" y1="5" x2="90" y2="100">
+                    <stop offset="0%" stop-color="#80515B"/>
+                    <stop offset="100%" stop-color="#3C252E"/>
+                </linearGradient>
+
+                <linearGradient id="discord-symbol" x1="25" y1="25" x2="75" y2="75">
+                    <stop offset="0%" stop-color="#F4E9DC"/>
+                    <stop offset="100%" stop-color="#C5A982"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Background -->
+            <rect x="3" y="3" width="94" height="94" rx="25"
+                fill="url(#discord-bg)"/>
+
+            <rect x="3.75" y="3.75" width="92.5" height="92.5" rx="24.25"
+                stroke="#D8BDA4" stroke-opacity=".35" stroke-width="1.5"/>
+
+            <!-- Discord-inspired symbol -->
+            <path
+                d="M70.5 27.5C65.5 25.2 60.2 23.6 54.7 22.8L53.4 25.4C48.9 24.7 44.3 24.7 39.8 25.4L38.5 22.8C33 23.6 27.7 25.2 22.7 27.5C13.4 41.3 10.9 54.8 12.2 68.1C18.1 72.5 24.8 75.8 31.9 77.8L35.3 72.2C32.9 71.4 30.6 70.3 28.5 68.9C29.1 68.5 29.7 68.1 30.3 67.7C42.8 73.5 57.2 73.5 69.7 67.7C70.3 68.1 70.9 68.5 71.5 68.9C69.4 70.3 67.1 71.4 64.7 72.2L68.1 77.8C75.2 75.8 81.9 72.5 87.8 68.1C89.3 53.1 85.3 39.7 70.5 27.5Z"
+                fill="url(#discord-symbol)"
+                stroke="#F4E9DC"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+            />
+
+            <!-- Eyes -->
+            <ellipse cx="38" cy="50" rx="5" ry="7" fill="#713E47"/>
+            <ellipse cx="62" cy="50" rx="5" ry="7" fill="#713E47"/>
+
+            <!-- Small decorative stars -->
+            <path d="M20 17L22 22L27 24L22 26L20 31L18 26L13 24L18 22Z"
+                fill="#C5A982"/>
+
+            <path d="M80 68L81.5 72L85.5 73.5L81.5 75L80 79L78.5 75L74.5 73.5L78.5 72Z"
+                fill="#C5A982"/>
+
+            <circle cx="78" cy="20" r="2" fill="#E9DDD0"/>
+            <circle cx="23" cy="81" r="2" fill="#E9DDD0"/>
+        </svg>
+    `,
+
+
+    safari: `
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="safari-bg" x1="10" y1="5" x2="90" y2="95">
+                <stop stop-color="#A77B83"/>
+                <stop offset="1" stop-color="#563641"/>
+            </linearGradient>
+            <linearGradient id="safari-compass" x1="30" y1="20" x2="70" y2="80">
+                <stop stop-color="#FFF8EF"/>
+                <stop offset="1" stop-color="#E4D0C0"/>
+            </linearGradient>
+        </defs>
+
+        <rect x="4" y="4" width="92" height="92" rx="25" fill="url(#safari-bg)"/>
+
+        <circle cx="50" cy="50" r="31" fill="url(#safari-compass)"/>
+        <circle cx="50" cy="50" r="25" stroke="#B99A83" stroke-width="1.5"/>
+
+        <path d="M56 34L65 65L44 55L56 34Z" fill="#80515B"/>
+        <path d="M44 55L35 35L56 34L44 55Z" fill="#C68C91"/>
+        <path d="M44 55L35 65L65 65L44 55Z" fill="#D5B99E"/>
+
+        <circle cx="50" cy="50" r="3" fill="#80515B"/>
+        <path d="M50 14V19M50 81V86M14 50H19M81 50H86"
+            stroke="#F7EBDD" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    `,
+
+
+
+    trash: `
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="trash-bg" x1="10" y1="5" x2="90" y2="100">
+                <stop stop-color="#986B73"/>
+                <stop offset="1" stop-color="#49303A"/>
+            </linearGradient>
+            <linearGradient id="trash-bin" x1="30" y1="25" x2="70" y2="85">
+                <stop stop-color="#FFF8EF"/>
+                <stop offset="1" stop-color="#D9C1AD"/>
+            </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="92" height="92" rx="25" fill="url(#trash-bg)"/>
+        <path d="M31 34H69L65 77C64.7 80 62.5 82 59.5 82H40.5C37.5 82 35.3 80 35 77L31 34Z"
+            fill="url(#trash-bin)"/>
+        <path d="M27 29H73M40 23H60L63 29H37L40 23Z"
+            stroke="#FFF8EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M43 43V70M57 43V70"
+            stroke="#80515B" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M50 12C55 12 59 16 59 21"
+            stroke="#E8D4BD" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M67 15L69 19L73 21L69 23L67 27L65 23L61 21L65 19L67 15Z"
+            fill="#F4E4D2"/>
+    </svg>
+    `,
+
+
 
 };
 
@@ -199,6 +303,9 @@ const applications = [
     { id: "notes", name: "Notes" },
     { id: "messages", name: "Messages" },
     { id: "mail", name: "Mail" },
+    { id: "discord", name: "Discord" },
+    { id: "safari", name: "Safari" },
+    { id: "trash", name: "Trash" },
 ];
 
 
