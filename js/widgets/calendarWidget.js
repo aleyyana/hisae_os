@@ -1,6 +1,7 @@
 
-export function createCalendarWidget() {
+import { calendarEvents, calendarCategories } from "../apps/calendar/calendarData.js";
 
+export function createCalendarWidget() {
     const now = new Date();
 
     const year = now.getFullYear();
@@ -23,10 +24,33 @@ export function createCalendarWidget() {
     }
 
     for (let day = 1; day <= daysInMonth; day++) {
+        const dateString = [
+            year,
+            String(month + 1).padStart(2, "0"),
+            String(day).padStart(2, "0")
+        ].join("-");
+
+        const dayEvents = calendarEvents.filter(
+            event => event.date === dateString
+        );
+
+        const indicators = dayEvents.slice(0, 3).map(event => {
+            const category = calendarCategories[event.category];
+
+            return `
+                <span
+                    class="calendar-event-dot"
+                    style="background-color: ${category?.color || "#A8757D"}"
+                ></span>
+            `;
+        }).join("");
 
         daysHTML += `
             <span class="calendar-day ${day === today ? "today" : ""}">
-                ${day}
+                <span class="calendar-day-number">${day}</span>
+                <span class="calendar-day-events">
+                    ${indicators}
+                </span>
             </span>
         `;
     }

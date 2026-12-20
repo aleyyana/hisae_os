@@ -456,3 +456,98 @@
     }
 
 }
+
+
+
+/* ========================================
+   MEMORIES — YEAR ARCHIVE
+======================================== */
+
+.memories-years {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 28px;
+    padding: 28px;
+}
+
+.memories-year-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+}
+
+.memories-year-cover {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--surface-secondary, #eee8e5);
+}
+
+.memories-year-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.memories-year-card:hover .memories-year-cover img {
+    transform: scale(1.05);
+}
+
+.memories-year-count {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(30, 20, 25, 0.65);
+    color: white;
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+}
+
+.memories-year-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.memories-year-info h3 {
+    margin: 0;
+    font-family: var(--font-display, serif);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.memories-year-info span {
+    font-size: 11px;
+    color: var(--text-secondary);
+    opacity: 0.75;
+}
+
+.memories-back-button {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.memories-back-button:hover {
+    color: var(--accent);
+}
+
+.memories-back-button[hidden] {
+    display: none;
+}
+
+

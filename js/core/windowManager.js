@@ -7,6 +7,8 @@
 import { appRegistry } from "../apps/appRegistry.js";
 import { renderFinder } from "../apps/finder/finder.js";
 import { renderPhotos } from "../apps/photos/photos.js";
+import { renderMusic } from "../apps/music/music.js";
+import { renderCalendar } from "../apps/calendar/calendar.js";
 
 class WindowManager {
 
@@ -28,10 +30,13 @@ class WindowManager {
 
     }
 
-renderApp(appId, container) {
 
+renderApp(appId, container) {
     const renderers = {
-        finder: renderFinder
+        finder: renderFinder,
+        photos: renderPhotos,
+        music: renderMusic,
+        calendar: renderCalendar
     };
 
     const renderer = renderers[appId];
@@ -56,31 +61,6 @@ renderApp(appId, container) {
             <span class="placeholder-caption">
                 Application interface coming soon ♡
             </span>
-        </div>
-    `;
-}
-
-renderApp(appId, container) {
-
-    const renderers = {
-        finder: renderFinder,
-        photos: renderPhotos
-    };
-
-    const renderer = renderers[appId];
-
-    if (renderer) {
-        renderer(container);
-        return;
-    }
-
-    // Existing placeholder for other apps
-    const config = appRegistry[appId];
-
-    container.innerHTML = `
-        <div class="app-placeholder">
-            <h2>${config.name}</h2>
-            <p>Coming soon ♡</p>
         </div>
     `;
 }

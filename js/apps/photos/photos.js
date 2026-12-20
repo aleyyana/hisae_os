@@ -1,3 +1,4 @@
+
 /* =========================================
    HISAE OS — PHOTOS APP
    Velvet Archive
@@ -8,11 +9,172 @@ import { photos, photoAlbums } from "./photosData.js";
 
 export function renderPhotos(container) {
 
+    /* =====================================
+       STATE
+    ===================================== */
+
     let currentAlbum = "all";
     let searchQuery = "";
+    let selectedMemoryYear = null;
+
     let currentPhotoIndex = 0;
     let activePhotos = [];
     let viewerOpen = false;
+
+
+    /* =====================================
+       ALBUM HELPERS
+    ===================================== */
+
+    function getAlbumPhotos(albumId) {
+
+        if (albumId === "all") {
+            return [...photos];
+        }
+
+        if (albumId === "favorites") {
+            return photos.filter(photo => photo.favorite);
+        }
+
+        return photos.filter(photo => photo.album === albumId);
+    }
+
+
+    function getAlbumName(albumId) {
+
+        return photoAlbums.find(album => album.id === albumId)?.name
+            || "Library";
+
+    }
+
+
+    /* =====================================
+       MEMORY HELPERS
+    ===================================== */
+
+    function getMemoryYears() {
+
+        return [...new Set(
+            photos
+                .filter(photo =>
+                    photo.album === "memories" &&
+                    photo.date &&
+                    !Number.isNaN(new Date(photo.date).getTime())
+                )
+                .map(photo => new Date(photo.date).getFullYear())
+        )].sort((a, b) => b - a);
+
+    }
+
+
+    function getMemoryPhotos(year) {
+
+        return photos
+            .filter(photo =>
+                photo.album === "memories" &&
+                new Date(photo.date).getFullYear() === Number(year)
+            )
+            .sort((a, b) =>
+                new Date(b.date) - new Date(a.date)
+            );
+
+    }
+
+
+    function renderMemoryYears() {
+
+        const years = getMemoryYears();
+
+        if (!years.length) {
+            return `
+                <div class="photos-empty">
+                    <div>♡</div>
+                    <h2>No memories yet</h2>
+                    <p>There are no archived memories here.</p>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="memories-years">
+
+                ${years.map(year => {
+
+                    const yearPhotos = getMemoryPhotos(year);
+                    const cover = yearPhotos[0];
+
+                    return `
+                        <button
+                            class="memories-year-card"
+                            data-memory-year="${year}"
+                            type="button"
+                        >
+
+                            <div class="memories-year-cover">
+
+                                <img
+                                    src="${cover.src}"
+                                    alt=""
+                                    loading="lazy"
+                                >
+
+                                <span class="memories-year-count">
+                                    ${yearPhotos.length}
+                                    ${yearPhotos.length === 1 ? "photo" : "photos"}
+                                </span>
+
+                            </div>
+
+                            <div class="memories-year-info">
+
+                                <h3>${year}</h3>
+
+                                <span>View memories →</span>
+
+                            </div>
+
+                        </button>
+                    `;
+
+                }).join("")}
+
+            </div>
+        `;
+
+    }
+
+
+    /* =====================================
+       DATE FORMAT
+    ===================================== */
+
+    function formatDate(dateString) {
+
+        if (!dateString) return "";
+
+        const date = new Date(`${dateString}T12:00:00`);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return new Intl.DateTimeFormat("en", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+
+    }
+
+
+    function formatMonth(dateString) {
+
+        const date = new Date(`${dateString}-15T12:00:00`);
+
+        return new Intl.DateTimeFormat("en", {
+            month: "long",
+            year: "numeric"
+        }).format(date);
+
+    }
 
 
     /* =====================================
@@ -41,7 +203,9 @@ export function renderPhotos(container) {
                         <button
                             class="photos-album-button"
                             data-album="${album.id}"
+                            type="button"
                         >
+
                             <span class="photos-album-icon">
                                 ${album.icon}
                             </span>
@@ -51,6 +215,7 @@ export function renderPhotos(container) {
                             <span class="photos-album-count">
                                 ${getAlbumPhotos(album.id).length}
                             </span>
+
                         </button>
 
                     `).join("")}
@@ -69,8 +234,19 @@ export function renderPhotos(container) {
                 <header class="photos-toolbar">
 
                     <div class="photos-heading">
+
+                        <button
+                            class="memories-back-button"
+                            type="button"
+                            hidden
+                        >
+                            ← All years
+                        </button>
+
                         <h1 class="photos-title">Library</h1>
+
                         <span class="photos-count"></span>
+
                     </div>
 
                     <div class="photos-search">
@@ -105,6 +281,7 @@ export function renderPhotos(container) {
                     <button
                         class="photos-viewer-back"
                         data-action="close-viewer"
+                        type="button"
                     >
                         ← Back to Library
                     </button>
@@ -114,11 +291,13 @@ export function renderPhotos(container) {
                     <button
                         class="photos-viewer-zoom"
                         data-action="zoom"
+                        type="button"
                     >
                         ＋ Zoom
                     </button>
 
                 </div>
+
 
                 <div class="photos-viewer-stage">
 
@@ -126,7 +305,10 @@ export function renderPhotos(container) {
                         class="photos-viewer-nav previous"
                         data-action="previous"
                         aria-label="Previous photo"
-                    >‹</button>
+                        type="button"
+                    >
+                        ‹
+                    </button>
 
                     <img
                         class="photos-viewer-image"
@@ -138,9 +320,13 @@ export function renderPhotos(container) {
                         class="photos-viewer-nav next"
                         data-action="next"
                         aria-label="Next photo"
-                    >›</button>
+                        type="button"
+                    >
+                        ›
+                    </button>
 
                 </div>
+
 
                 <div class="photos-viewer-details">
 
@@ -169,56 +355,108 @@ export function renderPhotos(container) {
     ===================================== */
 
     const grid = container.querySelector(".photos-grid");
+
     const title = container.querySelector(".photos-title");
     const count = container.querySelector(".photos-count");
+
     const searchInput = container.querySelector(".photos-search-input");
+
+    const backButton = container.querySelector(".memories-back-button");
 
     const viewer = container.querySelector(".photos-viewer");
     const viewerImage = container.querySelector(".photos-viewer-image");
 
 
     /* =====================================
-       ALBUM HELPERS
+       RENDER PHOTO GROUPS
     ===================================== */
 
-    function getAlbumPhotos(albumId) {
+    function renderPhotoGroups(photoList) {
 
-        if (albumId === "all") {
-            return photos;
+        if (!photoList.length) {
+
+            return `
+                <div class="photos-empty">
+
+                    <div>♡</div>
+
+                    <h2>No photos found</h2>
+
+                    <p>Try another search or album.</p>
+
+                </div>
+            `;
+
         }
 
-        if (albumId === "favorites") {
-            return photos.filter(photo => photo.favorite);
-        }
 
-        return photos.filter(photo => photo.album === albumId);
+        const groups = {};
 
-    }
+        photoList.forEach(photo => {
+
+            const month = photo.date
+                ? photo.date.slice(0, 7)
+                : "Unknown";
+
+            if (!groups[month]) {
+                groups[month] = [];
+            }
+
+            groups[month].push(photo);
+
+        });
 
 
-    function getAlbumName(albumId) {
+        return Object.entries(groups)
+            .sort((a, b) => b[0].localeCompare(a[0]))
+            .map(([month, groupPhotos]) => {
 
-        return photoAlbums.find(album => album.id === albumId)?.name
-            || "Library";
+                const monthLabel = month === "Unknown"
+                    ? "Undated"
+                    : formatMonth(month);
 
-    }
+                return `
 
+                    <section class="photos-month-group">
 
-    /* =====================================
-       DATE FORMAT
-    ===================================== */
+                        <div class="photos-month-heading">
+                            ${monthLabel}
+                        </div>
 
-    function formatDate(dateString) {
+                        <div class="photos-month-grid">
 
-        if (!dateString) return "";
+                            ${groupPhotos.map(photo => `
 
-        const date = new Date(`${dateString}T12:00:00`);
+                                <button
+                                    class="photos-thumbnail"
+                                    data-photo="${photo.id}"
+                                    title="${photo.caption || photo.name}"
+                                    type="button"
+                                >
 
-        return new Intl.DateTimeFormat("en", {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        }).format(date);
+                                    <img
+                                        src="${photo.src}"
+                                        alt="${photo.description || photo.name}"
+                                        loading="lazy"
+                                    >
+
+                                    ${photo.favorite ? `
+                                        <span class="photos-favorite-indicator">
+                                            ♥
+                                        </span>
+                                    ` : ""}
+
+                                </button>
+
+                            `).join("")}
+
+                        </div>
+
+                    </section>
+
+                `;
+
+            }).join("");
 
     }
 
@@ -233,7 +471,10 @@ export function renderPhotos(container) {
 
         const query = searchQuery.toLowerCase();
 
-        activePhotos = albumPhotos.filter(photo => {
+
+        // Filter photos by search
+
+        let filteredPhotos = albumPhotos.filter(photo => {
 
             const searchable = [
                 photo.name,
@@ -250,20 +491,33 @@ export function renderPhotos(container) {
 
         // Sort newest first
 
-        activePhotos.sort((a, b) =>
+        filteredPhotos.sort((a, b) =>
             new Date(b.date) - new Date(a.date)
         );
 
 
-        // TITLE
+        // Memories navigation
 
-        title.textContent = getAlbumName(currentAlbum);
+        const isMemories = currentAlbum === "memories";
+        const isYearSelected = isMemories && selectedMemoryYear !== null;
 
-        count.textContent =
-            `${activePhotos.length} ${activePhotos.length === 1 ? "photo" : "photos"}`;
+        backButton.hidden = !isYearSelected;
 
 
-        // ALBUM ACTIVE STATE
+        // Title
+
+        if (isYearSelected) {
+
+            title.textContent = selectedMemoryYear;
+
+        } else {
+
+            title.textContent = getAlbumName(currentAlbum);
+
+        }
+
+
+        // Album active state
 
         container.querySelectorAll(".photos-album-button").forEach(button => {
 
@@ -280,92 +534,54 @@ export function renderPhotos(container) {
         });
 
 
-        // EMPTY STATE
+        // Memories landing page
 
-        if (!activePhotos.length) {
+        if (isMemories && !isYearSelected && !query) {
 
-            grid.innerHTML = `
+            activePhotos = [];
 
-                <div class="photos-empty">
+            count.textContent = `${getMemoryYears().length} years`;
 
-                    <div>♡</div>
-
-                    <h2>No photos found</h2>
-
-                    <p>Try another search or album.</p>
-
-                </div>
-
-            `;
+            grid.innerHTML = renderMemoryYears();
 
             return;
 
         }
 
 
-        // GROUP PHOTOS BY DATE
+        // Memories selected year
 
-        const groups = {};
+        if (isYearSelected) {
 
-        activePhotos.forEach(photo => {
+            filteredPhotos = getMemoryPhotos(selectedMemoryYear)
+                .filter(photo => {
 
-            const date = photo.date.slice(0, 7);
+                    const searchable = [
+                        photo.name,
+                        photo.caption,
+                        photo.description,
+                        photo.location
+                    ].join(" ").toLowerCase();
 
-            if (!groups[date]) {
-                groups[date] = [];
-            }
+                    return searchable.includes(query);
 
-            groups[date].push(photo);
+                });
 
-        });
+        }
 
 
-        grid.innerHTML = Object.entries(groups).map(([month, groupPhotos]) => {
+        // Search across all memories when no year is selected
 
-            const monthLabel = new Intl.DateTimeFormat("en", {
-                month: "long",
-                year: "numeric"
-            }).format(new Date(`${month}-15T12:00:00`));
+        activePhotos = filteredPhotos;
 
-            return `
 
-                <section class="photos-month-group">
+        count.textContent =
+            `${activePhotos.length} ${activePhotos.length === 1 ? "photo" : "photos"}`;
 
-                    <div class="photos-month-heading">
-                        ${monthLabel}
-                    </div>
 
-                    <div class="photos-month-grid">
+        // Render photo gallery
 
-                        ${groupPhotos.map(photo => `
-
-                            <button
-                                class="photos-thumbnail"
-                                data-photo="${photo.id}"
-                                title="${photo.caption || photo.name}"
-                            >
-
-                                <img
-                                    src="${photo.src}"
-                                    alt="${photo.description || photo.name}"
-                                    loading="lazy"
-                                >
-
-                                ${photo.favorite ? `
-                                    <span class="photos-favorite-indicator">♥</span>
-                                ` : ""}
-
-                            </button>
-
-                        `).join("")}
-
-                    </div>
-
-                </section>
-
-            `;
-
-        }).join("");
+        grid.innerHTML = renderPhotoGroups(activePhotos);
 
     }
 
@@ -376,7 +592,9 @@ export function renderPhotos(container) {
 
     function openViewer(photoId) {
 
-        const index = activePhotos.findIndex(photo => photo.id === photoId);
+        const index = activePhotos.findIndex(
+            photo => photo.id === photoId
+        );
 
         if (index < 0) return;
 
@@ -396,10 +614,12 @@ export function renderPhotos(container) {
 
         if (!photo) return;
 
+
         viewerImage.src = photo.src;
         viewerImage.alt = photo.description || photo.name;
 
         viewerImage.classList.remove("zoomed");
+
 
         container.querySelector(".photos-viewer-filename").textContent =
             photo.name;
@@ -418,6 +638,7 @@ export function renderPhotos(container) {
 
         container.querySelector(".photos-viewer-counter").textContent =
             `${currentPhotoIndex + 1} / ${activePhotos.length}`;
+
 
         container.querySelector('[data-action="previous"]').disabled =
             currentPhotoIndex === 0;
@@ -476,6 +697,8 @@ export function renderPhotos(container) {
 
         currentAlbum = button.dataset.album;
 
+        selectedMemoryYear = null;
+
         searchQuery = "";
         searchInput.value = "";
 
@@ -487,16 +710,45 @@ export function renderPhotos(container) {
 
 
     /* =====================================
-       PHOTO SELECTION
+       MEMORY YEAR NAVIGATION
     ===================================== */
 
     grid.addEventListener("click", event => {
 
+        const yearCard = event.target.closest("[data-memory-year]");
+
+        if (yearCard) {
+
+            selectedMemoryYear = Number(yearCard.dataset.memoryYear);
+
+            render();
+
+            return;
+
+        }
+
+
         const thumbnail = event.target.closest("[data-photo]");
 
-        if (!thumbnail) return;
+        if (thumbnail) {
 
-        openViewer(thumbnail.dataset.photo);
+            openViewer(thumbnail.dataset.photo);
+
+        }
+
+    });
+
+
+    backButton.addEventListener("click", () => {
+
+        selectedMemoryYear = null;
+
+        searchQuery = "";
+        searchInput.value = "";
+
+        closeViewer();
+
+        render();
 
     });
 
@@ -526,27 +778,40 @@ export function renderPhotos(container) {
 
         if (!button) return;
 
+
         switch (button.dataset.action) {
 
             case "close-viewer":
+
                 closeViewer();
+
                 break;
+
 
             case "previous":
+
                 previousPhoto();
+
                 break;
 
+
             case "next":
+
                 nextPhoto();
+
                 break;
+
 
             case "zoom": {
 
                 const zoomed = viewerImage.classList.toggle("zoomed");
 
-                button.textContent = zoomed ? "－ Zoom" : "＋ Zoom";
+                button.textContent = zoomed
+                    ? "－ Zoom"
+                    : "＋ Zoom";
 
                 break;
+
             }
 
         }
@@ -560,18 +825,37 @@ export function renderPhotos(container) {
 
     function handleKeyboard(event) {
 
+        // Remove the listener if this app instance has been removed.
+
+        if (!container.isConnected) {
+
+            document.removeEventListener("keydown", handleKeyboard);
+
+            return;
+
+        }
+
         if (!viewerOpen) return;
 
+
         if (event.key === "Escape") {
+
             closeViewer();
+
         }
+
 
         if (event.key === "ArrowLeft") {
+
             previousPhoto();
+
         }
 
+
         if (event.key === "ArrowRight") {
+
             nextPhoto();
+
         }
 
     }

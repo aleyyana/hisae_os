@@ -14,6 +14,7 @@ import { initClockWidget } from "./clockWidget.js";
 import { initTodoWidget } from "./todoWidget.js";
 import { initGalleryWidget } from "./galleryWidget.js";
 import { initWeatherWidget } from "./weatherWidget.js";
+import { initMusicWidget } from "./musicWidget.js";
 
 
 export class WidgetEngine {
@@ -31,6 +32,7 @@ export class WidgetEngine {
             todo: initTodoWidget,
             gallery: initGalleryWidget,
             weather: initWeatherWidget,
+            music: initMusicWidget
         };
 
         this.init();
@@ -193,7 +195,8 @@ addWidget(id) {
     // Initialize widget content
     const content = element.querySelector(".widget-content");
 
-    const cleanup = this.lifecycle[id]?.(content);
+    const initialize = config.init || this.lifecycle[id];
+    const cleanup = initialize?.(content);
 
     // Register widget
     this.widgets.set(id, {

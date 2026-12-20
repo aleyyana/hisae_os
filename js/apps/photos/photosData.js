@@ -47,13 +47,13 @@ export const photos = [
 
     {
         id: "photo-001",
-        name: "slow-morning.jpg",
-        src: "/assets/images/finder/daily-life/slow-morning.jpg",
+        name: "airpods.jpg",
+        src: "/assets/images/finder/dailyLife/hisae_1.jpg",
         album: "daily-life",
         date: "2026-12-18",
-        location: "Tokyo, Japan",
-        caption: "A slow morning ♡",
-        description: "A quiet morning at home.",
+        location: "Seoul, South Korea",
+        caption: "A new airpods case",
+        description: "A sleek new case for my airpods.",
         favorite: true
     },
 

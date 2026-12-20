@@ -1,7 +1,10 @@
 
 import { createClockWidget } from "./clockWidget.js";
 import { createCalendarWidget } from "./calendarWidget.js";
-import { createMusicWidget } from "./musicWidget.js";
+import {
+    createMusicWidget,
+    initMusicWidget
+} from "./musicWidget.js";
 import { createNotesWidget } from "./notesWidget.js";
 import { createTodoWidget } from "./todoWidget.js";
 import { createGalleryWidget } from "./galleryWidget.js";
@@ -66,7 +69,8 @@ export const widgetRegistry = {
         },
 
         defaultPosition: { x: 480, y: 70 },
-        render: createMusicWidget
+        render: createMusicWidget,
+        init: initMusicWidget
     },
 
 

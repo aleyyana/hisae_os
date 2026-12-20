@@ -13,7 +13,9 @@ import "../css/windows.css";
 import "../css/widgets.css";
 import "../css/finder.css";
 import "../css/viewers.css";
-import "../css/photos.css"
+import "../css/photos.css";
+import "../css/music.css";
+import "../css/calendar.css";
 
 // CORE
 import { initDesktop } from "./core/desktop.js";
@@ -58,4 +60,14 @@ window.widgetEngine = getWidgetEngine;
 
 document.addEventListener("DOMContentLoaded", () => {
     initHisaeOS();
+});
+
+document.addEventListener("hisae:open-app", event => {
+
+    const { appId } = event.detail;
+
+    if (appId === "photos") {
+        windowManager.openWindow("photos");
+    }
+
 });
