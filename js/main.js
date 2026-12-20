@@ -2,10 +2,10 @@
 /* =========================================
    HISAE OS
    Main Entry Point
-   Version 1.0
+   Version 1.1 — Desktop + Mobile
 ========================================= */
 
-// CSS
+// CSS — GLOBAL
 import "../css/themes.css";
 import "../css/main.css";
 import "../css/desktop.css";
@@ -22,58 +22,127 @@ import "../css/mail.css";
 import "../css/discord.css";
 import "../css/trash.css";
 import "../css/safari.css";
+import "../css/mobile.css";
+
+// MOBILE
+import { renderMobile, initMobile } from "./mobile/mobile.js";
 
 // CORE
 import { initDesktop } from "./core/desktop.js";
 import { initWindowManager } from "./core/windowManager.js";
-import { initWidgetEngine } from "./widgets/widgetEngine.js";
+import { initWidgetEngine, getWidgetEngine } from "./widgets/widgetEngine.js";
 
 // COMPONENTS
 import { initClock } from "./components/clock.js";
 
 
 /* =========================================
-   SYSTEM INITIALIZATION
+   DEVICE DETECTION
+========================================= */
+
+function isMobileDevice() {
+    const screenWidth = window.innerWidth;
+    const userAgent = navigator.userAgent;
+
+    const isMobile =
+        window.matchMedia("(max-width: 768px)").matches ||
+        /Android|iPhone|iPad|iPod/i.test(userAgent);
+
+    console.log("📱 Device detection:", {
+        width: screenWidth,
+        userAgent: userAgent,
+        isMobile: isMobile
+    });
+
+    return isMobile;
+}
+
+
+/* =========================================
+   DESKTOP INITIALIZATION
 ========================================= */
 
 function initHisaeOS() {
 
     console.log("♡ Hisae OS is starting...");
 
-    // 1. Core
     initDesktop();
-
-        // 2. Window Manager
     initWindowManager();
-
     initWidgetEngine();
-
-    // 3Components
     initClock();
 
     console.log("♡ Hisae OS successfully initialized!");
 
 }
 
-import { getWidgetEngine } from "./widgets/widgetEngine.js";
+
+/* =========================================
+   MOBILE INITIALIZATION
+========================================= */
+
+function initHisaeMobile() {
+
+    console.log("♡ Starting mobile interface...");
+
+    document.body.classList.add("mobile-mode");
+
+    // Create the mobile 
+    document.body.insertAdjacentHTML(
+        "beforeend",
+        renderMobile()
+    );
+
+    const mobileContainer = document.querySelector(".hisae-mobile");
+
+    if (mobileContainer) {
+        initMobile(document.body);
+    }
+
+    console.log("♡ Hisae Mobile successfully initialized!");
+
+}
+
+
+/* =========================================
+   GLOBAL WIDGET ENGINE
+========================================= */
 
 window.widgetEngine = getWidgetEngine;
 
 
 /* =========================================
-   START SYSTEM
+   SYSTEM START
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-    initHisaeOS();
+
+    console.log("♡ DOM loaded");
+    console.log("Screen width:", window.innerWidth);
+    console.log("Mobile query:", window.matchMedia("(max-width: 768px)").matches);
+
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        console.log("♡ MOBILE MODE");
+        initHisaeMobile();
+    } else {
+        console.log("♡ DESKTOP MODE");
+        initHisaeOS();
+    }
+
 });
 
+
+/* =========================================
+   DESKTOP APP EVENTS
+========================================= */
+
 document.addEventListener("hisae:open-app", event => {
+
+    if (isMobileDevice()) return;
 
     const { appId } = event.detail;
 
     if (appId === "photos") {
-        windowManager.openWindow("photos");
+        window.windowManager?.openWindow("photos");
     }
 
 });

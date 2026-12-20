@@ -5,6 +5,15 @@ import {
     safariHistory
 } from "./safariData.js";
 import { renderTwitchPage } from "./pages/twitchPage.js";
+import { renderYouTubePage }
+    from "./pages/youtubePage.js";
+import { renderPinterestPage, initPinterestPage }  
+from "./pages/pinterestPage.js";
+import {
+    renderNotionPage,
+    initNotionPage
+} from "./pages/notionPage.js";
+
 
 
 
@@ -262,6 +271,18 @@ export function renderSafari(container) {
 
         if (url === "twitch.local") {
             return renderTwitchPage();
+        }
+
+        if (url === "youtube.local") {
+            return renderYouTubePage();
+        }
+
+        if (url === "pinterest.local") {
+            return renderPinterestPage();
+        }
+    
+        if (url === "notion.local") {
+            return renderNotionPage();
         }
 
         if (url === "start.local") return renderStartPage();

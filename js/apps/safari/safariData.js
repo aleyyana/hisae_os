@@ -1,12 +1,9 @@
 
 export const safariBookmarks = [
-    { id: "blog", title: "Hisae's Blog", url: "hisae.local" },
-    { id: "creator", title: "Creator Hub", url: "creatorhub.local" },
-    { id: "studio", title: "Studio Lumière", url: "studiolumiere.local" },
-    { id: "velvet", title: "Velvet Magazine", url: "velvetmag.local" },
     { id: "youtube", title: "YouTube", url: "youtube.local" },
     { id: "pinterest", title: "Pinterest", url: "pinterest.local" },
-    { id: "twitch", title: "Twitch", url: "twitch.local" }
+    { id: "twitch", title: "Twitch", url: "twitch.local" },
+    { id: "notion", title: "Notion", url: "notion.local"},
 ];
 
 export const safariSites = {
@@ -38,8 +35,8 @@ export const safariSites = {
         ]
     },
 
-    "creatorhub.local": {
-        title: "Creator Hub",
+    "notion.local": {
+        title: "Notion",
         subtitle: "Your creative workspace",
         category: "CREATOR DASHBOARD",
         description: "A workspace for independent creators.",
@@ -62,50 +59,6 @@ export const safariSites = {
                 title: "Olive Young Global",
                 text: "Status: Brief received. Review the product selection and prepare the first creative direction.",
                 tag: "UPCOMING"
-            }
-        ]
-    },
-
-    "studiolumiere.local": {
-        title: "Studio Lumière",
-        subtitle: "Photography & creative studio",
-        category: "PHOTOGRAPHY",
-        description: "A creative space for visual stories.",
-        theme: "cream",
-        sections: [
-            {
-                date: "OUR STUDIO",
-                title: "A space to create.",
-                text: "Studio Lumière is an independent photography studio in Seoul, specialising in portraits, editorials and creative campaigns.",
-                tag: "ABOUT"
-            },
-            {
-                date: "BOOKING / JANUARY 2027",
-                title: "Upcoming session",
-                text: "Client: Hisae Kitagawa. Session: Personal editorial. Status: Confirmed. Contact: studio@studiolumiere.local",
-                tag: "BOOKING"
-            }
-        ]
-    },
-
-    "velvetmag.local": {
-        title: "VELVET",
-        subtitle: "The art of being yourself.",
-        category: "DIGITAL MAGAZINE",
-        description: "Fashion, beauty and culture.",
-        theme: "editorial",
-        sections: [
-            {
-                date: "FASHION / WINTER 2026",
-                title: "The return of soft tailoring",
-                text: "Relaxed silhouettes, delicate layers and warm textures are shaping this season's wardrobe. A softer approach to everyday dressing.",
-                tag: "FASHION"
-            },
-            {
-                date: "BEAUTY / DECEMBER 2026",
-                title: "The cherry-red beauty edit",
-                text: "Deep berry tones, glossy lips and understated makeup. A little colour can change everything.",
-                tag: "BEAUTY"
             }
         ]
     },

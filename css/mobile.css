@@ -1,0 +1,1074 @@
+
+/* =========================================
+   HISAE MOBILE — VELVET ARCHIVE
+========================================= */
+
+.hisae-mobile {
+    --mobile-wine: #713e50;
+    --mobile-rose: #d7aeba;
+    --mobile-blush: #f1e2e5;
+    --mobile-cream: #faf6f1;
+    --mobile-ink: #59434b;
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 650px;
+    overflow: hidden;
+    color: var(--mobile-ink);
+    background: var(--mobile-cream);
+    font-family: inherit;
+}
+
+.hisae-mobile button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+}
+
+/* LOCK SCREEN */
+
+.mobile-lock-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 25px 35px;
+    color: white;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(35, 15, 25, 0.20),
+            rgba(35, 15, 25, 0.42)
+        ),
+        url("../assets/wallpapers/wallpaper-red.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mobile-lock-top,
+.mobile-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-lock-content {
+    text-align: center;
+    margin-top: -50px;
+}
+
+.mobile-lock-date {
+    margin: 0 0 5px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+}
+
+.mobile-lock-clock {
+    margin: 0;
+    font-size: clamp(75px, 16vw, 115px);
+    font-weight: 300;
+    letter-spacing: -7px;
+    line-height: 1.1;
+}
+
+.mobile-lock-caption {
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+
+.mobile-lock-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-lock-shortcut {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: white;
+    background: rgba(255,255,255,.2);
+    font-size: 22px;
+}
+
+.mobile-unlock-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 19px;
+    border-radius: 30px;
+    color: white;
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(12px);
+    font-size: 12px;
+}
+
+/* HOME SCREEN */
+
+.mobile-home-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 22px;
+    overflow-y: auto;
+    background:
+        url("../assets/wallpapers/wallpaper-red.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mobile-status-bar {
+    color: var(--mobile-ink);
+}
+
+.mobile-welcome {
+    margin: 35px 0 20px;
+}
+
+.mobile-welcome p,
+.mobile-widget-label {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    color: #987482;
+}
+
+.mobile-welcome h1 {
+    margin: 7px 0 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    color: var(--mobile-wine);
+}
+
+.mobile-welcome h1 span {
+    color: #c58c9f;
+}
+
+/* WIDGETS */
+
+.mobile-widget-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.mobile-widget {
+    position: relative;
+    min-height: 112px;
+    padding: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 19px;
+    background: rgba(255,255,255,.68);
+    box-shadow: 0 5px 20px rgba(100, 60, 75, .06);
+}
+
+.mobile-calendar-widget strong {
+    display: block;
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--mobile-wine);
+}
+
+.mobile-calendar-widget p {
+    max-width: 130px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #927d84;
+}
+
+.mobile-widget-decoration {
+    position: absolute;
+    right: 12px;
+    bottom: 5px;
+    font-size: 35px;
+    color: #d8b1bf;
+}
+
+.mobile-photo-widget {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    color: var(--mobile-wine);
+}
+
+.mobile-photo-placeholder {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ead0da, #c99aaa);
+    color: white;
+    font-size: 30px;
+}
+
+/* APP GRID */
+
+.mobile-app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px 10px;
+    margin: 5px 0 25px;
+}
+
+.mobile-app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.mobile-app-picture {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--app-color);
+    box-shadow: 0 4px 10px rgba(85, 49, 65, .10);
+    font-size: 23px;
+    transition: transform .2s ease;
+}
+
+.mobile-app-icon:active .mobile-app-picture {
+    transform: scale(.9);
+}
+
+.mobile-app-name {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* DOCK */
+
+.mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: auto;
+    padding: 12px 8px 8px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 23px;
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(15px);
+}
+
+.mobile-dock .mobile-app-name {
+    display: none;
+}
+
+.mobile-dock .mobile-app-picture {
+    width: 48px;
+    height: 48px;
+}
+
+/* APP PLACEHOLDER */
+
+.mobile-app-screen {
+    position: absolute;
+    inset: 0;
+    background: var(--mobile-cream);
+}
+
+.mobile-app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mobile-wine);
+}
+
+.mobile-back-button {
+    font-size: 30px;
+    background: transparent;
+}
+
+.mobile-app-placeholder {
+    position: absolute;
+    inset: 25% 15px auto;
+    text-align: center;
+    color: var(--mobile-wine);
+}
+
+.mobile-app-placeholder > span {
+    font-size: 45px;
+}
+
+.mobile-app-placeholder h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.mobile-app-placeholder p,
+.mobile-app-placeholder small {
+    color: #9c858e;
+    font-size: 12px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 420px) {
+    .mobile-home-screen {
+        padding: 17px 16px;
+    }
+
+    .mobile-app-picture {
+        width: 48px;
+        height: 48px;
+    }
+
+    .mobile-welcome {
+        margin-top: 25px;
+    }
+}
+
+body.mobile-mode .hisae-mobile {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    margin: 0 !important;
+    z-index: 999999 !important;
+}
+
+
+/* =========================================
+   LOCK SCREEN — IPHONE STYLE
+========================================= */
+
+.mobile-lock-screen {
+    overflow: hidden;
+    background-position: center;
+}
+
+.mobile-lock-content {
+    margin-top: 5vh;
+}
+
+.mobile-lock-date {
+    margin-bottom: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .5px;
+}
+
+.mobile-lock-clock {
+    font-family: Arial, sans-serif;
+    font-size: clamp(85px, 22vw, 112px);
+    font-weight: 200;
+    letter-spacing: -6px;
+    text-shadow: 0 2px 20px rgba(0,0,0,.1);
+}
+
+.mobile-lock-caption {
+    margin-top: 8px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.mobile-lock-weather {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.mobile-lock-weather .weather-icon {
+    font-size: 30px;
+}
+
+.mobile-lock-weather strong {
+    display: block;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.mobile-lock-weather small {
+    display: block;
+    font-size: 10px;
+    opacity: .8;
+}
+
+/* NOTIFICATIONS */
+
+.mobile-notifications {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.mobile-notification-heading {
+    margin: 0 0 2px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: .8;
+}
+
+.mobile-notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 17px;
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.notification-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.25);
+    font-size: 20px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.notification-top small {
+    opacity: .7;
+    font-size: 9px;
+}
+
+.notification-content p {
+    margin: 4px 0 0;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* BOTTOM CONTROLS */
+
+.mobile-lock-bottom {
+    margin-top: auto;
+}
+
+.mobile-unlock-button {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: transparent;
+    font-size: 11px;
+    animation: unlockPulse 2s infinite;
+}
+
+.mobile-unlock-arrow {
+    font-size: 23px;
+    line-height: 1;
+}
+
+@keyframes unlockPulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@media (max-height: 750px) {
+    .mobile-lock-content {
+        margin-top: 0;
+    }
+
+    .mobile-lock-clock {
+        font-size: 76px;
+    }
+
+    .mobile-lock-weather {
+        margin-top: 10px;
+    }
+
+    .mobile-notifications {
+        gap: 6px;
+        margin: 10px 0;
+    }
+
+    .mobile-notification {
+        padding: 9px;
+    }
+}
+
+
+/* =========================================
+   MESSAGES APP
+========================================= */
+
+.mobile-messages-screen,
+.mobile-message-thread {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fffafc;
+    color: #39323a;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.mobile-messages-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 55px 24px 12px;
+}
+
+.mobile-messages-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #b49aa8;
+    font-weight: 700;
+}
+
+.mobile-messages-top-actions button,
+.mobile-thread-info {
+    border: 0;
+    background: #f5e8ee;
+    color: #a77c91;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.mobile-messages-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 24px 16px;
+}
+
+.mobile-messages-title h1 {
+    font-size: 32px;
+    letter-spacing: -1.5px;
+    margin: 0;
+}
+
+.mobile-messages-title > span {
+    background: #f1dce6;
+    color: #9e7087;
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 11px;
+}
+
+.mobile-message-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 20px 14px;
+    padding: 10px 13px;
+    background: #f3edf0;
+    border-radius: 12px;
+    color: #a88d9b;
+}
+
+.mobile-message-search > span {
+    font-size: 20px;
+}
+
+.mobile-message-search input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #51434c;
+}
+
+.mobile-conversation-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 20px;
+}
+
+.mobile-conversation-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 0;
+    border: 0;
+    border-bottom: 1px solid #f0e8ec;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+}
+
+.mobile-message-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ead9e2;
+}
+
+.mobile-message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mobile-message-avatar > span {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: #946f83;
+    font-size: 17px;
+}
+
+.mobile-conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-conversation-heading,
+.mobile-conversation-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-conversation-heading strong {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.mobile-conversation-heading time {
+    font-size: 10px;
+    color: #a99ba3;
+}
+
+.mobile-conversation-preview {
+    margin-top: 5px;
+}
+
+.mobile-conversation-preview > span {
+    color: #968993;
+    font-size: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mobile-conversation-indicators {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    font-size: 10px;
+}
+
+.mobile-message-chevron {
+    color: #c5b4be;
+    font-size: 20px;
+}
+
+.mobile-messages-empty {
+    padding: 35px 10px;
+    text-align: center;
+    color: #a995a1;
+    font-size: 13px;
+}
+
+.mobile-messages-footer {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px;
+    color: #b49aa8;
+    font-size: 10px;
+}
+
+/* Conversation */
+
+.mobile-thread-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 48px 18px 12px;
+    border-bottom: 1px solid #f1e8ed;
+    background: rgba(255, 250, 252, .96);
+}
+
+.mobile-thread-header > .mobile-back-button {
+    border: 0;
+    background: transparent;
+    color: #b47e99;
+    font-size: 36px;
+    line-height: 1;
+    width: 35px;
+}
+
+.mobile-thread-contact {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mobile-message-avatar.small {
+    width: 35px;
+    height: 35px;
+}
+
+.mobile-thread-contact strong,
+.mobile-thread-contact small {
+    display: block;
+    text-align: center;
+}
+
+.mobile-thread-contact strong {
+    font-size: 13px;
+}
+
+.mobile-thread-contact small {
+    margin-top: 2px;
+    font-size: 10px;
+    color: #a28d99;
+}
+
+.mobile-thread-info {
+    background: transparent;
+    font-size: 22px;
+}
+
+.mobile-thread-profile {
+    text-align: center;
+    padding: 23px 15px 15px;
+}
+
+.mobile-message-avatar.large {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 9px;
+}
+
+.mobile-thread-profile h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.mobile-thread-profile p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: #a18c98;
+}
+
+.mobile-message-history {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 17px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mobile-message-date {
+    align-self: center;
+    margin: 10px 0;
+    color: #ae9ca6;
+    font-size: 10px;
+}
+
+.mobile-message-bubble-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    gap: 3px;
+}
+
+.mobile-message-bubble-row.received {
+    align-self: flex-start;
+}
+
+.mobile-message-bubble-row.sent {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.mobile-message-bubble {
+    padding: 10px 14px;
+    border-radius: 19px;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.mobile-message-bubble-row.received .mobile-message-bubble {
+    background: #f0e9ed;
+    color: #51444c;
+    border-bottom-left-radius: 6px;
+}
+
+.mobile-message-bubble-row.sent .mobile-message-bubble {
+    background: #e8c7d7;
+    color: #573d4b;
+    border-bottom-right-radius: 6px;
+}
+
+.mobile-message-bubble-row time {
+    color: #b2a3ac;
+    font-size: 9px;
+    padding: 0 5px;
+}
+
+.mobile-message-composer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px 28px;
+    border-top: 1px solid #f0e8ec;
+    background: #fffafc;
+}
+
+.mobile-message-composer > button {
+    border: 0;
+    background: transparent;
+    color: #b58ca1;
+    font-size: 20px;
+}
+
+.mobile-message-composer-field {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 13px;
+    border: 1px solid #eadfe5;
+    border-radius: 22px;
+    color: #b6a5af;
+    font-size: 12px;
+}
+
+@media (max-height: 750px) {
+    .mobile-thread-profile {
+        padding: 10px 15px;
+    }
+
+    .mobile-message-avatar.large {
+        width: 55px;
+        height: 55px;
+    }
+
+    .mobile-message-composer {
+        padding-bottom: 12px;
+    }
+}
+
+
+/* =========================================
+   IPHONE HOME INDICATOR
+========================================= */
+
+.mobile-home-indicator {
+    position: absolute;
+    z-index: 99999;
+    bottom: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 108px;
+    height: 5px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+
+    background: #40363d;
+    cursor: pointer;
+    opacity: .85;
+
+    transition: width .2s ease, opacity .2s ease;
+}
+
+.mobile-home-indicator:hover {
+    width: 120px;
+    opacity: 1;
+}
+
+/* App opening animation */
+
+.mobile-app-screen,
+.mobile-messages-screen,
+.mobile-message-thread {
+    animation: mobileAppOpen .22s ease-out;
+}
+
+@keyframes mobileAppOpen {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.mobile-status-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-theme-toggle {
+    border: none;
+    background: rgba(255,255,255,.55);
+    color: #94758a;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* Home screen */
+
+.hisae-mobile.dark-mode .mobile-home-screen {
+    background: url("../assets/wallpapers/wallpaper-red.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #f7edf3;
+}
+
+.hisae-mobile.dark-mode .mobile-welcome p,
+.hisae-mobile.dark-mode .mobile-app-name {
+    color: #c4adbf;
+}
+
+.hisae-mobile.dark-mode .mobile-widget {
+    background: #352c3a;
+    color: #f6eaf2;
+}
+
+.hisae-mobile.dark-mode .mobile-dock {
+    background: rgba(67, 54, 70, .8);
+}
+
+/* Messages */
+
+.hisae-mobile.dark-mode .mobile-messages-screen,
+.hisae-mobile.dark-mode .mobile-message-thread {
+    background: #211d27;
+    color: #f7edf3;
+}
+
+.hisae-mobile.dark-mode .mobile-thread-header,
+.hisae-mobile.dark-mode .mobile-message-composer {
+    background: #28222e;
+    border-color: #3e3342;
+}
+
+.hisae-mobile.dark-mode .mobile-message-search {
+    background: #352d39;
+    color: #d3b9ca;
+}
+
+.hisae-mobile.dark-mode .mobile-message-search input {
+    color: #f7edf3;
+}
+
+.hisae-mobile.dark-mode .mobile-conversation-row {
+    border-color: #3a303c;
+    color: #f7edf3;
+}
+
+.hisae-mobile.dark-mode .mobile-conversation-preview > span,
+.hisae-mobile.dark-mode .mobile-conversation-heading time,
+.hisae-mobile.dark-mode .mobile-thread-profile p,
+.hisae-mobile.dark-mode .mobile-thread-contact small {
+    color: #b7a5b4;
+}
+
+.hisae-mobile.dark-mode .mobile-message-bubble-row.received
+.mobile-message-bubble {
+    background: #403543;
+    color: #f5eaf2;
+}
+
+.hisae-mobile.dark-mode .mobile-message-bubble-row.sent
+.mobile-message-bubble {
+    background: #805c78;
+    color: white;
+}
+
+.hisae-mobile.dark-mode .mobile-message-composer-field {
+    border-color: #514052;
+    color: #bba8b9;
+}
+
+.hisae-mobile.dark-mode .mobile-home-indicator {
+    background: #f7edf3;
+}
+
+/* Other application screens */
+
+.hisae-mobile.dark-mode .mobile-app-screen {
+    background: #211d27;
+    color: #f7edf3;
+}
+
+.hisae-mobile.dark-mode .mobile-app-header {
+    background: #28222e;
+    border-color: #3e3342;
+}
+
+.hisae-mobile.dark-mode .mobile-app-placeholder {
+    color: #f7edf3;
+}
+

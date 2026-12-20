@@ -1,0 +1,679 @@
+
+const MOBILE_APPS = [
+    { id: "messages", name: "Messages", icon: "💬", color: "#e9c6d6" },
+    { id: "instagram", name: "Instagram", icon: "📸", color: "#e8c5c9" },
+    { id: "camera", name: "Camera", icon: "📷", color: "#e6d9d2" },
+    { id: "photos", name: "Photos", icon: "🌷", color: "#f0d7df" },
+    { id: "tiktok", name: "TikTok", icon: "♪", color: "#d9d2e8" },
+    { id: "pinterest", name: "Pinterest", icon: "📌", color: "#e8c3c5" },
+    { id: "discord", name: "Discord", icon: "🎮", color: "#d6d3e9" },
+    { id: "youtube", name: "YouTube", icon: "▶", color: "#edc9c9" },
+    { id: "calendar", name: "Calendar", icon: "📅", color: "#eee0d5" },
+    { id: "notes", name: "Notes", icon: "📝", color: "#eee4c9" },
+    { id: "music", name: "Music", icon: "🎧", color: "#ded0e9" },
+    { id: "safari", name: "Safari", icon: "🧭", color: "#d2e1eb" },
+];
+
+import {
+    messageContacts,
+    conversations
+} from "../apps/messages/messagesData.js";
+
+let mobileUnlocked = false;
+let activeMobileApp = null;
+let mobileClockInterval = null;
+let activeMessageConversation = null;
+let messageSearchQuery = "";
+let mobileDarkMode = false;
+
+function mobileGetTime() {
+    return new Date().toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function mobileGetDate() {
+    return new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+    });
+}
+
+function mobileRenderLockScreen() {
+    return `
+        <section class="mobile-lock-screen">
+
+            <div class="mobile-lock-top">
+                <span>● Hisae's iPhone</span>
+                <span>◉ ◉ ▰</span>
+            </div>
+
+            <div class="mobile-lock-content">
+
+                <p class="mobile-lock-date">
+                    ${mobileGetDate()}
+                </p>
+
+                <h1 class="mobile-lock-clock" data-mobile-clock>
+                    ${mobileGetTime()}
+                </h1>
+
+                <p class="mobile-lock-caption">
+                    a little moment for yourself ♡
+                </p>
+
+                <div class="mobile-lock-weather">
+                    <span class="weather-icon">☀</span>
+                    <div>
+                        <strong>18°</strong>
+                        <small>Tokyo · Clear sky</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mobile-notifications">
+
+                <p class="mobile-notification-heading">
+                    NOTIFICATIONS
+                </p>
+
+                <article class="mobile-notification">
+                    <div class="notification-icon instagram-icon">◎</div>
+                    <div class="notification-content">
+                        <div class="notification-top">
+                            <strong>Instagram</strong>
+                            <small>now</small>
+                        </div>
+                        <p><b>yuna.jpg</b> liked your story.</p>
+                    </div>
+                </article>
+
+                <article class="mobile-notification">
+                    <div class="notification-icon message-icon">♡</div>
+                    <div class="notification-content">
+                        <div class="notification-top">
+                            <strong>Messages</strong>
+                            <small>5 min ago</small>
+                        </div>
+                        <p><b>Yuna</b> — are we still meeting tomorrow? ♡</p>
+                    </div>
+                </article>
+
+                <article class="mobile-notification">
+                    <div class="notification-icon calendar-icon">31</div>
+                    <div class="notification-content">
+                        <div class="notification-top">
+                            <strong>Calendar</strong>
+                            <small>20 min ago</small>
+                        </div>
+                        <p>Content planning · Tomorrow at 10:00</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="mobile-lock-bottom">
+
+                <button class="mobile-lock-shortcut"
+                    aria-label="Flashlight">⌁</button>
+
+                <button class="mobile-unlock-button"
+                    aria-label="Swipe up to unlock">
+                    <span class="mobile-unlock-arrow">⌃</span>
+                    <span>Swipe up to unlock</span>
+                </button>
+
+                <button class="mobile-lock-shortcut"
+                    aria-label="Camera">◎</button>
+
+            </div>
+
+        </section>
+    `;
+}
+
+function mobileRenderAppIcon(app) {
+    return `
+        <button class="mobile-app-icon" data-mobile-app="${app.id}">
+            <span class="mobile-app-picture" style="--app-color: ${app.color}">
+                ${app.icon}
+            </span>
+            <span class="mobile-app-name">${app.name}</span>
+        </button>
+    `;
+}
+
+function mobileRenderHomeScreen() {
+    return `
+        <section class="mobile-home-screen">
+            <header class="mobile-status-bar">
+                <span>${mobileGetTime()}</span>
+                <div class="mobile-status-actions">
+                <button
+                    class="mobile-theme-toggle"
+                    data-mobile-theme-toggle
+                    aria-label="Toggle dark mode"
+                >
+                ${mobileDarkMode ? "☀" : "☾"}
+                </button>
+                <span>● ◉ ▰</span>
+            </header>
+
+            <div class="mobile-welcome">
+                <p>THURSDAY, YOUR LITTLE WORLD</p>
+                <h1>Bonjour, Hisae <span>♡</span></h1>
+            </div>
+
+            <div class="mobile-widget-grid">
+                <div class="mobile-widget mobile-calendar-widget">
+                    <span class="mobile-widget-label">UP NEXT</span>
+                    <strong>Content day</strong>
+                    <p>Film, edit & create something lovely.</p>
+                    <span class="mobile-widget-decoration">✳</span>
+                </div>
+
+                <div class="mobile-widget mobile-photo-widget">
+                    <div class="mobile-photo-placeholder">♡</div>
+                    <span>little memories</span>
+                </div>
+            </div>
+
+            <div class="mobile-app-grid">
+                ${MOBILE_APPS.map(mobileRenderAppIcon).join("")}
+            </div>
+
+            <div class="mobile-dock">
+                ${["phone", "messages", "safari", "music"].map(id => {
+                    const app = MOBILE_APPS.find(item => item.id === id) || {
+                        id, name: id, icon: id === "phone" ? "☎" : "✦",
+                        color: "#ead6df"
+                    };
+                    return mobileRenderAppIcon(app);
+                }).join("")}
+            </div>
+        </section>
+    `;
+}
+
+
+function mobileEscapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function mobileGetContact(contactId) {
+    return messageContacts.find(contact => contact.id === contactId);
+}
+
+function mobileGetLastMessage(conversation) {
+    return conversation.messages[conversation.messages.length - 1];
+}
+
+function mobileFormatMessageDate(date) {
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (date === today) return "Today";
+
+    return new Date(`${date}T12:00:00`).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+    });
+}
+
+function mobileRenderAvatar(contact, size = "") {
+    if (!contact) return "";
+
+    const initials = contact.name.slice(0, 1).toUpperCase();
+
+    return `
+        <div class="mobile-message-avatar ${size}">
+            <img
+                src="${mobileEscapeHTML(contact.avatar)}"
+                alt="${mobileEscapeHTML(contact.name)}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <span style="display:none">${initials}</span>
+        </div>
+    `;
+}
+
+function mobileRenderMessagesInbox() {
+    const sortedConversations = [...conversations].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+
+        const lastA = mobileGetLastMessage(a);
+        const lastB = mobileGetLastMessage(b);
+
+        return `${lastB.date} ${lastB.time}`.localeCompare(
+            `${lastA.date} ${lastA.time}`
+        );
+    });
+
+    const filteredConversations = sortedConversations.filter(conversation => {
+        const contact = mobileGetContact(conversation.contactId);
+        const lastMessage = mobileGetLastMessage(conversation);
+
+        const searchText = [
+            contact?.name,
+            lastMessage?.content
+        ].join(" ").toLowerCase();
+
+        return searchText.includes(messageSearchQuery.toLowerCase());
+    });
+
+    return `
+        <section class="mobile-messages-screen">
+
+            <header class="mobile-messages-topbar">
+                <span class="mobile-messages-subtitle">HISAE'S IPHONE</span>
+                <div class="mobile-messages-top-actions">
+                    <button aria-label="Compose message">✎</button>
+                </div>
+            </header>
+
+            <div class="mobile-messages-title">
+                <h1>Messages</h1>
+                <span>${conversations.length}</span>
+            </div>
+
+            <div class="mobile-message-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    class="mobile-message-search-input"
+                    placeholder="Search"
+                    value="${mobileEscapeHTML(messageSearchQuery)}"
+                >
+            </div>
+
+            <div class="mobile-conversation-list">
+
+                ${filteredConversations.length
+                    ? filteredConversations.map(conversation => {
+                        const contact = mobileGetContact(conversation.contactId);
+                        const lastMessage = mobileGetLastMessage(conversation);
+
+                        if (!contact || !lastMessage) return "";
+
+                        const preview = lastMessage.sender === "me"
+                            ? `You: ${lastMessage.content}`
+                            : lastMessage.content;
+
+                        return `
+                            <button
+                                class="mobile-conversation-row"
+                                data-message-conversation="${conversation.id}"
+                            >
+                                ${mobileRenderAvatar(contact)}
+
+                                <div class="mobile-conversation-info">
+                                    <div class="mobile-conversation-heading">
+                                        <strong>${mobileEscapeHTML(contact.name)}</strong>
+                                        <time>${mobileFormatMessageDate(lastMessage.date)}</time>
+                                    </div>
+
+                                    <div class="mobile-conversation-preview">
+                                        <span>${mobileEscapeHTML(preview)}</span>
+                                        <div class="mobile-conversation-indicators">
+                                            ${conversation.pinned ? "<span>📌</span>" : ""}
+                                            ${conversation.muted ? "<span>🔕</span>" : ""}
+                                            <span class="mobile-message-chevron">›</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                        `;
+                    }).join("")
+                    : `<p class="mobile-messages-empty">No conversations found ♡</p>`
+                }
+
+            </div>
+
+            <footer class="mobile-messages-footer">
+                <span>♡</span>
+                <span>Only little conversations.</span>
+            </footer>
+
+        </section>
+    `;
+}
+
+function mobileRenderMessageConversation(conversation) {
+    const contact = mobileGetContact(conversation.contactId);
+
+    if (!contact) return "";
+
+    let previousDate = "";
+
+    const messagesHTML = conversation.messages.map(message => {
+        const showDate = message.date !== previousDate;
+        previousDate = message.date;
+
+        return `
+            ${showDate ? `
+                <div class="mobile-message-date">
+                    ${mobileFormatMessageDate(message.date)}
+                </div>
+            ` : ""}
+
+            <div class="mobile-message-bubble-row ${message.sender === "me" ? "sent" : "received"}">
+                <div class="mobile-message-bubble">
+                    ${mobileEscapeHTML(message.content)}
+                </div>
+                <time>${mobileEscapeHTML(message.time)}</time>
+            </div>
+        `;
+    }).join("");
+
+    return `
+        <section class="mobile-message-thread">
+
+            <header class="mobile-thread-header">
+                <button class="mobile-back-button" aria-label="Back">‹</button>
+
+                <div class="mobile-thread-contact">
+                    ${mobileRenderAvatar(contact, "small")}
+                    <div>
+                        <strong>${mobileEscapeHTML(contact.name)}</strong>
+                        <small>${mobileEscapeHTML(contact.status)}</small>
+                    </div>
+                </div>
+
+                <button class="mobile-thread-info" aria-label="Contact information">ⓘ</button>
+            </header>
+
+            <div class="mobile-thread-profile">
+                ${mobileRenderAvatar(contact, "large")}
+                <h2>${mobileEscapeHTML(contact.name)}</h2>
+                <p>${mobileEscapeHTML(contact.about)}</p>
+            </div>
+
+            <div class="mobile-message-history">
+                ${messagesHTML}
+            </div>
+
+            <div class="mobile-message-composer">
+                <button aria-label="Add attachment">＋</button>
+                <div class="mobile-message-composer-field">
+                    <span>iMessage</span>
+                    <span>♡</span>
+                </div>
+                <button aria-label="Audio message">🎙</button>
+            </div>
+
+        </section>
+    `;
+}
+
+function mobileRenderMessagesApp() {
+    if (activeMessageConversation) {
+        const conversation = conversations.find(
+            item => item.id === activeMessageConversation
+        );
+
+        if (conversation) {
+            return mobileRenderMessageConversation(conversation);
+        }
+    }
+
+    return mobileRenderMessagesInbox();
+}
+
+
+
+function mobileRenderAppScreen(appId) {
+    const app = MOBILE_APPS.find(item => item.id === appId);
+
+    if (appId === "messages") {
+        return mobileRenderMessagesApp();
+    }
+
+    return `
+        <section class="mobile-app-screen">
+            <header class="mobile-app-header">
+                <button class="mobile-back-button">‹</button>
+                <span>${app ? app.name : appId}</span>
+                <span>···</span>
+            </header>
+            <div class="mobile-app-placeholder">
+                <span>${app ? app.icon : "♡"}</span>
+                <h2>${app ? app.name : appId}</h2>
+                <p>This little space is coming soon.</p>
+                <small>made with love, for Hisae ♡</small>
+            </div>
+        </section>
+    `;
+}
+
+
+
+function mobileRender(container) {
+
+    container.classList.toggle("dark-mode", mobileDarkMode);
+
+    if (activeMobileApp) {
+        container.innerHTML = `
+            ${mobileRenderAppScreen(activeMobileApp)}
+
+            <button
+                class="mobile-home-indicator"
+                aria-label="Return to home screen"
+                title="Home"
+            ></button>
+        `;
+    } else if (mobileUnlocked) {
+        container.innerHTML = mobileRenderHomeScreen();
+    } else {
+        container.innerHTML = mobileRenderLockScreen();
+    }
+}
+
+
+export function renderMobile() {
+    return `<div class="hisae-mobile" id="hisae-mobile"></div>`;
+}
+
+export function initMobile(container) {
+    const root = container.querySelector("#hisae-mobile");
+    if (!root) return;
+
+    mobileUnlocked = false;
+    activeMobileApp = null;
+
+    const refresh = () => mobileRender(root);
+
+
+    root.addEventListener("click", (event) => {
+
+        if (event.target.closest("[data-mobile-theme-toggle]")) {
+            mobileDarkMode = !mobileDarkMode;
+            refresh();
+            return;
+        }
+
+        // Unlock
+        if (event.target.closest(".mobile-unlock-button")) {
+            mobileUnlocked = true;
+            refresh();
+            return;
+        }
+
+        // Open a conversation
+        const conversationButton = event.target.closest("[data-message-conversation]");
+
+        if (conversationButton) {
+            activeMessageConversation = conversationButton.dataset.messageConversation;
+            refresh();
+            return;
+        }
+
+        // Open an app
+        const appButton = event.target.closest("[data-mobile-app]");
+
+        if (appButton) {
+            activeMobileApp = appButton.dataset.mobileApp;
+            activeMessageConversation = null;
+            messageSearchQuery = "";
+            refresh();
+            return;
+        }
+
+        // Back button
+        if (event.target.closest(".mobile-back-button")) {
+            if (activeMobileApp === "messages" && activeMessageConversation) {
+                activeMessageConversation = null;
+            } else {
+                activeMobileApp = null;
+                activeMessageConversation = null;
+                messageSearchQuery = "";
+            }
+
+            refresh();
+        }
+
+            if (event.target.closest(".mobile-home-indicator")) {
+        activeMobileApp = null;
+        activeMessageConversation = null;
+        messageSearchQuery = "";
+        refresh();
+        return;
+    }
+    });
+
+    // Search conversations
+    root.addEventListener("input", (event) => {
+        if (event.target.matches(".mobile-message-search-input")) {
+            const cursorPosition = event.target.selectionStart;
+
+            messageSearchQuery = event.target.value;
+
+            const searchArea = root.querySelector(".mobile-conversation-list");
+
+            if (searchArea) {
+                const temporary = document.createElement("div");
+                temporary.innerHTML = mobileRenderMessagesInbox();
+
+                const newList = temporary.querySelector(".mobile-conversation-list");
+                searchArea.replaceWith(newList);
+            }
+
+            const newInput = root.querySelector(".mobile-message-search-input");
+
+            if (newInput) {
+                newInput.focus();
+                newInput.setSelectionRange(cursorPosition, cursorPosition);
+            }
+        }
+    });
+
+
+
+
+    refresh();
+
+    mobileInitSwipe(root, refresh);
+    mobileInitHomeGesture(root, refresh);
+
+    if (mobileClockInterval) {
+        clearInterval(mobileClockInterval);
+    }
+
+    mobileClockInterval = setInterval(() => {
+        const clock = root.querySelector("[data-mobile-clock]");
+        if (clock) clock.textContent = mobileGetTime();
+    }, 1000);
+}
+
+
+function mobileInitSwipe(root, refresh) {
+    let startY = 0;
+    let currentY = 0;
+    let tracking = false;
+
+    root.addEventListener("touchstart", event => {
+        if (mobileUnlocked) return;
+
+        startY = event.touches[0].clientY;
+        currentY = startY;
+        tracking = true;
+    }, { passive: true });
+
+    root.addEventListener("touchmove", event => {
+        if (!tracking || mobileUnlocked) return;
+
+        currentY = event.touches[0].clientY;
+
+        if (startY - currentY > 0) {
+            const screen = root.querySelector(".mobile-lock-screen");
+
+            if (screen) {
+                const distance = Math.min(startY - currentY, 180);
+                screen.style.transform = `translateY(-${distance}px)`;
+                screen.style.opacity = 1 - distance / 450;
+            }
+        }
+    }, { passive: true });
+
+    root.addEventListener("touchend", () => {
+        if (!tracking || mobileUnlocked) return;
+
+        tracking = false;
+
+        if (startY - currentY > 100) {
+            mobileUnlocked = true;
+            refresh();
+        } else {
+            const screen = root.querySelector(".mobile-lock-screen");
+
+            if (screen) {
+                screen.style.transition = "transform .3s ease, opacity .3s ease";
+                screen.style.transform = "";
+                screen.style.opacity = "";
+            }
+        }
+    });
+}
+
+
+function mobileInitHomeGesture(root, refresh) {
+    let startY = 0;
+    let tracking = false;
+
+    root.addEventListener("touchstart", event => {
+        if (!activeMobileApp) return;
+
+        const touch = event.touches[0];
+
+        // Le geste doit commencer près du bas de l'écran
+        if (touch.clientY >= window.innerHeight - 110) {
+            startY = touch.clientY;
+            tracking = true;
+        }
+    }, { passive: true });
+
+    root.addEventListener("touchend", event => {
+        if (!tracking) return;
+
+        tracking = false;
+
+        const endY = event.changedTouches[0].clientY;
+        const distance = startY - endY;
+
+        if (distance > 70) {
+            activeMobileApp = null;
+            activeMessageConversation = null;
+            messageSearchQuery = "";
+            refresh();
+        }
+    }, { passive: true });
+}
+
+
