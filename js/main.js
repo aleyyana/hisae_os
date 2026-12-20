@@ -16,6 +16,8 @@ import "../css/viewers.css";
 import "../css/photos.css";
 import "../css/music.css";
 import "../css/calendar.css";
+import "../css/notes.css";
+import "../css/messages.css";
 
 // CORE
 import { initDesktop } from "./core/desktop.js";

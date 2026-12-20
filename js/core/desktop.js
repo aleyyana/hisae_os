@@ -80,21 +80,54 @@ const icons = {
         </svg>
     `,
 
-    settings: `
-        <svg viewBox="0 0 48 48" fill="none">
-            <rect x="4" y="4" width="40" height="40"
-                rx="12" fill="#45171B"/>
-            <circle cx="24" cy="24" r="12"
-                stroke="#D5BCB5" stroke-width="3"/>
-            <circle cx="24" cy="24" r="5"
-                fill="#A16462"/>
-            <path d="M24 7v5M24 36v5M7 24h5M36 24h5
-                     M12 12l4 4M32 32l4 4
-                     M36 12l-4 4M16 32l-4 4"
-                stroke="#D5BCB5" stroke-width="3"
-                stroke-linecap="round"/>
+
+    messages: `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+                <linearGradient id="messages-bg" x1="10" y1="5" x2="90" y2="100">
+                    <stop offset="0%" stop-color="#80515B"/>
+                    <stop offset="100%" stop-color="#3C252E"/>
+                </linearGradient>
+
+                <linearGradient id="messages-bubble" x1="20" y1="20" x2="75" y2="80">
+                    <stop offset="0%" stop-color="#F0DDD0"/>
+                    <stop offset="100%" stop-color="#C5A982"/>
+                </linearGradient>
+            </defs>
+
+            <rect x="3" y="3" width="94" height="94" rx="25"
+                fill="url(#messages-bg)"/>
+
+            <rect x="3.75" y="3.75" width="92.5" height="92.5" rx="24.25"
+                stroke="#D8BDA4" stroke-opacity=".35" stroke-width="1.5"/>
+
+            <path
+                d="M56 22H78C83.5 22 88 26.5 88 32V48C88 53.5 83.5 58 78 58H73L65 67V58H56C50.5 58 46 53.5 46 48V32C46 26.5 50.5 22 56 22Z"
+                fill="#B98F91"
+                stroke="#E9DDD0"
+                stroke-opacity=".65"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+            />
+
+            <path
+                d="M20 35H57C63.6 35 69 40.4 69 47V64C69 70.6 63.6 76 57 76H40L27 87V76H20C13.4 76 8 70.6 8 64V47C8 40.4 13.4 35 20 35Z"
+                fill="url(#messages-bubble)"
+                stroke="#F4E9DC"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+            />
+
+            <circle cx="27" cy="56" r="3" fill="#713E47"/>
+            <circle cx="39" cy="56" r="3" fill="#713E47"/>
+            <circle cx="51" cy="56" r="3" fill="#713E47"/>
+
+            <path
+                d="M75 72C75 72 67 67 67 62C67 58 72 56 75 60C78 56 83 58 83 62C83 67 75 72 75 72Z"
+                fill="#C5A982"
+            />
         </svg>
-    `
+    `,
 
 };
 
@@ -105,7 +138,7 @@ const applications = [
     { id: "music", name: "Music" },
     { id: "calendar", name: "Calendar" },
     { id: "notes", name: "Notes" },
-    { id: "settings", name: "Settings" }
+    { id: "messages", name: "Messages" }
 ];
 
 
@@ -220,19 +253,6 @@ export function initDesktop() {
                 class="desktop-widgets"
                 id="desktop-widgets"
                 aria-label="Desktop widgets">
-            </section>
-
-
-            <!-- DESKTOP APPLICATIONS -->
-            <section
-                class="desktop-icons"
-                aria-label="Desktop applications">
-
-                ${applications
-                    .filter(app => ["finder", "photos", "music", "notes"].includes(app.id))
-                    .map(app => createAppIcon(app, "desktop-icon"))
-                    .join("")}
-
             </section>
 
 

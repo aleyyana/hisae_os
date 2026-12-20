@@ -9,6 +9,8 @@ import { renderFinder } from "../apps/finder/finder.js";
 import { renderPhotos } from "../apps/photos/photos.js";
 import { renderMusic } from "../apps/music/music.js";
 import { renderCalendar } from "../apps/calendar/calendar.js";
+import { renderNotes } from "../apps/notes/notes.js";
+import { renderMessages } from "../apps/messages/messages.js";
 
 class WindowManager {
 
@@ -36,7 +38,9 @@ renderApp(appId, container) {
         finder: renderFinder,
         photos: renderPhotos,
         music: renderMusic,
-        calendar: renderCalendar
+        calendar: renderCalendar,
+        notes: renderNotes,
+        messages: renderMessages
     };
 
     const renderer = renderers[appId];

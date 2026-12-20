@@ -61,27 +61,26 @@ export const appRegistry = {
         id: "notes",
         name: "Notes",
         icon: "notes",
-        width: 650,
-        height: 500,
-        minWidth: 400,
-        minHeight: 300,
+        width: 1100,
+        height: 720,
+        minWidth: 850,
+        minHeight: 550,
         resizable: true,
         minimizable: true,
         maximizable: true
     },
 
-    settings: {
-        id: "settings",
-        name: "System Settings",
-        icon: "settings",
-        width: 850,
-        height: 570,
-        minWidth: 550,
-        minHeight: 400,
+    messages: {
+        id: "messages",
+        title: "Messages",
+        width: 1050,
+        height: 700,
+        minWidth: 750,
+        minHeight: 500,
         resizable: true,
         minimizable: true,
         maximizable: true
-    },
+    }
 
     
 
