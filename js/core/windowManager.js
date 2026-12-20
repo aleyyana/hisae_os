@@ -11,6 +11,7 @@ import { renderMusic } from "../apps/music/music.js";
 import { renderCalendar } from "../apps/calendar/calendar.js";
 import { renderNotes } from "../apps/notes/notes.js";
 import { renderMessages } from "../apps/messages/messages.js";
+import { renderMail } from "../apps/mail/mail.js";
 
 class WindowManager {
 
@@ -40,7 +41,8 @@ renderApp(appId, container) {
         music: renderMusic,
         calendar: renderCalendar,
         notes: renderNotes,
-        messages: renderMessages
+        messages: renderMessages,
+        mail: renderMail,
     };
 
     const renderer = renderers[appId];

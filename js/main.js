@@ -18,6 +18,7 @@ import "../css/music.css";
 import "../css/calendar.css";
 import "../css/notes.css";
 import "../css/messages.css";
+import "../css/mail.css";
 
 // CORE
 import { initDesktop } from "./core/desktop.js";

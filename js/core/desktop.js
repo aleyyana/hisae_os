@@ -129,6 +129,65 @@ const icons = {
         </svg>
     `,
 
+    mail: `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+                <linearGradient id="mail-bg" x1="10" y1="5" x2="90" y2="100">
+                    <stop offset="0%" stop-color="#80515B"/>
+                    <stop offset="100%" stop-color="#3C252E"/>
+                </linearGradient>
+
+                <linearGradient id="mail-envelope" x1="20" y1="25" x2="80" y2="80">
+                    <stop offset="0%" stop-color="#F4E9DC"/>
+                    <stop offset="100%" stop-color="#D8BDA4"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Background -->
+            <rect x="3" y="3" width="94" height="94" rx="25"
+                fill="url(#mail-bg)"/>
+
+            <rect x="3.75" y="3.75" width="92.5" height="92.5" rx="24.25"
+                stroke="#D8BDA4" stroke-opacity=".35" stroke-width="1.5"/>
+
+            <!-- Envelope shadow -->
+            <rect x="17" y="28" width="66" height="47" rx="8"
+                fill="#21151B" fill-opacity=".25"/>
+
+            <!-- Envelope -->
+            <rect x="16" y="25" width="68" height="49" rx="8"
+                fill="url(#mail-envelope)"
+                stroke="#F8EEE4"
+                stroke-width="1.5"/>
+
+            <!-- Envelope flap -->
+            <path d="M18 29L50 53L82 29"
+                stroke="#9A6E70"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            <!-- Lower folds -->
+            <path d="M18 70L39 51"
+                stroke="#B98F91"
+                stroke-width="2"
+                stroke-linecap="round"/>
+
+            <path d="M82 70L61 51"
+                stroke="#B98F91"
+                stroke-width="2"
+                stroke-linecap="round"/>
+
+            <!-- Small decorative heart -->
+            <path d="M50 17C50 17 44 12 40 16C36 21 44 27 50 31C56 27 64 21 60 16C56 12 50 17 50 17Z"
+                fill="#C5A982"/>
+
+            <!-- Champagne detail -->
+            <circle cx="78" cy="79" r="3" fill="#C5A982"/>
+        </svg>
+    `,
+
+
 };
 
 
@@ -138,7 +197,8 @@ const applications = [
     { id: "music", name: "Music" },
     { id: "calendar", name: "Calendar" },
     { id: "notes", name: "Notes" },
-    { id: "messages", name: "Messages" }
+    { id: "messages", name: "Messages" },
+    { id: "mail", name: "Mail" },
 ];
 
 

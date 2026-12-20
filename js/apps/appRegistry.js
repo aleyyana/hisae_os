@@ -80,7 +80,20 @@ export const appRegistry = {
         resizable: true,
         minimizable: true,
         maximizable: true
-    }
+    },
+
+    mail: {
+    id: "mail",
+    name: "Mail",
+    icon: "mail",
+    width: 1100,
+    height: 720,
+    minWidth: 850,
+    minHeight: 550,
+    resizable: true,
+    minimizable: true,
+    maximizable: true
+    },
 
     
 
