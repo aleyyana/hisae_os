@@ -6,6 +6,7 @@
 
 import { appRegistry } from "../apps/appRegistry.js";
 import { renderFinder } from "../apps/finder/finder.js";
+import { renderPhotos } from "../apps/photos/photos.js";
 
 class WindowManager {
 
@@ -55,6 +56,31 @@ renderApp(appId, container) {
             <span class="placeholder-caption">
                 Application interface coming soon ♡
             </span>
+        </div>
+    `;
+}
+
+renderApp(appId, container) {
+
+    const renderers = {
+        finder: renderFinder,
+        photos: renderPhotos
+    };
+
+    const renderer = renderers[appId];
+
+    if (renderer) {
+        renderer(container);
+        return;
+    }
+
+    // Existing placeholder for other apps
+    const config = appRegistry[appId];
+
+    container.innerHTML = `
+        <div class="app-placeholder">
+            <h2>${config.name}</h2>
+            <p>Coming soon ♡</p>
         </div>
     `;
 }

@@ -13,6 +13,7 @@ import "../css/windows.css";
 import "../css/widgets.css";
 import "../css/finder.css";
 import "../css/viewers.css";
+import "../css/photos.css"
 
 // CORE
 import { initDesktop } from "./core/desktop.js";
