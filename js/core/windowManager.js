@@ -5,6 +5,7 @@
 ========================================= */
 
 import { appRegistry } from "../apps/appRegistry.js";
+import { renderFinder } from "../apps/finder/finder.js";
 
 class WindowManager {
 
@@ -25,6 +26,38 @@ class WindowManager {
         this.init();
 
     }
+
+renderApp(appId, container) {
+
+    const renderers = {
+        finder: renderFinder
+    };
+
+    const renderer = renderers[appId];
+
+    if (renderer) {
+        renderer(container);
+        return;
+    }
+
+    const config = appRegistry[appId];
+
+    container.innerHTML = `
+        <div class="app-placeholder">
+            <div class="placeholder-icon">
+                ${this.getPlaceholderIcon(appId)}
+            </div>
+
+            <h2>${config.name}</h2>
+
+            <p>Welcome to ${config.name}.</p>
+
+            <span class="placeholder-caption">
+                Application interface coming soon ♡
+            </span>
+        </div>
+    `;
+}
 
 
     /* =====================================
@@ -96,6 +129,10 @@ class WindowManager {
         const windowElement = this.createWindow(config);
 
         this.container.appendChild(windowElement);
+
+        const appContent = windowElement.querySelector(".window-content");
+
+        this.renderApp(appId, appContent);
 
         const offset = (this.windows.size % 6) * 28;
 
@@ -194,26 +231,8 @@ class WindowManager {
             </header>
 
 
-            <div class="window-content">
-
-                <div class="app-placeholder">
-
-                    <div class="placeholder-icon">
-                        ${this.getPlaceholderIcon(config.id)}
-                    </div>
-
-                    <h2>${config.name}</h2>
-
-                    <p>
-                        Welcome to ${config.name}.
-                    </p>
-
-                    <span class="placeholder-caption">
-                        Application interface coming soon ♡
-                    </span>
-
-                </div>
-
+            <div class="window-content" data-app-content="${config.id}">
+                <div class="app-loading">Loading...</div>
             </div>
 
 

@@ -11,6 +11,8 @@ import "../css/main.css";
 import "../css/desktop.css";
 import "../css/windows.css";
 import "../css/widgets.css";
+import "../css/finder.css";
+import "../css/viewers.css";
 
 // CORE
 import { initDesktop } from "./core/desktop.js";
