@@ -1072,3 +1072,192 @@ body.mobile-mode .hisae-mobile {
     color: #f7edf3;
 }
 
+
+/* =========================================
+   CONTACT DETAILS
+========================================= */
+
+.mobile-contact-details {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #fffafc;
+    color: #39323a;
+    padding-bottom: 30px;
+    animation: mobileAppOpen .22s ease-out;
+}
+
+.mobile-contact-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 48px 20px 14px;
+    border-bottom: 1px solid #f1e8ed;
+}
+
+.mobile-contact-details-header > span {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.mobile-contact-details-header .mobile-back-button {
+    border: 0;
+    background: transparent;
+    color: #b47e99;
+    font-size: 34px;
+    width: 35px;
+    text-align: left;
+}
+
+.mobile-contact-header-spacer {
+    width: 35px;
+}
+
+.mobile-contact-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px 22px;
+}
+
+.mobile-message-avatar.profile-large {
+    width: 108px;
+    height: 108px;
+    margin-bottom: 14px;
+}
+
+.mobile-contact-profile h1 {
+    margin: 0;
+    font-size: 25px;
+    letter-spacing: -.7px;
+}
+
+.mobile-contact-profile > p {
+    margin: 5px 0;
+    color: #a38e9b;
+    font-size: 12px;
+}
+
+.mobile-contact-about {
+    margin-top: 7px;
+    color: #987c8c;
+    font-size: 12px;
+}
+
+.mobile-contact-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 20px 24px;
+}
+
+.mobile-contact-actions button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 82px;
+    padding: 12px 5px;
+    border: 0;
+    border-radius: 14px;
+    background: #f5eaf0;
+    color: #a77c91;
+}
+
+.mobile-contact-actions button > span {
+    font-size: 21px;
+}
+
+.mobile-contact-actions small {
+    font-size: 10px;
+}
+
+.mobile-contact-section {
+    margin: 0 16px 14px;
+    padding: 17px;
+    border-radius: 17px;
+    background: #f6f0f3;
+}
+
+.mobile-contact-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.mobile-contact-section-heading strong {
+    font-size: 13px;
+}
+
+.mobile-contact-section-heading > span {
+    color: #a58e9c;
+    font-size: 10px;
+}
+
+.mobile-contact-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid #eae0e6;
+    font-size: 11px;
+}
+
+.mobile-contact-info-row > span {
+    color: #a18d99;
+}
+
+.mobile-contact-info-row > strong {
+    font-weight: 600;
+    text-align: right;
+}
+
+.mobile-contact-empty-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 95px;
+    color: #ae91a2;
+}
+
+.mobile-contact-empty-media > span {
+    font-size: 25px;
+}
+
+.mobile-contact-empty-media p {
+    font-size: 11px;
+}
+
+/* Contact details - dark mode */
+
+.hisae-mobile.dark-mode .mobile-contact-details {
+    background: #211d27;
+    color: #f7edf3;
+}
+
+.hisae-mobile.dark-mode .mobile-contact-details-header {
+    border-color: #3e3342;
+}
+
+.hisae-mobile.dark-mode .mobile-contact-actions button {
+    background: #403543;
+    color: #e4c5d8;
+}
+
+.hisae-mobile.dark-mode .mobile-contact-section {
+    background: #302834;
+}
+
+.hisae-mobile.dark-mode .mobile-contact-info-row {
+    border-color: #493c4b;
+}
+
+.hisae-mobile.dark-mode .mobile-contact-info-row > span,
+.hisae-mobile.dark-mode .mobile-contact-section-heading > span {
+    color: #b7a5b4;
+}

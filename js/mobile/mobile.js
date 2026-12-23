@@ -25,6 +25,7 @@ let mobileClockInterval = null;
 let activeMessageConversation = null;
 let messageSearchQuery = "";
 let mobileDarkMode = false;
+let showMessageContactDetails = false;
 
 function mobileGetTime() {
     return new Date().toLocaleTimeString("fr-FR", {
@@ -379,13 +380,16 @@ function mobileRenderMessageConversation(conversation) {
             <header class="mobile-thread-header">
                 <button class="mobile-back-button" aria-label="Back">‹</button>
 
-                <div class="mobile-thread-contact">
-                    ${mobileRenderAvatar(contact, "small")}
-                    <div>
-                        <strong>${mobileEscapeHTML(contact.name)}</strong>
-                        <small>${mobileEscapeHTML(contact.status)}</small>
-                    </div>
-                </div>
+                <button
+    class="mobile-thread-contact"
+    data-message-contact-details
+>
+    ${mobileRenderAvatar(contact, "small")}
+    <div>
+        <strong>${mobileEscapeHTML(contact.name)}</strong>
+        <small>${mobileEscapeHTML(contact.status)}</small>
+    </div>
+</button>
 
                 <button class="mobile-thread-info" aria-label="Contact information">ⓘ</button>
             </header>
@@ -413,19 +417,113 @@ function mobileRenderMessageConversation(conversation) {
     `;
 }
 
+
+function mobileRenderContactDetails(contact) {
+    if (!contact) return "";
+
+    const conversation = conversations.find(
+        item => item.contactId === contact.id
+    );
+
+    const messageCount = conversation?.messages.length ?? 0;
+
+    return `
+        <section class="mobile-contact-details">
+
+            <header class="mobile-contact-details-header">
+                <button class="mobile-back-button" aria-label="Back">‹</button>
+                <span>Contact</span>
+                <span class="mobile-contact-header-spacer"></span>
+            </header>
+
+            <div class="mobile-contact-profile">
+                ${mobileRenderAvatar(contact, "profile-large")}
+
+                <h1>${mobileEscapeHTML(contact.name)}</h1>
+                <p>${mobileEscapeHTML(contact.status)}</p>
+                ${contact.about ? `
+                    <span class="mobile-contact-about">
+                        ${mobileEscapeHTML(contact.about)}
+                    </span>
+                ` : ""}
+            </div>
+
+            <div class="mobile-contact-actions">
+                <button>
+                    <span>✉</span>
+                    <small>Message</small>
+                </button>
+
+                <button>
+                    <span>☎</span>
+                    <small>Call</small>
+                </button>
+
+                <button>
+                    <span>⌕</span>
+                    <small>Search</small>
+                </button>
+            </div>
+
+            <div class="mobile-contact-section">
+                <div class="mobile-contact-section-heading">
+                    <strong>Conversation</strong>
+                    <span>${messageCount} messages</span>
+                </div>
+
+                <div class="mobile-contact-info-row">
+                    <span>Contact name</span>
+                    <strong>${mobileEscapeHTML(contact.name)}</strong>
+                </div>
+
+                <div class="mobile-contact-info-row">
+                    <span>Username</span>
+                    <strong>@${mobileEscapeHTML(contact.username)}</strong>
+                </div>
+
+                <div class="mobile-contact-info-row">
+                    <span>Relationship</span>
+                    <strong>${mobileEscapeHTML(contact.status)}</strong>
+                </div>
+            </div>
+
+            <div class="mobile-contact-section">
+                <div class="mobile-contact-section-heading">
+                    <strong>Shared media</strong>
+                    <span>0 items</span>
+                </div>
+
+                <div class="mobile-contact-empty-media">
+                    <span>♡</span>
+                    <p>No photos or links shared yet.</p>
+                </div>
+            </div>
+
+        </section>
+    `;
+}
+
+
+
 function mobileRenderMessagesApp() {
     if (activeMessageConversation) {
         const conversation = conversations.find(
             item => item.id === activeMessageConversation
         );
 
-        if (conversation) {
-            return mobileRenderMessageConversation(conversation);
+        if (!conversation) return mobileRenderMessagesInbox();
+
+        if (showMessageContactDetails) {
+            const contact = mobileGetContact(conversation.contactId);
+            return mobileRenderContactDetails(contact);
         }
+
+        return mobileRenderMessageConversation(conversation);
     }
 
     return mobileRenderMessagesInbox();
 }
+
 
 
 
@@ -510,7 +608,10 @@ export function initMobile(container) {
         const conversationButton = event.target.closest("[data-message-conversation]");
 
         if (conversationButton) {
-            activeMessageConversation = conversationButton.dataset.messageConversation;
+            activeMessageConversation =
+                conversationButton.dataset.messageConversation;
+
+            showMessageContactDetails = false;
             refresh();
             return;
         }
@@ -526,9 +627,21 @@ export function initMobile(container) {
             return;
         }
 
-        // Back button
+        // Open contact details
+        if (event.target.closest("[data-message-contact-details]")) {
+            showMessageContactDetails = true;
+            refresh();
+            return;
+        }
+
+        // Back navigation
         if (event.target.closest(".mobile-back-button")) {
-            if (activeMobileApp === "messages" && activeMessageConversation) {
+            if (showMessageContactDetails) {
+                showMessageContactDetails = false;
+            } else if (
+                activeMobileApp === "messages" &&
+                activeMessageConversation
+            ) {
                 activeMessageConversation = null;
             } else {
                 activeMobileApp = null;
