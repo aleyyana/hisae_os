@@ -3,17 +3,17 @@ export const musicLibrary = {
         {
             id: "album-001",
             title: "WILDCHILD",
-            artist: "Alex Warre",
+            artist: "Alex Warren",
             year: 2026,
             cover: "/assets/music/albums/wildchild.jpg",
             tracks: ["track-001", "track-002", "track-003"]
         },
         {
             id: "album-002",
-            title: "After the Rain",
-            artist: "Hisae",
+            title: "spilling my guts",
+            artist: "Alyssa Grace",
             year: 2025,
-            cover: "/assets/music/albums/after-the-rain.jpg",
+            cover: "/assets/music/albums/spilling-my-guts.jpg",
             tracks: ["track-004", "track-005"]
         }
     ],
@@ -21,10 +21,10 @@ export const musicLibrary = {
     singles: [
         {
             id: "single-001",
-            title: "Despacito",
+            title: "Spark",
             artist: "Hisae",
             year: 2026,
-            cover: "/assets/music/singles/despacito.jpg",
+            cover: "/assets/music/singles/spark.png",
             track: "track-006"
         }
     ],
@@ -59,27 +59,27 @@ export const musicTracks = [
     },
     {
         id: "track-002",
-        title: "Slow Motion",
+        title: "SAME STARS",
         artist: "Alex Warren",
         album: "WILDCHILD",
-        duration: "0:00",
-        src: "/assets/music/albums/slow-motion.mp3",
-        cover: "/assets/music/albums/velvet-hours.jpg"
+        duration: "3:19",
+        src: "/assets/music/albums/same-stars.mp3",
+        cover: "/assets/music/albums/WILDCHILD.jpg"
     },
     {
         id: "track-003",
-        title: "Room 204",
+        title: "Fine Place to Die",
         artist: "Alex Warren",
         album: "WILDCHILD",
-        duration: "0:00",
-        src: "/assets/music/albums/room-204.mp3",
-        cover: "/assets/music/albums/velvet-hours.jpg"
+        duration: "3:07",
+        src: "/assets/music/albums/fine-place-to-die.mp3",
+        cover: "/assets/music/albums/WILDCHILD.jpg"
     },
     {
         id: "track-004",
-        title: "After the Rain",
-        artist: "Hisae",
-        album: "After the Rain",
+        title: "bloodstream",
+        artist: "Alyssa Grace",
+        album: "splilling my guts",
         duration: "0:00",
         src: "/assets/music/albums/after-the-rain.mp3",
         cover: "/assets/music/albums/after-the-rain.jpg"
@@ -95,11 +95,11 @@ export const musicTracks = [
     },
     {
         id: "track-006",
-        title: "Despacito",
-        artist: "Sunghoon",
+        title: "Spark",
+        artist: "Hisae",
         album: "Single",
-        duration: "1:48",
-        src: "/assets/music/singles/despacito.mp3",
-        cover: "/assets/music/singles/despacito.jpg"
+        duration: "3:20",
+        src: "/assets/music/singles/spark.mp3",
+        cover: "/assets/music/singles/spark.png"
     }
 ];

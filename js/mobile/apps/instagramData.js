@@ -1,7 +1,7 @@
 
 export const instagramProfile = {
-    username: "hisae.k",
-    name: "Hisae Kitagawa",
+    username: "offlinelove",
+    name: "Hisae",
     avatar: "/assets/images/instagram/avatar.jpg",
     bio: "living in my own little world ♡",
     category: "Digital creator",
@@ -46,10 +46,38 @@ export const instagramStories = [
     },
 ];
 
+export const instagramHighlights = [
+    {
+        id: "highlight-001",
+        title: "daily",
+        image: "/assets/images/instagram/highlights/daily.jpg",
+    },
+    {
+        id: "highlight-002",
+        title: "beauty",
+        image: "/assets/images/instagram/highlights/beauty.jpg",
+    },
+    {
+        id: "highlight-003",
+        title: "travel",
+        image: "/assets/images/instagram/highlights/travel.jpg",
+    },
+    {
+        id: "highlight-004",
+        title: "work",
+        image: "/assets/images/instagram/highlights/work.jpg",
+    },
+    {
+        id: "highlight-005",
+        title: "friends",
+        image: "/assets/images/instagram/highlights/friends.jpg",
+    },
+];
+
 export const instagramPosts = [
     {
         id: "post-001",
-        username: "hisae.k",
+        username: "offlinelove",
         avatar: instagramProfile.avatar,
         location: "Seoul, South Korea",
         image: "/assets/images/instagram/posts/post-01.jpg",
@@ -65,7 +93,7 @@ export const instagramPosts = [
     },
     {
         id: "post-002",
-        username: "hisae.k",
+        username: "offlinelove",
         avatar: instagramProfile.avatar,
         location: "Tokyo, Japan",
         image: "/assets/images/instagram/posts/post-02.jpg",
@@ -80,7 +108,7 @@ export const instagramPosts = [
     },
     {
         id: "post-003",
-        username: "hisae.k",
+        username: "offlinelove",
         avatar: instagramProfile.avatar,
         location: "Studio Lumière",
         image: "/assets/images/instagram/posts/post-03.jpg",
@@ -96,7 +124,7 @@ export const instagramPosts = [
     },
     {
         id: "post-004",
-        username: "hisae.k",
+        username: "offlinelove",
         avatar: instagramProfile.avatar,
         location: "At home",
         image: "/assets/images/instagram/posts/post-04.jpg",
@@ -109,7 +137,7 @@ export const instagramPosts = [
     },
     {
         id: "post-005",
-        username: "hisae.k",
+        username: "offlinelove",
         avatar: instagramProfile.avatar,
         location: "Paris, France",
         image: "/assets/images/instagram/posts/post-05.jpg",

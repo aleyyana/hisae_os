@@ -19,6 +19,13 @@ import {
     conversations
 } from "../apps/messages/messagesData.js";
 
+import {
+    instagramProfile,
+    instagramStories,
+    instagramPosts,
+    instagramHighlights,
+} from "./apps/instagramData.js";
+
 let mobileUnlocked = false;
 let activeMobileApp = null;
 let mobileClockInterval = null;
@@ -26,6 +33,9 @@ let activeMessageConversation = null;
 let messageSearchQuery = "";
 let mobileDarkMode = false;
 let showMessageContactDetails = false;
+let activeInstagramCommentsPost = null;
+let instagramCurrentView = "feed";
+let instagramSelectedPost = null;
 
 function mobileGetTime() {
     return new Date().toLocaleTimeString("fr-FR", {
@@ -524,6 +534,261 @@ function mobileRenderMessagesApp() {
     return mobileRenderMessagesInbox();
 }
 
+function instagramFormatCount(value) {
+    return new Intl.NumberFormat("en", {
+        notation: "compact",
+        maximumFractionDigits: 1
+    }).format(value);
+}
+
+function instagramRenderAvatar(src, username, extraClass = "") {
+    return `
+        <div class="instagram-avatar ${extraClass}">
+            <img src="${mobileEscapeHTML(src)}"
+                 alt="${mobileEscapeHTML(username)}"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('avatar-fallback')">
+            <span>${mobileEscapeHTML(username?.[0]?.toUpperCase() || "?")}</span>
+        </div>
+    `;
+}
+
+function instagramRenderStories() {
+    return `
+        <div class="instagram-stories">
+            ${instagramStories.map(story => `
+                <button class="instagram-story"
+                    data-instagram-story="${story.id}">
+                    <div class="instagram-story-ring ${story.viewed ? "viewed" : ""}">
+                        <img src="${mobileEscapeHTML(story.image)}"
+                             alt="${mobileEscapeHTML(story.username)}">
+                        ${story.isOwn ? `<span class="instagram-story-add">+</span>` : ""}
+                    </div>
+                    <span>${mobileEscapeHTML(story.username)}</span>
+                </button>
+            `).join("")}
+        </div>
+    `;
+}
+
+function instagramRenderPost(post) {
+    const commentsOpen = activeInstagramCommentsPost === post.id;
+
+    return `
+        <article class="instagram-post">
+            <header class="instagram-post-header">
+                <div class="instagram-post-user">
+                    ${instagramRenderAvatar(post.avatar, post.username)}
+                    <div>
+                        <strong>${mobileEscapeHTML(post.username)}</strong>
+                        <small>${mobileEscapeHTML(post.location || "")}</small>
+                    </div>
+                </div>
+                <button class="instagram-more-button" aria-label="More options">•••</button>
+            </header>
+
+            <div class="instagram-post-image">
+                <img src="${mobileEscapeHTML(post.image)}"
+                     alt="Instagram post by ${mobileEscapeHTML(post.username)}">
+            </div>
+
+            <div class="instagram-post-actions">
+                <div class="instagram-action-left">
+                    <button class="instagram-action ${post.liked ? "is-liked" : ""}"
+                        data-instagram-like="${post.id}"
+                        aria-label="Like">
+                        ${post.liked ? "♥" : "♡"}
+                    </button>
+                    <button class="instagram-action"
+                        data-instagram-comments="${post.id}"
+                        aria-label="Comments">○</button>
+                    <button class="instagram-action" aria-label="Share">➤</button>
+                </div>
+
+                <button class="instagram-action instagram-save ${post.saved ? "is-saved" : ""}"
+                    data-instagram-save="${post.id}"
+                    aria-label="Save">
+                    ${post.saved ? "▣" : "♧"}
+                </button>
+            </div>
+
+            <div class="instagram-post-content">
+                <strong>${instagramFormatCount(post.likes)} likes</strong>
+                <p>
+                    <b>${mobileEscapeHTML(post.username)}</b>
+                    ${mobileEscapeHTML(post.caption)}
+                </p>
+
+                ${post.comments.length ? `
+                    <button class="instagram-view-comments"
+                        data-instagram-comments="${post.id}">
+                        View all ${post.comments.length} comments
+                    </button>
+                ` : ""}
+
+                ${commentsOpen ? `
+                    <div class="instagram-comments">
+                        ${post.comments.map(comment => `
+                            <p>
+                                <b>${mobileEscapeHTML(comment.username)}</b>
+                                ${mobileEscapeHTML(comment.text)}
+                            </p>
+                        `).join("")}
+                    </div>
+                ` : ""}
+
+                <small class="instagram-post-date">
+                    ${mobileEscapeHTML(post.date)}
+                </small>
+            </div>
+        </article>
+    `;
+}
+
+function mobileRenderInstagram() {
+    if (instagramCurrentView === "profile") {
+        return instagramRenderProfile();
+    }
+
+    if (instagramCurrentView === "post") {
+        const post = instagramPosts.find(
+            item => item.id === instagramSelectedPost
+        );
+
+        return instagramRenderProfilePost(post);
+    }
+
+    return `
+        <section class="mobile-app-screen instagram-screen">
+            <header class="instagram-header">
+                <span class="instagram-logo">Instagram</span>
+                <div>
+                    <button aria-label="Notifications">♡</button>
+                    <button aria-label="Messages">➤</button>
+                </div>
+            </header>
+
+            ${instagramRenderStories()}
+
+            <div class="instagram-feed">
+                ${instagramPosts.map(instagramRenderPost).join("")}
+            </div>
+
+            <nav class="instagram-bottom-nav">
+                <button data-instagram-feed class="active" aria-label="Home">⌂</button>
+                <button aria-label="Search">⌕</button>
+                <button aria-label="Create">⊕</button>
+                <button aria-label="Reels">▣</button>
+                <button data-instagram-profile aria-label="Profile">
+                    ${instagramRenderAvatar(
+                        instagramProfile.avatar,
+                        instagramProfile.username
+                    )}
+                </button>
+            </nav>
+        </section>
+    `;
+}
+
+
+function instagramRenderProfile() {
+    return `
+        <section class="mobile-app-screen instagram-screen instagram-profile-screen">
+
+            <header class="instagram-profile-header">
+                <button class="instagram-profile-back" data-instagram-home aria-label="Back">‹</button>
+                <strong>${mobileEscapeHTML(instagramProfile.username)}</strong>
+                <button aria-label="More options">•••</button>
+            </header>
+
+            <div class="instagram-profile-info">
+                <div class="instagram-profile-top">
+                    ${instagramRenderAvatar(
+                        instagramProfile.avatar,
+                        instagramProfile.username,
+                        "profile-avatar"
+                    )}
+
+                    <div class="instagram-profile-stats">
+                        <div>
+                            <strong>${instagramProfile.posts}</strong>
+                            <span>posts</span>
+                        </div>
+                        <div>
+                            <strong>${instagramProfile.followers}</strong>
+                            <span>followers</span>
+                        </div>
+                        <div>
+                            <strong>${instagramProfile.following}</strong>
+                            <span>following</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instagram-profile-bio">
+                    <strong>${mobileEscapeHTML(instagramProfile.name)}</strong>
+                    <small>${mobileEscapeHTML(instagramProfile.category)}</small>
+                    <p>${mobileEscapeHTML(instagramProfile.bio)}</p>
+                    <a href="#" class="instagram-profile-website"
+                       onclick="return false">
+                        ${mobileEscapeHTML(instagramProfile.website)}
+                    </a>
+                </div>
+
+                <div class="instagram-profile-buttons">
+                    <button class="instagram-profile-follow">Following</button>
+                    <button class="instagram-profile-message">Message</button>
+                    <button class="instagram-profile-add">⌄</button>
+                </div>
+            </div>
+
+            <div class="instagram-highlights">
+                ${instagramHighlights.map(highlight => `
+                    <button class="instagram-highlight"
+                        data-instagram-highlight="${highlight.id}">
+                        <div class="instagram-highlight-image">
+                            <img src="${mobileEscapeHTML(highlight.image)}"
+                                 alt="${mobileEscapeHTML(highlight.title)}">
+                        </div>
+                        <span>${mobileEscapeHTML(highlight.title)}</span>
+                    </button>
+                `).join("")}
+            </div>
+
+            <div class="instagram-profile-tabs">
+                <button class="active" aria-label="Posts">▦</button>
+                <button aria-label="Reels">▣</button>
+                <button aria-label="Tagged">♙</button>
+            </div>
+
+            <div class="instagram-profile-grid">
+                ${instagramPosts.map(post => `
+                    <button class="instagram-grid-post"
+                        data-instagram-profile-post="${post.id}">
+                        <img src="${mobileEscapeHTML(post.image)}"
+                             alt="${mobileEscapeHTML(post.caption)}">
+                    </button>
+                `).join("")}
+            </div>
+
+        </section>
+    `;
+}
+
+function instagramRenderProfilePost(post) {
+    if (!post) return "";
+
+    return `
+        <section class="mobile-app-screen instagram-screen instagram-single-post">
+            <header class="instagram-profile-header">
+                <button data-instagram-profile-back aria-label="Back">‹</button>
+                <strong>Posts</strong>
+                <span></span>
+            </header>
+            ${instagramRenderPost(post)}
+        </section>
+    `;
+}
+
 
 
 
@@ -533,6 +798,11 @@ function mobileRenderAppScreen(appId) {
     if (appId === "messages") {
         return mobileRenderMessagesApp();
     }
+
+    if (appId === "instagram") {
+        return mobileRenderInstagram();
+    }
+
 
     return `
         <section class="mobile-app-screen">
@@ -612,6 +882,96 @@ export function initMobile(container) {
                 conversationButton.dataset.messageConversation;
 
             showMessageContactDetails = false;
+            refresh();
+            return;
+        }
+
+        // Open Instagram profile
+        if (event.target.closest("[data-instagram-profile]")) {
+            instagramCurrentView = "profile";
+            instagramSelectedPost = null;
+            refresh();
+            return;
+        }
+
+        // Return to Instagram feed
+        if (event.target.closest("[data-instagram-home]")) {
+            instagramCurrentView = "feed";
+            instagramSelectedPost = null;
+            refresh();
+            return;
+        }
+
+        // Open a post from the profile grid
+        const profilePostButton = event.target.closest(
+            "[data-instagram-profile-post]"
+        );
+
+        if (profilePostButton) {
+            instagramSelectedPost =
+                profilePostButton.dataset.instagramProfilePost;
+
+            instagramCurrentView = "post";
+            refresh();
+            return;
+        }
+
+        // Return to profile from a post
+        if (event.target.closest("[data-instagram-profile-back]")) {
+            instagramCurrentView = "profile";
+            instagramSelectedPost = null;
+            refresh();
+            return;
+        }
+
+        // Instagram feed navigation
+        if (event.target.closest("[data-instagram-feed]")) {
+            instagramCurrentView = "feed";
+            instagramSelectedPost = null;
+            refresh();
+            return;
+        }
+
+                // Instagram: like
+        const likeButton = event.target.closest("[data-instagram-like]");
+
+        if (likeButton) {
+            const post = instagramPosts.find(
+                item => item.id === likeButton.dataset.instagramLike
+            );
+
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                refresh();
+            }
+            return;
+        }
+
+        // Instagram: save
+        const saveButton = event.target.closest("[data-instagram-save]");
+
+        if (saveButton) {
+            const post = instagramPosts.find(
+                item => item.id === saveButton.dataset.instagramSave
+            );
+
+            if (post) {
+                post.saved = !post.saved;
+                refresh();
+            }
+            return;
+        }
+
+        // Instagram: show comments
+        const commentsButton = event.target.closest("[data-instagram-comments]");
+
+        if (commentsButton) {
+            const postId = commentsButton.dataset.instagramComments;
+
+            activeInstagramCommentsPost =
+                activeInstagramCommentsPost === postId ? null : postId;
+
             refresh();
             return;
         }
