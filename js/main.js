@@ -23,6 +23,7 @@ import "../css/discord.css";
 import "../css/trash.css";
 import "../css/safari.css";
 import "../css/mobile.css";
+import "../css/filesPhone.css"
 
 // MOBILE
 import { renderMobile, initMobile } from "./mobile/mobile.js";

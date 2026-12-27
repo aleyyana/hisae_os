@@ -62,17 +62,18 @@ export const notes = [
         category: "work",
         date: "2026-12-17",
         pinned: false,
-        preview: "Details and things to check before replying.",
+        preview: "Details and things to check before answering",
         content: `
-            <p>Brand collaboration — December</p>
-            <p>Things to check before confirming:</p>
-            <ul>
-                <li>Deliverables and deadlines</li>
-                <li>Usage rights</li>
-                <li>Exclusivity period</li>
-                <li>Payment terms</li>
-            </ul>
-            <p>Don't forget to ask about the final campaign brief.</p>
+            <li>She cut all contact with her family. </li>
+            <li>The name that she will give you isn't the one on her passport and ID Card. </li>
+            <li>She has two cats, Milio and Neon. </li>
+            <li>She's a huge romantist but love failed her four times already.</li>
+            <li>Even with all her trauma, she trust easily and get fucked up each time.</li>
+            <li>Her Real Name is Nagisa. Only his brother can call her like that.</li>
+            <li>She has burn almost all of her childhood pictures except the one her dad took for the last time.</li>
+            <li>She ran away from Japan to escape her mother's prison</li>
+            <li>She speaks japanese, korean, english and a little bit of danish.</li>
+            <li>She ran away from Japan to escape her mother's prison</li>
         `
     },
     {
@@ -118,48 +119,7 @@ export const notes = [
         date: "2026-11-30",
         pinned: true,
         preview: "Something about her.",
-        content: `
-            <h3>𝐈 𝐭𝐡𝐨𝐮𝐠𝐡𝐭 𝐈 𝐠𝐨𝐭 𝐫𝐢𝐝 𝐨𝐟 𝐭𝐡𝐞 𝐯𝐨𝐢𝐜𝐞 , 𝐛𝐮𝐭 𝐬𝐡𝐞'𝐬 𝐬𝐭𝐢𝐥𝐥 𝐭𝐡𝐞𝐫𝐞.</h3>
-                                            <p>
+        content: `I thought I got rid of my demons, that was a huge lie`
 
-                                    Au final, c’est plutôt ironique la vie que Nagisa a mené jusqu’ici. Elle a grandit trop vite, elle a perdu tout trop vite. Presque une coquille vide, elle a toujours vécu dans l’ombre de son frère, dans une famille qui ne voulait pas vraiment d’elle.
-                                    Son père quitte le foyer quand elle a sept ans. Elle était pourtant une fille à papa, son géniteur représentait ce qu’elle avait de plus précieux. 
-                                    Et elle apprends la raison de son départ. La maladie du cancer des os. Et il n'allait pas y survivre. 
-                                    Il meurt quelques semaines après son départ soudain. Aucun appel de grand-mère, aucune invitation à venir à ses obsèques. C'est comme si sa famille l'avait abandonnée une seconde fois.
-                                    Il ne reste que mère. Une femme dont la seule envie est d’accumuler de l’argent. 
-                                    Alors elle use d’abord de son propre corps avant de voir une occasion sur sa seule fille. On n’y verra que du feu.
-
-                                    </br>
-                                    
-                                    Et tout commence par une simple photo vendue pour 18 000 yens à un homme sur le net. 
-                                    Puis vient les hommes qui visitent Nagisa à la maison. 
-                                    Au début, c’est gentil, ils demandent que des caresses. 
-                                    Mais, elle finit par passer la dizaine d’années, et les voilà plus insistant. 
-                                    Il était rouge vif le drap le jour où ça arriva. 
-                                    Elle a crié, elle a pleuré, elle a fini par perdre sa voix. 
-                                    Six ans, six ans que ce calvaire dure, plusieurs fois par jour, plusieurs hommes par jour, elle est devenue une machine à argent. 
-                                    Elle ne sourit plus, elle ne rigole plus, la vie s’est peu à peu éteinte dans ses yeux.
-
-                                    <br>
-
-                                    Elle atteint ses quatorze ans et elle rêve de fuir. 
-                                    Elle s’informe afin de trouver un travail. 
-                                    Qui n’engagerait pas une aussi jolie fille même si elle n’a pas encore l’âge légal de travailler. 
-                                    Cela échoue. Elle finit le collège et finit par trouver un travail à ses quinze ans. 
-                                    Discrètement, elle se crée sa petite réserve d’argent. 
-                                    Son objectif ? Quitter le foyer à ses dix-sept ans. 
-                                    Elle a arrêté l’école et elle travaille lorsque sa mère ne l’observe pas ou ne l’utilise pas. 
-                                    Elle a moins d’autorité sur l’adolescente malgré une certaine influence négative. 
-                                    Elle sera toujours un échec aux yeux de sa mère.
-
-                                     <br>
-
-                                    13 octobre 2020 sonne la fin de son calvaire, elle quitte le foyer familial pour aller 
-                                    au Danemark avant de retrouver son grand frère en Corée du Sud. 
-                                    Elle brûle son enfance et se renomme Hisae. 
-                                    Méfiante mais crédule, elle tombera amoureuse quatre fois avant de comprendre qu’elle ne trouvera jamais cette personne pouvant apaiser tout ce qu’elle garde caché en elle.
-
-                                    </p>
-        `
     }
 ];

@@ -87,6 +87,11 @@ import {
     resetMobilePhone
 } from "./apps/phone.js";
 
+import {
+    renderMobileFiles,
+    handleMobileFilesClick,
+    resetMobileFiles
+} from "./apps/filesPhone.js";
 
 const MOBILE_APPS = [
     { id: "messages", name: "Messages", icon: "/assets/icons/apps/messages.jpg"},
@@ -101,6 +106,7 @@ const MOBILE_APPS = [
     { id: "music", name: "Music", icon: "/assets/icons/apps/music.jpg"},
     { id: "safari", name: "Safari", icon: "/assets/icons/apps/safari.jpg"},
     { id: "phone", name: "phone", icon: "/assets/icons/apps/phone.jpg"},
+    { id: "files", name: "Files", icon: "/assets/icons/apps/files.jpg" },
 ];
 
 let mobileUnlocked = false;
@@ -314,6 +320,10 @@ function mobileRenderAppScreen(appId) {
     return renderMobilePhone();
     }
 
+    if (appId === "files") {
+    return renderMobileFiles();
+    }
+
     return `
         <section class="mobile-app-screen">
 
@@ -376,6 +386,7 @@ export function initMobile(container) {
     resetMobileNetflix();
     resetMobileCamera();
     resetMobilePhone();
+    resetMobileFiles();
 
 
     const refresh = () => {
@@ -453,9 +464,14 @@ export function initMobile(container) {
             handleMobileNetflixClick(event, refresh)
         ) return;
 
-    if (
+        if (
         activeMobileApp === "camera" &&
         handleMobileCameraClick(event)
+        ) return;
+
+        if (
+        activeMobileApp === "files" &&
+        handleMobileFilesClick(event, refresh)
         ) return;
 
         // Open an application
@@ -493,6 +509,7 @@ export function initMobile(container) {
 
             resetMobileMessages();
             resetMobileInstagram();
+            resetMobileFiles();
 
             refresh();
         }
