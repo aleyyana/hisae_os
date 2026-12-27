@@ -4558,3 +4558,640 @@ body.mobile-mode .hisae-mobile {
 .dark-mode .mobile-photos-footer {
     color: #887783;
 }
+
+
+/* =========================================
+   MOBILE MUSIC — VELVET ARCHIVE
+========================================= */
+
+.mobile-music-screen {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #faf7f6;
+    color: #393238;
+}
+
+.mobile-music-topbar {
+    flex-shrink: 0;
+    padding: 17px 19px 10px;
+}
+
+.mobile-music-topbar > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mobile-music-brand-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eadde5;
+    color: #795b70;
+    font-size: 21px;
+}
+
+.mobile-music-topbar strong,
+.mobile-music-topbar small {
+    display: block;
+}
+
+.mobile-music-topbar strong {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.mobile-music-topbar small {
+    margin-top: 3px;
+    color: #a48d9b;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.mobile-music-search {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 39px;
+    margin: 5px 17px 12px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: #f0e9ed;
+    color: #9c8794;
+}
+
+.mobile-music-search > span {
+    font-size: 19px;
+}
+
+.mobile-music-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #51434c;
+    font-size: 11px;
+}
+
+.mobile-music-search input::placeholder {
+    color: #aa9da4;
+}
+
+.mobile-music-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-bottom: 15px;
+}
+
+.mobile-music-content::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-music-page {
+    padding: 8px 18px 22px;
+}
+
+.mobile-music-heading {
+    margin: 10px 0 23px;
+}
+
+.mobile-music-heading > span {
+    color: #a78d9b;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+
+.mobile-music-heading h1 {
+    margin: 9px 0;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.mobile-music-heading p {
+    margin: 0;
+    color: #a3979d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Hero */
+
+.mobile-music-hero {
+    position: relative;
+    min-height: 190px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #d9c4cf;
+    color: #fff;
+    margin-bottom: 27px;
+}
+
+.mobile-music-hero-art {
+    position: absolute;
+    inset: 0;
+}
+
+.mobile-music-hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.65;
+}
+
+.mobile-music-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 23px 20px;
+    background: linear-gradient(
+        90deg,
+        rgba(40, 27, 38, 0.65),
+        rgba(40, 27, 38, 0.05)
+    );
+    min-height: 190px;
+    box-sizing: border-box;
+}
+
+.mobile-music-hero-content > span {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.mobile-music-hero-content h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+    margin: 12px 0 5px;
+}
+
+.mobile-music-hero-content p {
+    font-size: 10px;
+    margin: 0 0 15px;
+}
+
+.mobile-music-hero-content button {
+    border: 0;
+    border-radius: 20px;
+    padding: 9px 15px;
+    background: #fff;
+    color: #634c5c;
+    font-size: 10px;
+}
+
+/* Sections */
+
+.mobile-music-section {
+    margin: 25px 0;
+}
+
+.mobile-music-section h2 {
+    margin: 0 0 14px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.mobile-music-horizontal {
+    display: flex;
+    gap: 13px;
+    overflow-x: auto;
+    margin: 0 -18px;
+    padding: 0 18px 8px;
+    scrollbar-width: none;
+}
+
+.mobile-music-horizontal::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-music-card {
+    flex: 0 0 125px;
+    width: 125px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+}
+
+.mobile-music-card img {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #eee5e9;
+}
+
+.mobile-music-card strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mobile-music-card small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #a3979d;
+    font-size: 9px;
+}
+
+.mobile-music-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 12px;
+}
+
+.mobile-music-grid .mobile-music-card {
+    width: 100%;
+}
+
+.mobile-music-grid .mobile-music-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* Quick links */
+
+.mobile-music-quick-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.mobile-music-quick-links button {
+    padding: 14px 11px;
+    border: 1px solid #e9dfe5;
+    border-radius: 10px;
+    background: #fff;
+    color: #795f70;
+    font-size: 11px;
+    text-align: left;
+}
+
+/* Track list */
+
+.mobile-music-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-music-track {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 9px 5px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.mobile-music-track.is-current {
+    background: #f1e7ed;
+}
+
+.mobile-music-track img {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eee5e9;
+}
+
+.mobile-music-track-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-music-track-info strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-music-track-info small {
+    color: #a3979d;
+    font-size: 9px;
+}
+
+.mobile-music-track-number {
+    color: #a48d9b;
+    font-size: 11px;
+}
+
+/* Artists */
+
+.mobile-music-artists {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mobile-music-artist {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px;
+    border-radius: 10px;
+    background: #f2ebef;
+}
+
+.mobile-music-artist > span {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e4d4de;
+    color: #795f70;
+    font-size: 17px;
+}
+
+.mobile-music-artist strong {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Collection */
+
+.mobile-music-back {
+    border: 0;
+    background: transparent;
+    color: #987e8e;
+    font-size: 12px;
+    padding: 5px 0 18px;
+}
+
+.mobile-music-collection {
+    text-align: center;
+    padding: 5px 0 25px;
+}
+
+.mobile-music-collection > img {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #5b43501f;
+}
+
+.mobile-music-collection > span {
+    display: block;
+    margin-top: 17px;
+    color: #a78d9b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.mobile-music-collection h1 {
+    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.mobile-music-collection p {
+    margin: 0;
+    color: #9e9098;
+    font-size: 11px;
+}
+
+.mobile-music-collection > small {
+    display: block;
+    margin-top: 8px;
+    color: #a3979d;
+    font-size: 9px;
+}
+
+.mobile-music-play-collection {
+    display: block;
+    margin: 17px auto 0;
+    padding: 10px 27px;
+    border: 0;
+    border-radius: 20px;
+    background: #795f70;
+    color: #fff;
+    font-size: 11px;
+}
+
+.mobile-music-empty {
+    padding: 30px 0;
+    text-align: center;
+    color: #a3979d;
+    font-size: 12px;
+}
+
+.mobile-music-current-hint {
+    margin-top: 18px;
+    color: #a3979d;
+    font-size: 10px;
+}
+
+/* Player */
+
+.mobile-music-player {
+    flex-shrink: 0;
+    padding: 10px 16px 8px;
+    background: #f0e8ed;
+    border-top: 1px solid #e6dce3;
+}
+
+.mobile-music-player-main {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.mobile-music-player-cover {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #e2d5dd;
+}
+
+.mobile-music-player-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-music-player-info strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mobile-music-player-info span {
+    color: #94818d;
+    font-size: 9px;
+}
+
+.mobile-music-player-toggle {
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 50%;
+    background: #795f70;
+    color: #fff;
+    font-size: 13px;
+}
+
+.mobile-music-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.mobile-music-progress span {
+    color: #94818d;
+    font-size: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.mobile-music-seek {
+    flex: 1;
+    min-width: 0;
+    height: 3px;
+    accent-color: #927286;
+}
+
+.mobile-music-player-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.mobile-music-player-extra button {
+    border: 0;
+    background: transparent;
+    color: #907b89;
+    font-size: 9px;
+}
+
+.mobile-music-player-extra button.is-active {
+    color: #b05e91;
+}
+
+/* Bottom navigation */
+
+.mobile-music-navigation {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e9dfe5;
+    background: #faf7f6;
+}
+
+.mobile-music-navigation button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: #a99ba4;
+    font-size: 8px;
+}
+
+.mobile-music-navigation button span {
+    font-size: 17px;
+}
+
+.mobile-music-navigation button.active {
+    color: #795f70;
+}
+
+/* Dark mode */
+
+.dark-mode .mobile-music-screen {
+    background: #201c22;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-music-heading p,
+.dark-mode .mobile-music-card small,
+.dark-mode .mobile-music-track-info small,
+.dark-mode .mobile-music-player-info span {
+    color: #a997a5;
+}
+
+.dark-mode .mobile-music-search {
+    background: #302832;
+}
+
+.dark-mode .mobile-music-search input {
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-music-quick-links button,
+.dark-mode .mobile-music-artist {
+    background: #302832;
+    border-color: #443642;
+    color: #e4d4de;
+}
+
+.dark-mode .mobile-music-track.is-current {
+    background: #392d38;
+}
+
+.dark-mode .mobile-music-player {
+    background: #302832;
+    border-color: #493a47;
+}
+
+.dark-mode .mobile-music-player-toggle {
+    background: #b18ba5;
+    color: #201c22;
+}
+
+.dark-mode .mobile-music-navigation {
+    background: #201c22;
+    border-color: #443642;
+}
+
+.dark-mode .mobile-music-navigation button.active {
+    color: #e8c9dc;
+}
+
+.dark-mode .mobile-music-collection p,
+.dark-mode .mobile-music-collection > small {
+    color: #a997a5;
+}
+
+.dark-mode .mobile-music-back {
+    color: #c3a9b8;
+}

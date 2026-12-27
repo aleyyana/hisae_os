@@ -49,6 +49,16 @@ import {
 } from "./apps/photosMobile.js";
 
 
+import {
+    renderMobileMusic,
+    initMobileMusic,
+    handleMobileMusicClick,
+    handleMobileMusicInput,
+    resetMobileMusic
+} from "./apps/musicMobile.js";
+
+
+
 const MOBILE_APPS = [
     { id: "messages", name: "Messages", icon: "💬", color: "#e9c6d6" },
     { id: "instagram", name: "Instagram", icon: "📸", color: "#e8c5c9" },
@@ -289,6 +299,10 @@ function mobileRenderAppScreen(appId) {
     return renderMobilePhotos();
     }
 
+    if (appId === "music") {
+    return renderMobileMusic();
+    }
+
 
     return `
         <section class="mobile-app-screen">
@@ -350,7 +364,14 @@ export function initMobile(container) {
     resetMobileDiscord();
     resetMobilePhotos();
 
-    const refresh = () => mobileRender(root);
+
+    const refresh = () => {
+        mobileRender(root);
+
+        if (activeMobileApp === "music") {
+            initMobileMusic(root);
+        }
+    };
 
     root.addEventListener("click", event => {
 
@@ -396,6 +417,11 @@ export function initMobile(container) {
             activeMobileApp === "photos" &&
              handleMobilePhotosClick(event, refresh)
         ) return;
+
+        if (
+            activeMobileApp === "music" &&
+            handleMobileMusicClick(event, refresh)
+        ) return; 
 
         // Open an application
         const appButton = event.target.closest("[data-mobile-app]");
@@ -463,6 +489,10 @@ export function initMobile(container) {
 
         if (activeMobileApp === "photos") {
             handleMobilePhotosInput(event, root);
+        }
+
+        if (activeMobileApp === "music") {
+            handleMobileMusicInput(event);
         }
     });
 
