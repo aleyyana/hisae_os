@@ -1,3 +1,4 @@
+import { renderLockNotifications } from "../core/notifications.js";
 
 import {
     renderMobileMessages,
@@ -157,42 +158,7 @@ function mobileRenderLockScreen() {
 
             <div class="mobile-notifications">
 
-                <p class="mobile-notification-heading">
-                    NOTIFICATIONS
-                </p>
-
-                <article class="mobile-notification">
-                    <div class="notification-icon instagram-icon">◎</div>
-                    <div class="notification-content">
-                        <div class="notification-top">
-                            <strong>Instagram</strong>
-                            <small>now</small>
-                        </div>
-                        <p><b>yuna.jpg</b> liked your story.</p>
-                    </div>
-                </article>
-
-                <article class="mobile-notification">
-                    <div class="notification-icon message-icon">♡</div>
-                    <div class="notification-content">
-                        <div class="notification-top">
-                            <strong>Messages</strong>
-                            <small>5 min ago</small>
-                        </div>
-                        <p><b>Yuna</b> — are we still meeting tomorrow? ♡</p>
-                    </div>
-                </article>
-
-                <article class="mobile-notification">
-                    <div class="notification-icon calendar-icon">31</div>
-                    <div class="notification-content">
-                        <div class="notification-top">
-                            <strong>Calendar</strong>
-                            <small>20 min ago</small>
-                        </div>
-                        <p>Content planning · Tomorrow at 10:00</p>
-                    </div>
-                </article>
+             ${renderLockNotifications()}
 
             </div>
 

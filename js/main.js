@@ -31,6 +31,8 @@ import { renderMobile, initMobile } from "./mobile/mobile.js";
 import { initDesktop } from "./core/desktop.js";
 import { initWindowManager } from "./core/windowManager.js";
 import { initWidgetEngine, getWidgetEngine } from "./widgets/widgetEngine.js";
+import { initNotifications } from "./core/notifications.js";
+import { initBatteryNotifications } from "./core/notifications.js";
 
 // COMPONENTS
 import { initClock } from "./components/clock.js";
@@ -70,6 +72,8 @@ function initHisaeOS() {
     initWindowManager();
     initWidgetEngine();
     initClock();
+    initNotifications();
+    initBatteryNotifications();
 
     console.log("♡ Hisae OS successfully initialized!");
 
@@ -96,6 +100,7 @@ function initHisaeMobile() {
 
     if (mobileContainer) {
         initMobile(document.body);
+        initNotifications();
     }
 
     console.log("♡ Hisae Mobile successfully initialized!");

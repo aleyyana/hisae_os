@@ -12,6 +12,7 @@ import {
     formatEventTime
 } from "./calendarUtils.js";
 
+import { notify } from "../../core/notifications.js";
 
 
 export function renderCalendar(container) {
@@ -391,6 +392,14 @@ export function renderCalendar(container) {
             render();
         }
     }
+
+    notify({
+    app: "Calendar",
+    icon: "31",
+    type: "calendar",
+    title: "Content planning",
+    message: "You have a meeting with your manager in five minutes"
+});
 
     function handleKeydown(event) {
         if (event.key === "Escape" && activeEvent) {
