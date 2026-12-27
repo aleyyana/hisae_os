@@ -95,25 +95,25 @@ export const finderData = {
                         children: [
                             {
                                 id: "daily-001",
-                                name: "slow-morning.jpg",
+                                name: "",
                                 type: "file",
                                 extension: "jpg",
                                 category: "image",
                                 modified: "December 18, 2026",
                                 size: "2.4 MB",
-                                src: "/assets/images/finder/daily-life/slow-morning.jpg",
+                                src: "/assets/images/finder/dailyLife/hisae_2.jpg",
                                 alt: "A quiet morning at home",
                                 caption: "A slow morning ♡"
                             },
                             {
                                 id: "daily-002",
-                                name: "coffee-break.jpg",
+                                name: "",
                                 type: "file",
                                 extension: "jpg",
                                 category: "image",
                                 modified: "December 16, 2026",
                                 size: "1.9 MB",
-                                src: "/assets/images/finder/daily-life/coffee-break.jpg",
+                                src: "/assets/images/finder/dailyLife/hisae_3.jpg",
                                 alt: "Coffee on a table",
                                 caption: "Coffee break"
                             }
@@ -127,15 +127,27 @@ export const finderData = {
                         children: [
                             {
                                 id: "shoot-001",
-                                name: "studio-look-01.jpg",
+                                name: "",
                                 type: "file",
                                 extension: "jpg",
                                 category: "image",
                                 modified: "December 12, 2026",
                                 size: "3.1 MB",
-                                src: "/assets/images/finder/photoshoots/studio-look-01.jpg",
+                                src: "/assets/images/finder/photoshoots/hisae_7.jpg",
                                 alt: "Studio fashion portrait",
                                 caption: "Studio shoot — December"
+                            },
+                            {
+                                id:"shoot-002",
+                                name: "",
+                                type: "file",
+                                extension: "jpg",
+                                category: "image",
+                                modified: "December 10, 2026",
+                                size: "2.8 MB",
+                                src: "/assets/images/finder/photoshoots/hisae_8.jpg",
+                                alt: "Studio fashion portrait",
+                                caption: "Studio shoot — July"
                             }
                         ]
                     },

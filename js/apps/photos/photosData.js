@@ -60,7 +60,7 @@ export const photos = [
     {
         id: "photo-002",
         name: "coffee-break.jpg",
-        src: "/assets/images/finder/daily-life/coffee-break.jpg",
+        src: "/assets/images/finder/dailyLife/hisae_2.jpg",
         album: "daily-life",
         date: "2026-12-16",
         location: "Tokyo, Japan",
@@ -75,7 +75,7 @@ export const photos = [
     {
         id: "photo-003",
         name: "studio-look-01.jpg",
-        src: "/assets/images/finder/photoshoots/studio-look-01.jpg",
+        src: "/assets/images/finder/photoshoots/hisae_7.jpg",
         album: "photoshoots",
         date: "2026-12-12",
         location: "Tokyo, Japan",
@@ -90,7 +90,7 @@ export const photos = [
     {
         id: "photo-004",
         name: "friends-night.jpg",
-        src: "/assets/images/finder/friends/friends-night.jpg",
+        src: "/assets/images/finder/friends/hisae_9.jpg",
         album: "friends",
         date: "2026-11-28",
         location: "Tokyo, Japan",
@@ -105,7 +105,7 @@ export const photos = [
     {
         id: "photo-005",
         name: "weekend-away.jpg",
-        src: "/assets/images/finder/travel/weekend-away.jpg",
+        src: "/assets/images/finder/dailyLife/hisae_10.jpg",
         album: "travel",
         date: "2026-10-21",
         location: "Kyoto, Japan",
@@ -120,7 +120,7 @@ export const photos = [
     {
         id: "photo-006",
         name: "old-summer.jpg",
-        src: "/assets/images/finder/memories/old-summer.jpg",
+        src: "/assets/images/finder/memories/hisae_11.jpg",
         album: "memories",
         date: "2019-08-14",
         location: "Japan",

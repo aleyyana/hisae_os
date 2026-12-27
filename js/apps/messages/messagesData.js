@@ -2,25 +2,25 @@
 export const messageContacts = [
     {
         id: "contact-001",
-        name: "Yuna",
-        username: "yuna",
-        avatar: "/assets/images/contacts/yuna.jpg",
+        name: "Valentina",
+        username: "soulmate",
+        avatar: "/assets/icons/contacts/valentina.jpg",
         status: "Best friend",
         about: "probably looking for coffee ♡"
     },
     {
         id: "contact-002",
-        name: "Minji",
-        username: "minji",
-        avatar: "/assets/images/contacts/minji.jpg",
-        status: "Friend",
+        name: "Dad",
+        username: "dad",
+        avatar: "/assets/icons/contacts/dad.jpg",
+        status: "father",
         about: "little things, big dreams."
     },
     {
         id: "contact-003",
-        name: "Daniel",
-        username: "daniel",
-        avatar: "/assets/images/contacts/daniel.jpg",
+        name: "Sakura",
+        username: "sakura",
+        avatar: "/assets/icons/contacts/sakura.jpg",
         status: "Manager",
         about: "Working"
     },
@@ -28,18 +28,11 @@ export const messageContacts = [
         id: "contact-004",
         name: "Mom",
         username: "mom",
-        avatar: "/assets/images/contacts/mom.jpg",
+        avatar: "/assets/icons/contacts/mom.jpg",
         status: "Family",
         about: ""
     },
-    {
-        id: "contact-005",
-        name: "Sora",
-        username: "sora",
-        avatar: "/assets/images/contacts/sora.jpg",
-        status: "Friend",
-        about: "♡"
-    }
+
 ];
 
 export const conversations = [
@@ -208,47 +201,16 @@ export const conversations = [
                 time: "08:32",
                 type: "text",
                 content: "I'd like us to talk sometime."
+            },
+            {
+                id: "msg-022",
+                sender: "contact-004",
+                date: "2026-11-29",
+                time: "10:00",
+                type: "text",
+                content: "Please, answer me."
             }
         ]
     },
-    {
-        id: "conversation-005",
-        contactId: "contact-005",
-        pinned: false,
-        muted: false,
-        messages: [
-            {
-                id: "msg-018",
-                sender: "me",
-                date: "2026-12-16",
-                time: "15:40",
-                type: "text",
-                content: "are we still meeting on friday?"
-            },
-            {
-                id: "msg-019",
-                sender: "contact-005",
-                date: "2026-12-16",
-                time: "15:42",
-                type: "text",
-                content: "of course!! i found a new little café"
-            },
-            {
-                id: "msg-020",
-                sender: "contact-005",
-                date: "2026-12-16",
-                time: "15:43",
-                type: "text",
-                content: "sending you the address later"
-            },
-            {
-                id: "msg-021",
-                sender: "me",
-                date: "2026-12-16",
-                time: "15:44",
-                type: "text",
-                content: "can't wait ♡"
-            }
-        ]
-    }
+
 ];

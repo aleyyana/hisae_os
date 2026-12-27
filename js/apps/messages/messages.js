@@ -248,10 +248,6 @@ export function renderMessages(container) {
                     ${messagesHTML}
                 </div>
 
-                <div class="messages-readonly-footer">
-                    <span>♡</span>
-                    <span>Conversation archive · Read only</span>
-                </div>
             </section>
         `;
     }
