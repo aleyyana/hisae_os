@@ -1889,3 +1889,2672 @@ body.mobile-mode .hisae-mobile {
 .instagram-story-reply span {
     font-size: 25px;
 }
+
+
+
+/* =========================================
+   HISAE MOBILE — CALENDAR
+========================================= */
+
+.mobile-calendar {
+    position: relative;
+    min-height: 100%;
+    padding: 22px 17px 35px;
+    background: #f8f3ef;
+    color: #382329;
+    overflow-y: auto;
+    font-family: inherit;
+}
+
+.mobile-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.mobile-calendar-eyebrow {
+    color: #9c7d7e;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.mobile-calendar-header h1 {
+    margin: 5px 0 0;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.mobile-calendar-today {
+    border: 1px solid #d8c6bc;
+    background: transparent;
+    color: #713e47;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 11px;
+}
+
+.mobile-calendar-month {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.mobile-calendar-month h2 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.mobile-calendar-month button {
+    border: 0;
+    background: transparent;
+    color: #713e47;
+    font-size: 27px;
+    width: 35px;
+    height: 35px;
+}
+
+.mobile-calendar-weekdays,
+.mobile-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.mobile-calendar-weekdays {
+    margin-bottom: 9px;
+}
+
+.mobile-calendar-weekdays span {
+    color: #a38e88;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mobile-calendar-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
+    height: 48px;
+    padding: 7px 0 3px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #49363a;
+    font-size: 12px;
+}
+
+.mobile-calendar-day.empty {
+    pointer-events: none;
+}
+
+.mobile-calendar-day.today .mobile-calendar-day-number {
+    color: #713e47;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mobile-calendar-day.selected {
+    background: #713e47;
+    color: #fff8f2;
+}
+
+.mobile-calendar-day.selected .mobile-calendar-day-number {
+    color: #fff8f2;
+}
+
+.mobile-calendar-dots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    height: 5px;
+}
+
+.mobile-calendar-dots i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.mobile-calendar-agenda {
+    margin-top: 25px;
+    border-top: 1px solid #e6d9d1;
+    padding-top: 19px;
+}
+
+.mobile-calendar-agenda-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.mobile-calendar-agenda-header span {
+    color: #a38e88;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    font-weight: 600;
+}
+
+.mobile-calendar-agenda-header h3 {
+    margin: 5px 0 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.mobile-calendar-agenda-header small {
+    color: #a38e88;
+    font-size: 10px;
+}
+
+.mobile-calendar-events {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mobile-calendar-event {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 65px;
+    padding: 11px 12px;
+    border: 1px solid #eadfd8;
+    border-left: 3px solid var(--event-color, #c5a982);
+    border-radius: 10px;
+    background: #fffaf6;
+    color: #382329;
+    text-align: left;
+}
+
+.mobile-calendar-event-time {
+    min-width: 70px;
+    color: #9b8580;
+    font-size: 10px;
+}
+
+.mobile-calendar-event-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-calendar-event-content strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-calendar-event-content small {
+    color: #a38e88;
+    font-size: 10px;
+}
+
+.mobile-calendar-event-arrow {
+    color: #b49b91;
+    font-size: 20px;
+}
+
+.mobile-calendar-empty {
+    padding: 30px 10px;
+    text-align: center;
+    color: #a38e88;
+}
+
+.mobile-calendar-empty span {
+    color: #b58b91;
+    font-size: 25px;
+}
+
+.mobile-calendar-empty p {
+    margin: 8px 0 4px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #713e47;
+}
+
+.mobile-calendar-empty small {
+    font-size: 10px;
+}
+
+/* Event details popup */
+
+.mobile-calendar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(37, 25, 29, .42);
+    backdrop-filter: blur(4px);
+}
+
+.mobile-calendar-detail {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 75%;
+    overflow-y: auto;
+    padding: 22px 21px 28px;
+    border: 1px solid rgba(197, 169, 130, .5);
+    border-radius: 20px;
+    background: #fbf6f1;
+    color: #382329;
+    box-shadow: 0 12px 45px rgba(40, 20, 25, .2);
+}
+
+.mobile-calendar-detail-handle {
+    width: 36px;
+    height: 4px;
+    margin: -10px auto 22px;
+    border-radius: 5px;
+    background: #d9c9bf;
+}
+
+.mobile-calendar-detail-close {
+    position: absolute;
+    top: 14px;
+    right: 17px;
+    border: 0;
+    background: transparent;
+    color: #8d7472;
+    font-size: 25px;
+}
+
+.mobile-calendar-detail-category {
+    display: inline-block;
+    padding: 6px 10px;
+    border-left: 3px solid var(--event-color);
+    border-radius: 4px;
+    background: #f1e8e1;
+    color: #713e47;
+    font-size: 10px;
+}
+
+.mobile-calendar-detail h2 {
+    margin: 14px 0 22px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.mobile-calendar-detail-line {
+    display: flex;
+    gap: 13px;
+    margin: 17px 0;
+}
+
+.mobile-calendar-detail-line > span {
+    color: #a78383;
+    font-size: 18px;
+}
+
+.mobile-calendar-detail-line strong,
+.mobile-calendar-detail-description strong,
+.mobile-calendar-detail-notes strong {
+    font-size: 11px;
+}
+
+.mobile-calendar-detail-line p,
+.mobile-calendar-detail-description p,
+.mobile-calendar-detail-notes p {
+    margin: 5px 0 0;
+    color: #887572;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mobile-calendar-detail-description,
+.mobile-calendar-detail-notes {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e8dbd2;
+}
+
+
+/* =========================================
+   HISAE MOBILE — CALENDAR NIGHT MODE
+========================================= */
+
+.dark-mode .mobile-calendar {
+    background: #211b21;
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-calendar-eyebrow,
+.dark-mode .mobile-calendar-weekdays span,
+.dark-mode .mobile-calendar-agenda-header span,
+.dark-mode .mobile-calendar-agenda-header small {
+    color: #b49ba6;
+}
+
+.dark-mode .mobile-calendar-header h1,
+.dark-mode .mobile-calendar-agenda-header h3 {
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-calendar-today {
+    border-color: #69515e;
+    color: #e4c5cf;
+}
+
+.dark-mode .mobile-calendar-month button {
+    color: #e4c5cf;
+}
+
+.dark-mode .mobile-calendar-month h2 {
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-calendar-day {
+    color: #e9dce1;
+}
+
+.dark-mode .mobile-calendar-day.today .mobile-calendar-day-number {
+    color: #e9b9c7;
+}
+
+.dark-mode .mobile-calendar-day.selected {
+    background: #895467;
+    color: #fff;
+}
+
+.dark-mode .mobile-calendar-day.selected .mobile-calendar-day-number {
+    color: #fff;
+}
+
+.dark-mode .mobile-calendar-agenda {
+    border-color: #493944;
+}
+
+.dark-mode .mobile-calendar-event {
+    background: #302630;
+    border-color: #493944;
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-calendar-event-time,
+.dark-mode .mobile-calendar-event-content small {
+    color: #b9a2ad;
+}
+
+.dark-mode .mobile-calendar-event-arrow {
+    color: #c4a4b0;
+}
+
+.dark-mode .mobile-calendar-empty {
+    color: #b9a2ad;
+}
+
+.dark-mode .mobile-calendar-empty p {
+    color: #e4c5cf;
+}
+
+/* Event details */
+
+.dark-mode .mobile-calendar-detail {
+    background: #302630;
+    color: #f3e9e9;
+    border-color: #69515e;
+}
+
+.dark-mode .mobile-calendar-detail-category {
+    background: #493541;
+    color: #eacbd5;
+}
+
+.dark-mode .mobile-calendar-detail-close {
+    color: #e4c5cf;
+}
+
+.dark-mode .mobile-calendar-detail-line p,
+.dark-mode .mobile-calendar-detail-description p,
+.dark-mode .mobile-calendar-detail-notes p {
+    color: #c1aeb7;
+}
+
+.dark-mode .mobile-calendar-detail-description,
+.dark-mode .mobile-calendar-detail-notes {
+    border-color: #594452;
+}
+
+.dark-mode .mobile-calendar-detail-handle {
+    background: #755c6a;
+}
+
+
+/* =========================================
+   HISAE MOBILE — NOTES
+========================================= */
+
+.mobile-notes-screen {
+    background: #f8f3ef;
+    color: #382329;
+}
+
+.mobile-notes-list {
+    min-height: calc(100% - 53px);
+    padding: 18px 16px 35px;
+    background: #f8f3ef;
+    color: #382329;
+    overflow-y: auto;
+}
+
+.mobile-notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.mobile-notes-eyebrow {
+    color: #a38e88;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+
+.mobile-notes-header h1 {
+    margin: 5px 0;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.mobile-notes-header p {
+    margin: 0;
+    color: #a38e88;
+    font-size: 11px;
+}
+
+.mobile-notes-new {
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 50%;
+    background: #713e47;
+    color: white;
+    font-size: 25px;
+}
+
+.mobile-notes-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #e8dbd2;
+    border-radius: 11px;
+    background: #fffaf6;
+    color: #a38e88;
+}
+
+.mobile-notes-search span {
+    font-size: 22px;
+}
+
+.mobile-notes-search input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #382329;
+    font: inherit;
+    font-size: 12px;
+}
+
+.mobile-notes-categories {
+    display: flex;
+    gap: 8px;
+    margin: 16px -16px 23px;
+    padding: 0 16px 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.mobile-notes-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-notes-categories button {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: 1px solid #e4d6ce;
+    border-radius: 20px;
+    background: transparent;
+    color: #856e6c;
+    font-size: 10px;
+}
+
+.mobile-notes-categories button.active {
+    border-color: #713e47;
+    background: #713e47;
+    color: #fff8f2;
+}
+
+.mobile-notes-section {
+    margin-bottom: 25px;
+}
+
+.mobile-notes-section h2 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.mobile-notes-section h2 span {
+    color: #a77c82;
+}
+
+.mobile-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mobile-note-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 135px;
+    padding: 13px;
+    border: 1px solid #eadfd8;
+    border-radius: 11px;
+    background: #fffaf6;
+    color: #382329;
+    text-align: left;
+}
+
+.mobile-note-card-top {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 13px;
+    color: #a17d82;
+    font-size: 9px;
+}
+
+.mobile-note-pin {
+    font-size: 13px;
+}
+
+.mobile-note-card strong {
+    margin-bottom: 6px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.mobile-note-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 12px;
+    color: #9a8580;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.mobile-note-card small {
+    margin-top: auto;
+    color: #b19d95;
+    font-size: 9px;
+}
+
+.mobile-notes-empty {
+    grid-column: 1 / -1;
+    padding: 20px 0;
+    color: #a38e88;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Note editor */
+
+.mobile-note-editor {
+    min-height: calc(100% - 53px);
+    padding: 12px 17px 30px;
+    background: #fbf7f2;
+    color: #382329;
+    overflow-y: auto;
+}
+
+.mobile-note-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.mobile-note-editor-header > button {
+    border: 0;
+    background: transparent;
+    color: #713e47;
+    font-size: 29px;
+}
+
+.mobile-note-editor-header div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.mobile-note-editor-header div button {
+    border: 0;
+    background: transparent;
+    color: #8d6b70;
+    font-size: 11px;
+}
+
+.mobile-note-editor-header div button[data-note-save] {
+    color: #713e47;
+    font-weight: 700;
+}
+
+.mobile-note-editor-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    color: #a38e88;
+    font-size: 10px;
+}
+
+.mobile-note-title-input {
+    width: 100%;
+    margin-bottom: 17px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #382329;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.mobile-note-title-input::placeholder {
+    color: #b9a7a0;
+}
+
+.mobile-note-content {
+    min-height: 260px;
+    outline: none;
+    color: #59464a;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.mobile-note-content:empty::before {
+    content: attr(data-placeholder);
+    color: #b9a7a0;
+    pointer-events: none;
+}
+
+.mobile-note-content p {
+    margin: 0 0 13px;
+}
+
+.mobile-note-content h3 {
+    margin: 20px 0 8px;
+    color: #713e47;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.mobile-note-content ul,
+.mobile-note-content ol {
+    padding-left: 21px;
+}
+
+.mobile-note-content li {
+    padding-left: 3px;
+    margin-bottom: 5px;
+}
+
+.mobile-note-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #e8dbd2;
+    color: #a38e88;
+    font-size: 11px;
+}
+
+.mobile-note-editor-footer select {
+    padding: 8px 10px;
+    border: 1px solid #e4d6ce;
+    border-radius: 8px;
+    background: #fffaf6;
+    color: #713e47;
+    font-size: 11px;
+}
+
+/* Night mode */
+
+.dark-mode .mobile-notes-screen,
+.dark-mode .mobile-notes-list {
+    background: #211b21;
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-notes-header h1,
+.dark-mode .mobile-notes-section h2 {
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-notes-eyebrow,
+.dark-mode .mobile-notes-header p {
+    color: #b49ba6;
+}
+
+.dark-mode .mobile-notes-new {
+    background: #895467;
+}
+
+.dark-mode .mobile-notes-search {
+    border-color: #493944;
+    background: #302630;
+}
+
+.dark-mode .mobile-notes-search input {
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-notes-categories button {
+    border-color: #594452;
+    color: #d3bdc7;
+}
+
+.dark-mode .mobile-notes-categories button.active {
+    border-color: #895467;
+    background: #895467;
+    color: white;
+}
+
+.dark-mode .mobile-note-card {
+    border-color: #493944;
+    background: #302630;
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-note-card p,
+.dark-mode .mobile-note-card small {
+    color: #b9a2ad;
+}
+
+.dark-mode .mobile-note-card-top {
+    color: #d0a8b8;
+}
+
+.dark-mode .mobile-notes-empty {
+    color: #b9a2ad;
+}
+
+.dark-mode .mobile-note-editor {
+    background: #211b21;
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-note-editor-header > button,
+.dark-mode .mobile-note-editor-header div button {
+    color: #e4c5cf;
+}
+
+.dark-mode .mobile-note-title-input {
+    color: #f3e9e9;
+}
+
+.dark-mode .mobile-note-content {
+    color: #e5d7de;
+}
+
+.dark-mode .mobile-note-content h3 {
+    color: #e4b7c8;
+}
+
+.dark-mode .mobile-note-editor-footer {
+    border-color: #493944;
+    color: #b9a2ad;
+}
+
+.dark-mode .mobile-note-editor-footer select {
+    border-color: #594452;
+    background: #302630;
+    color: #e4c5cf;
+}
+
+
+/* =========================================
+   HISAE MOBILE — MAIL
+========================================= */
+
+.mobile-mail-screen {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #faf8f7;
+    color: #393331;
+    font-family: inherit;
+}
+
+.mobile-mail-screen button {
+    font: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* TOP BAR */
+
+.mobile-mail-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 22px 8px;
+}
+
+.mobile-mail-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    color: #a18d89;
+    font-weight: 700;
+}
+
+.mobile-mail-decoration {
+    font-size: 23px;
+    color: #bd929e;
+}
+
+/* HEADING */
+
+.mobile-mail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 22px 18px;
+}
+
+.mobile-mail-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.mobile-mail-heading p {
+    font-size: 11px;
+    color: #a18d89;
+    margin: 5px 0 0;
+}
+
+.mobile-mail-account {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #ead9dd;
+    color: #8d6571;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* SEARCH */
+
+.mobile-mail-search {
+    margin: 0 18px 17px;
+    height: 42px;
+    border-radius: 13px;
+    background: #f0ebea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+}
+
+.mobile-mail-search > span {
+    font-size: 21px;
+    color: #a18d89;
+}
+
+.mobile-mail-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    color: #393331;
+}
+
+/* FOLDERS */
+
+.mobile-mail-folders {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 0 18px 14px;
+    scrollbar-width: none;
+    flex-shrink: 0;
+}
+
+.mobile-mail-folders::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-mail-folder {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    border: 1px solid #e9dfdc;
+    background: transparent;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 10px !important;
+    color: #8c7c78 !important;
+    cursor: pointer;
+}
+
+.mobile-mail-folder.active {
+    background: #e9d7dc;
+    border-color: #e9d7dc;
+    color: #805d67 !important;
+}
+
+.mobile-mail-folder-icon {
+    font-size: 13px;
+}
+
+.mobile-mail-folder small {
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* EMAIL LIST */
+
+.mobile-mail-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 18px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #dfd1ce transparent;
+}
+
+.mobile-mail-row {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    text-align: left;
+    padding: 15px 3px;
+    border: none;
+    border-bottom: 1px solid #eee7e4;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mobile-mail-avatar {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #eadde0;
+    color: #936e79;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mobile-mail-row-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-mail-row-top,
+.mobile-mail-row-subject {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mobile-mail-row-top strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-mail-row-top time {
+    font-size: 9px;
+    color: #a18d89;
+    white-space: nowrap;
+}
+
+.mobile-mail-row-subject {
+    margin-top: 5px;
+}
+
+.mobile-mail-row-subject span:first-child {
+    font-size: 11px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mobile-mail-star {
+    color: #c99a75;
+    font-size: 13px;
+}
+
+.mobile-mail-row p {
+    margin: 5px 0 0;
+    font-size: 10px;
+    color: #a18d89;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mobile-mail-row.unread .mobile-mail-row-top strong,
+.mobile-mail-row.unread .mobile-mail-row-subject span:first-child {
+    font-weight: 800;
+    color: #403432;
+}
+
+.mobile-mail-attachment-label {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 9px;
+    color: #a17d88;
+}
+
+.mobile-mail-empty {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #a18d89;
+}
+
+.mobile-mail-empty span {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.mobile-mail-empty strong {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.mobile-mail-empty p {
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.mobile-mail-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 12px;
+    font-size: 9px;
+    color: #ad9994;
+    border-top: 1px solid #eee7e4;
+    flex-shrink: 0;
+}
+
+.mobile-mail-footer span:first-child {
+    color: #c18e9d;
+}
+
+/* EMAIL DETAIL */
+
+.mobile-mail-detail-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    border-bottom: 1px solid #eee7e4;
+    flex-shrink: 0;
+}
+
+.mobile-mail-detail-header button {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.mobile-mail-detail-header > span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-mail-detail-header .mobile-mail-detail-star {
+    font-size: 21px;
+    color: #a18d89;
+}
+
+.mobile-mail-detail-header .mobile-mail-detail-star.active {
+    color: #c99a75;
+}
+
+.mobile-mail-detail-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 23px 21px 30px;
+    scrollbar-width: thin;
+    scrollbar-color: #dfd1ce transparent;
+}
+
+.mobile-mail-subject h1 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 400;
+    margin: 9px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.mobile-mail-detail-label {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    color: #a18d89;
+    font-weight: 700;
+}
+
+.mobile-mail-favorite-tag {
+    display: inline-block;
+    font-size: 9px;
+    color: #a17d68;
+    background: #f0e5df;
+    padding: 5px 9px;
+    border-radius: 12px;
+}
+
+/* SENDER */
+
+.mobile-mail-sender {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 19px 0;
+    margin-top: 8px;
+    border-bottom: 1px solid #eee7e4;
+}
+
+.mobile-mail-avatar.large {
+    width: 43px;
+    height: 43px;
+}
+
+.mobile-mail-sender-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-mail-sender-info strong {
+    font-size: 11px;
+}
+
+.mobile-mail-sender-info span,
+.mobile-mail-sender-info small {
+    font-size: 9px;
+    color: #a18d89;
+    overflow-wrap: anywhere;
+}
+
+.mobile-mail-sender > time {
+    font-size: 9px;
+    color: #a18d89;
+    white-space: nowrap;
+    align-self: flex-start;
+    padding-top: 3px;
+}
+
+/* BODY */
+
+.mobile-mail-body {
+    padding: 22px 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #514542;
+    overflow-wrap: anywhere;
+}
+
+.mobile-mail-body p {
+    margin: 0 0 14px;
+}
+
+.mobile-mail-body ul {
+    padding-left: 20px;
+    margin: 10px 0 16px;
+}
+
+.mobile-mail-body li {
+    margin-bottom: 5px;
+}
+
+.mobile-mail-body strong {
+    color: #6f555b;
+}
+
+/* ATTACHMENTS */
+
+.mobile-mail-attachments {
+    border-top: 1px solid #eee7e4;
+    padding-top: 18px;
+}
+
+.mobile-mail-attachments h3 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.mobile-mail-attachment {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: #f1ebea;
+}
+
+.mobile-mail-attachment-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #e5d4d8;
+    color: #916d78;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.mobile-mail-attachment > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-mail-attachment strong {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.mobile-mail-attachment small {
+    font-size: 9px;
+    color: #a18d89;
+}
+
+.mobile-mail-attachment-note {
+    font-size: 9px;
+    color: #a18d89;
+}
+
+.mobile-mail-end {
+    text-align: center;
+    padding: 28px 0 10px;
+    color: #b49b9f;
+}
+
+.mobile-mail-end span {
+    font-size: 19px;
+}
+
+.mobile-mail-end p {
+    font-size: 9px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark-mode .mobile-mail-screen {
+    background: #211f23;
+    color: #eee5e6;
+}
+
+.dark-mode .mobile-mail-eyebrow,
+.dark-mode .mobile-mail-heading p,
+.dark-mode .mobile-mail-row-top time,
+.dark-mode .mobile-mail-row p,
+.dark-mode .mobile-mail-sender-info span,
+.dark-mode .mobile-mail-sender-info small,
+.dark-mode .mobile-mail-sender > time {
+    color: #a99a9e;
+}
+
+.dark-mode .mobile-mail-account {
+    background: #493a44;
+    color: #e5c4ce;
+}
+
+.dark-mode .mobile-mail-search {
+    background: #302c32;
+}
+
+.dark-mode .mobile-mail-search input {
+    color: #eee5e6;
+}
+
+.dark-mode .mobile-mail-folder {
+    border-color: #494047;
+    color: #c4b5b8 !important;
+}
+
+.dark-mode .mobile-mail-folder.active {
+    background: #59434e;
+    border-color: #59434e;
+    color: #f0dce2 !important;
+}
+
+.dark-mode .mobile-mail-row {
+    border-color: #39343a;
+}
+
+.dark-mode .mobile-mail-row.unread .mobile-mail-row-top strong,
+.dark-mode .mobile-mail-row.unread .mobile-mail-row-subject span:first-child {
+    color: #f4e9eb;
+}
+
+.dark-mode .mobile-mail-avatar {
+    background: #493a44;
+    color: #e5c4ce;
+}
+
+.dark-mode .mobile-mail-footer {
+    border-color: #39343a;
+    color: #a99a9e;
+}
+
+.dark-mode .mobile-mail-detail-header {
+    border-color: #39343a;
+}
+
+.dark-mode .mobile-mail-detail-header button {
+    color: #eee5e6;
+}
+
+.dark-mode .mobile-mail-sender {
+    border-color: #39343a;
+}
+
+.dark-mode .mobile-mail-body {
+    color: #ded3d5;
+}
+
+.dark-mode .mobile-mail-body strong {
+    color: #e6bdc9;
+}
+
+.dark-mode .mobile-mail-favorite-tag {
+    background: #493a44;
+    color: #e7c2ce;
+}
+
+.dark-mode .mobile-mail-attachments {
+    border-color: #39343a;
+}
+
+.dark-mode .mobile-mail-attachment {
+    background: #302c32;
+}
+
+.dark-mode .mobile-mail-attachment-icon {
+    background: #493a44;
+    color: #e5c4ce;
+}
+
+.dark-mode .mobile-mail-empty {
+    color: #a99a9e;
+}
+
+
+/* =========================================
+   HISAE MOBILE — DISCORD
+========================================= */
+
+.mobile-discord-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    background: #f8f6f7;
+    color: #39343a;
+}
+
+/* SERVER RAIL */
+
+.mobile-discord-server-rail {
+    width: 58px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    background: #eee9ed;
+    overflow-y: auto;
+}
+
+.mobile-discord-server-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #dcd1dc;
+    color: #806b82;
+    font-size: 19px;
+    cursor: pointer;
+    transition: border-radius .2s, background .2s;
+}
+
+.mobile-discord-server-icon.active {
+    border-radius: 14px;
+    background: #bda8bf;
+    color: white;
+}
+
+.mobile-discord-rail-divider {
+    width: 25px;
+    height: 1px;
+    background: #d4c9d2;
+}
+
+.mobile-discord-add-server {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e2d9e3;
+    color: #987e9a;
+    font-size: 22px;
+}
+
+/* MAIN SCREEN */
+
+.mobile-discord-screen {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #faf8f9;
+    font-family: inherit;
+}
+
+.mobile-discord-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 16px 10px;
+}
+
+.mobile-discord-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #a18d9f;
+}
+
+.mobile-discord-top-decoration {
+    font-size: 20px;
+    color: #b69ab7;
+}
+
+/* SERVER HEADING */
+
+.mobile-discord-server-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+}
+
+.mobile-discord-server-large-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #e8dce9;
+    color: #987c9a;
+    font-size: 23px;
+}
+
+.mobile-discord-server-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-discord-server-heading p {
+    margin: 5px 0 0;
+    color: #a18d9f;
+    font-size: 10px;
+}
+
+/* SECTIONS */
+
+.mobile-discord-members,
+.mobile-discord-channel-section {
+    padding: 12px 15px;
+}
+
+.mobile-discord-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.mobile-discord-section-heading > span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #a18d9f;
+}
+
+.mobile-discord-section-heading small {
+    font-size: 9px;
+    color: #b3a5b1;
+}
+
+/* MEMBERS */
+
+.mobile-discord-member-list {
+    display: flex;
+    gap: 13px;
+    overflow-x: auto;
+    padding: 3px 0 9px;
+    scrollbar-width: none;
+}
+
+.mobile-discord-member-list::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-discord-member {
+    min-width: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.mobile-discord-avatar {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: visible;
+    background: #e5d9e4;
+    display: grid;
+    place-items: center;
+    color: #8d748c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-discord-avatar img,
+.mobile-discord-message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.mobile-discord-status {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    right: -1px;
+    bottom: -1px;
+    border: 2px solid #faf8f9;
+    border-radius: 50%;
+    background: #aaa;
+}
+
+.mobile-discord-status.online {
+    background: #75b994;
+}
+
+.mobile-discord-status.idle {
+    background: #e1b46e;
+}
+
+.mobile-discord-member > span {
+    font-size: 9px;
+    color: #786c79;
+}
+
+/* CHANNELS */
+
+.mobile-discord-channel-section {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.mobile-discord-channel-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 10px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 11px;
+    background: #f0ebf0;
+    color: #625765;
+    text-align: left;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.mobile-discord-channel-icon {
+    width: 18px;
+    color: #a38ba5;
+    font-size: 16px;
+    text-align: center;
+}
+
+.mobile-discord-channel-arrow {
+    margin-left: auto;
+    font-size: 18px;
+    color: #b5a4b4;
+}
+
+.mobile-discord-footer {
+    padding: 13px;
+    text-align: center;
+    font-size: 9px;
+    color: #b19eb0;
+}
+
+/* CHANNEL HEADER */
+
+.mobile-discord-channel-header {
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-bottom: 1px solid #eee8ee;
+    background: #faf8f9;
+}
+
+.mobile-discord-channel-header button {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    color: #786b7b;
+    cursor: pointer;
+}
+
+.mobile-discord-channel-header > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mobile-discord-channel-header strong {
+    font-size: 12px;
+}
+
+.mobile-discord-channel-header small {
+    font-size: 9px;
+    color: #a18d9f;
+}
+
+.mobile-discord-channel-menu {
+    color: #a18d9f;
+    font-size: 19px;
+}
+
+/* CHAT INTRO */
+
+.mobile-discord-chat-intro {
+    padding: 22px 16px 14px;
+    flex-shrink: 0;
+}
+
+.mobile-discord-hashtag {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8dce9;
+    color: #927795;
+    font-size: 22px;
+}
+
+.mobile-discord-chat-intro h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 10px 0 5px;
+}
+
+.mobile-discord-chat-intro p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #897b89;
+    margin: 0 0 5px;
+}
+
+.mobile-discord-chat-intro small {
+    font-size: 9px;
+    color: #b09eaf;
+}
+
+/* SEARCH */
+
+.mobile-discord-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    margin: 0 13px 10px;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: #f0ebf0;
+    flex-shrink: 0;
+}
+
+.mobile-discord-search > span {
+    color: #a18d9f;
+    font-size: 18px;
+}
+
+.mobile-discord-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #514653;
+    font-size: 10px;
+}
+
+/* MESSAGE LIST */
+
+.mobile-discord-message-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 5px 11px 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #ded2df transparent;
+}
+
+.mobile-discord-date-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+    color: #b09eaf;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.mobile-discord-date-divider::before,
+.mobile-discord-date-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #eee7ee;
+}
+
+/* MESSAGE */
+
+.mobile-discord-message {
+    display: flex;
+    gap: 9px;
+    margin: 13px 0;
+}
+
+.mobile-discord-message.grouped {
+    margin-top: 3px;
+}
+
+.mobile-discord-message-avatar {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #e7dce8;
+    color: #8e7890;
+    font-size: 11px;
+}
+
+.mobile-discord-message-spacer {
+    width: 30px;
+    flex-shrink: 0;
+}
+
+.mobile-discord-message-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-discord-message-author {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 3px;
+}
+
+.mobile-discord-message-author strong {
+    font-size: 10px;
+    color: #625466;
+}
+
+.mobile-discord-message-author time {
+    font-size: 8px;
+    color: #b3a5b3;
+}
+
+.mobile-discord-message-content p {
+    font-size: 10px;
+    line-height: 1.55;
+    color: #786d7a;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-discord-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.mobile-discord-reactions span {
+    padding: 4px 7px;
+    border-radius: 8px;
+    background: #eee6ef;
+    color: #907994;
+    font-size: 9px;
+}
+
+.mobile-discord-no-messages {
+    padding: 30px 10px;
+    text-align: center;
+    color: #a18d9f;
+    font-size: 11px;
+}
+
+/* COMPOSER */
+
+.mobile-discord-composer {
+    min-height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-top: 1px solid #eee8ee;
+    background: #faf8f9;
+}
+
+.mobile-discord-composer button {
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-discord-attach {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #e9dfea;
+    color: #967b98;
+    font-size: 19px;
+}
+
+.mobile-discord-composer input {
+    flex: 1;
+    min-width: 0;
+    height: 35px;
+    padding: 0 11px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: #f0ebf0;
+    color: #514653;
+    font-size: 10px;
+}
+
+.mobile-discord-send {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: #c9b4ce;
+    color: white;
+    font-size: 14px;
+}
+
+/* VOICE CHANNEL */
+
+.mobile-discord-voice-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.mobile-discord-voice-icon {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    border-radius: 23px;
+    background: #e8dce9;
+    color: #927795;
+    font-size: 29px;
+}
+
+.mobile-discord-voice-content h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+    margin: 17px 0 6px;
+}
+
+.mobile-discord-voice-content p {
+    color: #a18d9f;
+    font-size: 11px;
+}
+
+.mobile-discord-voice-members {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.mobile-discord-voice-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.mobile-discord-voice-member span {
+    font-size: 9px;
+    color: #897b89;
+}
+
+.mobile-discord-voice-button {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #c9b4ce;
+    color: white;
+    font-size: 11px;
+}
+
+.mobile-discord-voice-content > small {
+    margin-top: 12px;
+    font-size: 8px;
+    color: #b09eaf;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark-mode .mobile-discord-layout {
+    background: #211f25;
+    color: #eee5ef;
+}
+
+.dark-mode .mobile-discord-server-rail {
+    background: #29252d;
+}
+
+.dark-mode .mobile-discord-server-icon {
+    background: #403644;
+    color: #d2bdd6;
+}
+
+.dark-mode .mobile-discord-server-icon.active {
+    background: #806887;
+    color: white;
+}
+
+.dark-mode .mobile-discord-rail-divider {
+    background: #49404c;
+}
+
+.dark-mode .mobile-discord-add-server {
+    background: #403644;
+    color: #d2bdd6;
+}
+
+.dark-mode .mobile-discord-screen,
+.dark-mode .mobile-discord-channel-header,
+.dark-mode .mobile-discord-composer {
+    background: #211f25;
+    color: #eee5ef;
+}
+
+.dark-mode .mobile-discord-server-large-icon,
+.dark-mode .mobile-discord-hashtag,
+.dark-mode .mobile-discord-voice-icon {
+    background: #403644;
+    color: #d2bdd6;
+}
+
+.dark-mode .mobile-discord-server-heading p,
+.dark-mode .mobile-discord-section-heading small,
+.dark-mode .mobile-discord-eyebrow,
+.dark-mode .mobile-discord-chat-intro small,
+.dark-mode .mobile-discord-message-author time {
+    color: #a99aab;
+}
+
+.dark-mode .mobile-discord-member > span,
+.dark-mode .mobile-discord-message-content p,
+.dark-mode .mobile-discord-chat-intro p {
+    color: #c3b6c5;
+}
+
+.dark-mode .mobile-discord-status {
+    border-color: #211f25;
+}
+
+.dark-mode .mobile-discord-channel-row {
+    background: #302b34;
+    color: #d8cbd9;
+}
+
+.dark-mode .mobile-discord-channel-header {
+    border-color: #39333e;
+}
+
+.dark-mode .mobile-discord-channel-header button {
+    color: #e4d7e5;
+}
+
+.dark-mode .mobile-discord-search,
+.dark-mode .mobile-discord-composer input {
+    background: #302b34;
+}
+
+.dark-mode .mobile-discord-search input,
+.dark-mode .mobile-discord-composer input {
+    color: #eee5ef;
+}
+
+.dark-mode .mobile-discord-date-divider::before,
+.dark-mode .mobile-discord-date-divider::after {
+    background: #39333e;
+}
+
+.dark-mode .mobile-discord-message-author strong {
+    color: #e1d1e4;
+}
+
+.dark-mode .mobile-discord-message-spacer {
+    color: #c3b6c5;
+}
+
+.dark-mode .mobile-discord-reactions span {
+    background: #403644;
+    color: #d2bdd6;
+}
+
+.dark-mode .mobile-discord-composer {
+    border-color: #39333e;
+}
+
+.dark-mode .mobile-discord-attach {
+    background: #403644;
+    color: #d2bdd6;
+}
+
+.dark-mode .mobile-discord-send,
+.dark-mode .mobile-discord-voice-button {
+    background: #806887;
+}
+
+.dark-mode .mobile-discord-voice-content p,
+.dark-mode .mobile-discord-voice-content > small {
+    color: #a99aab;
+}
+
+
+/* =========================================
+   MOBILE PHOTOS — VELVET ARCHIVE
+========================================= */
+
+.mobile-photos-screen {
+    min-height: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 28px 18px 40px;
+    background: #faf7f6;
+    color: #393238;
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
+
+.mobile-photos-screen::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-photos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.mobile-photos-eyebrow {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a78d9b;
+    margin-bottom: 7px;
+}
+
+.mobile-photos-header h1,
+.mobile-photos-subheader h1 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.mobile-photos-header p {
+    color: #a3979d;
+    font-size: 11px;
+    margin: 6px 0 0;
+}
+
+.mobile-photos-header-icon {
+    font-size: 29px;
+    color: #c59eaf;
+}
+
+.mobile-photos-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f0e9ed;
+    border-radius: 12px;
+    padding: 0 13px;
+    height: 43px;
+    margin-bottom: 20px;
+}
+
+.mobile-photos-search > span {
+    font-size: 20px;
+    color: #9e8794;
+}
+
+.mobile-photos-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #51434c;
+    font-size: 12px;
+}
+
+.mobile-photos-search input::placeholder {
+    color: #aa9da4;
+}
+
+.mobile-photos-albums {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    margin: 0 -18px 15px;
+    padding-left: 18px;
+    padding-right: 18px;
+    scrollbar-width: none;
+}
+
+.mobile-photos-albums::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-photos-album {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border: 1px solid #e9dfe5;
+    border-radius: 20px;
+    background: #fff;
+    color: #81717b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.mobile-photos-album-icon {
+    font-size: 13px;
+}
+
+.mobile-photos-album small {
+    color: #b6a6af;
+    font-size: 9px;
+}
+
+.mobile-photos-album.active {
+    background: #eadde5;
+    border-color: #eadde5;
+    color: #715765;
+}
+
+.mobile-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.mobile-photo-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.mobile-photo-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1.15;
+    position: relative;
+    overflow: hidden;
+    background: #eee5e9;
+}
+
+.mobile-photo-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.mobile-photo-card:active img {
+    transform: scale(1.04);
+}
+
+.mobile-photo-favorite {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    color: white;
+    font-size: 14px;
+    text-shadow: 0 1px 5px #55434d;
+}
+
+.mobile-photos-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    color: #a18d99;
+}
+
+.mobile-photos-empty > span {
+    font-size: 34px;
+    color: #c5a6b6;
+}
+
+.mobile-photos-empty h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 19px;
+    color: #695663;
+    margin: 12px 0 6px;
+}
+
+.mobile-photos-empty p {
+    font-size: 11px;
+}
+
+.mobile-photos-footer {
+    text-align: center;
+    color: #b5a4ad;
+    font-size: 10px;
+    padding: 28px 0 10px;
+}
+
+/* Memories */
+
+.mobile-memory-years {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+}
+
+.mobile-memory-year {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+}
+
+.mobile-memory-cover {
+    position: relative;
+    width: 112px;
+    height: 105px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eee5e9;
+}
+
+.mobile-memory-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mobile-memory-cover span {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    padding: 4px 7px;
+    border-radius: 10px;
+    background: #ffffffd9;
+    color: #705b68;
+    font-size: 9px;
+}
+
+.mobile-memory-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mobile-memory-info strong {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.mobile-memory-info span {
+    color: #a18d99;
+    font-size: 10px;
+}
+
+.mobile-photos-subheader {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mobile-photos-subheader > button {
+    border: 0;
+    background: #f0e9ed;
+    color: #806b78;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 25px;
+}
+
+.mobile-photos-subheader > div {
+    flex: 1;
+}
+
+.mobile-photos-subheader > div span {
+    color: #a78d9b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.mobile-memory-description {
+    font-size: 11px;
+    color: #a18d99;
+    margin: 18px 0;
+}
+
+/* Photo viewer */
+
+.mobile-photo-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000005;
+    display: flex;
+    flex-direction: column;
+    background: #171417;
+    color: #fff;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.mobile-photo-viewer-header {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 17px;
+}
+
+.mobile-photo-viewer-header > button {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 25px;
+    width: 35px;
+    height: 40px;
+}
+
+.mobile-photo-viewer-header > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+}
+
+.mobile-photo-viewer-header strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-photo-viewer-header span {
+    font-size: 9px;
+    color: #a99da5;
+}
+
+.mobile-photo-viewer-header > button.is-favorite {
+    color: #e6a8c1;
+}
+
+.mobile-photo-viewer-image {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.mobile-photo-viewer-image img {
+    max-width: calc(100% - 70px);
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.mobile-photo-viewer-image button {
+    flex: 0 0 30px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+    opacity: 0.8;
+}
+
+.mobile-photo-viewer-image button:disabled {
+    opacity: 0.15;
+}
+
+.mobile-photo-viewer-details {
+    padding: 20px 22px 10px;
+}
+
+.mobile-photo-location {
+    color: #c3a9b8;
+    font-size: 10px;
+}
+
+.mobile-photo-viewer-details h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 10px 0 6px;
+}
+
+.mobile-photo-viewer-details p {
+    color: #b9afb6;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.mobile-photo-filename {
+    display: block;
+    margin-top: 13px;
+    color: #766b73;
+    font-size: 9px;
+}
+
+.mobile-photo-viewer-counter {
+    text-align: center;
+    color: #8d8189;
+    font-size: 10px;
+    padding: 10px 0 17px;
+}
+
+/* Dark mode */
+
+.dark-mode .mobile-photos-screen {
+    background: #201c22;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-photos-eyebrow,
+.dark-mode .mobile-photos-header p,
+.dark-mode .mobile-memory-info span,
+.dark-mode .mobile-memory-description {
+    color: #b49bab;
+}
+
+.dark-mode .mobile-photos-search {
+    background: #302832;
+}
+
+.dark-mode .mobile-photos-search input {
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-photos-search input::placeholder {
+    color: #8f7e8b;
+}
+
+.dark-mode .mobile-photos-album {
+    background: #2b242c;
+    border-color: #443642;
+    color: #c5b3c0;
+}
+
+.dark-mode .mobile-photos-album.active {
+    background: #574253;
+    border-color: #70566a;
+    color: #f3e5ee;
+}
+
+.dark-mode .mobile-photos-empty h3 {
+    color: #e5d3df;
+}
+
+.dark-mode .mobile-memory-cover span {
+    background: #2b242ce8;
+    color: #f0e3eb;
+}
+
+.dark-mode .mobile-photos-subheader > button {
+    background: #302832;
+    color: #e8d7e2;
+}
+
+.dark-mode .mobile-photos-footer {
+    color: #887783;
+}
