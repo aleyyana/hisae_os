@@ -79,19 +79,27 @@ import {
     resetMobileCamera
 } from "./apps/camera.js";
 
+import {
+    renderMobilePhone,
+    handleMobilePhoneClick,
+    handleMobilePhoneInput,
+    resetMobilePhone
+} from "./apps/phone.js";
+
 
 const MOBILE_APPS = [
-    { id: "messages", name: "Messages", icon: "💬", color: "#e9c6d6" },
-    { id: "instagram", name: "Instagram", icon: "📸", color: "#e8c5c9" },
-    { id: "camera", name: "Camera", icon: "📷", color: "#e6d9d2" },
-    { id: "photos", name: "Photos", icon: "🌷", color: "#f0d7df" },
-    { id: "mail", name: "Mail", icon: "✉", color: "#d9d2e8" },
-    { id: "netflix", name: "Netflix", icon: "🎬", color: "#e8c3c5" },
-    { id: "discord", name: "Discord", icon: "🎮", color: "#d6d3e9" },
-    { id: "calendar", name: "Calendar", icon: "📅", color: "#eee0d5" },
-    { id: "notes", name: "Notes", icon: "📝", color: "#eee4c9" },
-    { id: "music", name: "Music", icon: "🎧", color: "#ded0e9" },
-    { id: "safari", name: "Safari", icon: "🧭", color: "#d2e1eb" },
+    { id: "messages", name: "Messages", icon: "/assets/icons/apps/messages.jpg"},
+    { id: "instagram", name: "Instagram", icon: "/assets/icons/apps/instagram.jpg" },
+    { id: "camera", name: "Camera", icon: "/assets/icons/apps/camera.jpg"},
+    { id: "photos", name: "Photos", icon: "/assets/icons/apps/photos.jpg"},
+    { id: "mail", name: "Mail", icon: "/assets/icons/apps/mail.jpg"},
+    { id: "netflix", name: "Netflix", icon: "/assets/icons/apps/netflix.jpg"},
+    { id: "discord", name: "Discord", icon: "/assets/icons/apps/discord.jpg"},
+    { id: "calendar", name: "Calendar", icon: "/assets/icons/apps/calendar.jpg" },
+    { id: "notes", name: "Notes", icon: "/assets/icons/apps/notes.jpg"},
+    { id: "music", name: "Music", icon: "/assets/icons/apps/music.jpg"},
+    { id: "safari", name: "Safari", icon: "/assets/icons/apps/safari.jpg"},
+    { id: "phone", name: "phone", icon: "/assets/icons/apps/phone.jpg"},
 ];
 
 let mobileUnlocked = false;
@@ -141,7 +149,7 @@ function mobileRenderLockScreen() {
                     <span class="weather-icon">☀</span>
                     <div>
                         <strong>18°</strong>
-                        <small>Tokyo · Clear sky</small>
+                        <small>Seoul</small>
                     </div>
                 </div>
 
@@ -212,7 +220,7 @@ function mobileRenderAppIcon(app) {
     return `
         <button class="mobile-app-icon" data-mobile-app="${app.id}">
             <span class="mobile-app-picture" style="--app-color: ${app.color}">
-                ${app.icon}
+                <img src="${app.icon}" alt="${app.name}">
             </span>
             <span class="mobile-app-name">${app.name}</span>
         </button>
@@ -336,6 +344,10 @@ function mobileRenderAppScreen(appId) {
     return renderMobileCamera();
     }
 
+    if (appId === "phone") {
+    return renderMobilePhone();
+    }
+
     return `
         <section class="mobile-app-screen">
 
@@ -397,6 +409,7 @@ export function initMobile(container) {
     resetMobilePhotos();
     resetMobileNetflix();
     resetMobileCamera();
+    resetMobilePhone();
 
 
     const refresh = () => {
@@ -516,6 +529,11 @@ export function initMobile(container) {
             handleMobileDiscordClick(event, refresh)
         ) return;
 
+        if (
+            activeMobileApp === "phone" &&
+            handleMobilePhoneClick(event, refresh)
+        ) return;
+
     });
 
     // Search input
@@ -548,6 +566,10 @@ export function initMobile(container) {
         }
         if (activeMobileApp === "netflix") {
             handleMobileNetflixInput(event);
+        }
+
+        if (activeMobileApp === "phone") {
+            handleMobilePhoneInput(event);
         }
     });
 
