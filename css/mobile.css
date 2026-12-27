@@ -5195,3 +5195,1349 @@ body.mobile-mode .hisae-mobile {
 .dark-mode .mobile-music-back {
     color: #c3a9b8;
 }
+
+
+/* =========================================
+   MOBILE SAFARI — VELVET ARCHIVE
+========================================= */
+
+.mobile-safari-screen {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #faf8f7;
+    color: #393239;
+}
+
+.mobile-safari-topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 19px 8px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mobile-safari-address {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 39px;
+    margin: 4px 14px 10px;
+    padding: 0 11px;
+    border: 1px solid #e8dfe4;
+    border-radius: 11px;
+    background: #f0eaee;
+    color: #947f8d;
+}
+
+.mobile-safari-address > span {
+    font-size: 17px;
+}
+
+.mobile-safari-address input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #51434c;
+    font-size: 11px;
+}
+
+.mobile-safari-address input::placeholder {
+    color: #a99ba4;
+}
+
+.mobile-safari-address button {
+    border: 0;
+    background: transparent;
+    color: #795f70;
+    font-size: 16px;
+}
+
+.mobile-safari-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.mobile-safari-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Start page */
+
+.mobile-safari-home {
+    padding: 19px 19px 28px;
+}
+
+.mobile-safari-welcome {
+    padding: 15px 0 25px;
+}
+
+.mobile-safari-welcome > span {
+    color: #ad91a1;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.mobile-safari-welcome h1 {
+    margin: 14px 0 8px;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.mobile-safari-welcome h1 i {
+    color: #bd8da9;
+    font-style: normal;
+}
+
+.mobile-safari-welcome p {
+    color: #a3979d;
+    font-size: 11px;
+}
+
+.mobile-safari-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 13px;
+}
+
+.mobile-safari-section-title h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.mobile-safari-section-title > span {
+    color: #bd8da9;
+}
+
+.mobile-safari-section-title button {
+    border: 0;
+    background: transparent;
+    color: #a88a9b;
+    font-size: 10px;
+}
+
+.mobile-safari-bookmarks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mobile-safari-bookmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.mobile-safari-bookmark > span {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    border: 1px solid #eadfe6;
+    border-radius: 15px;
+    background: #f1e8ed;
+    color: #795f70;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.mobile-safari-bookmark small {
+    overflow: hidden;
+    max-width: 100%;
+    color: #8e7d87;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-safari-recent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-safari-recent button,
+.mobile-safari-history-list button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 4px;
+    border: 0;
+    border-bottom: 1px solid #eee7eb;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.mobile-safari-recent-icon,
+.mobile-safari-history-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f0e7ed;
+    color: #97798b;
+    font-size: 16px;
+}
+
+.mobile-safari-recent button > span:nth-child(2),
+.mobile-safari-history-list button > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-safari-recent strong,
+.mobile-safari-history-list strong {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-safari-recent small,
+.mobile-safari-history-list small {
+    color: #a3979d;
+    font-size: 9px;
+}
+
+.mobile-safari-recent i,
+.mobile-safari-history-list i {
+    color: #b6a4af;
+    font-size: 17px;
+    font-style: normal;
+}
+
+/* Website pages */
+
+.mobile-safari-site {
+    min-height: 100%;
+    padding: 0 20px 30px;
+    background: #fffafc;
+    color: #493c44;
+}
+
+.mobile-safari-site-header {
+    padding: 34px 0 27px;
+    text-align: center;
+}
+
+.mobile-safari-site-header > span {
+    color: #ae8b9e;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.mobile-safari-site-header h1 {
+    margin: 13px 0 7px;
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 400;
+}
+
+.mobile-safari-site-header p {
+    margin: 0;
+    color: #a48f9b;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.mobile-safari-site-description {
+    padding: 13px 0;
+    border-top: 1px solid #eee3e9;
+    border-bottom: 1px solid #eee3e9;
+    color: #9e8795;
+    font-size: 10px;
+    text-align: center;
+}
+
+.mobile-safari-site-content {
+    padding-top: 10px;
+}
+
+.mobile-safari-article {
+    padding: 22px 0;
+    border-bottom: 1px solid #eee6eb;
+}
+
+.mobile-safari-article > span {
+    color: #ad8ca0;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+.mobile-safari-article h2 {
+    margin: 11px 0;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 400;
+}
+
+.mobile-safari-article p {
+    color: #766b72;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.mobile-safari-article small {
+    display: inline-block;
+    margin-top: 5px;
+    color: #b28fa2;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.mobile-safari-site-footer {
+    padding: 30px 0 10px;
+    color: #b69aaa;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Site themes */
+
+.mobile-safari-site.theme-dark {
+    background: #222126;
+    color: #eee8ed;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-header > span,
+.mobile-safari-site.theme-dark .mobile-safari-article > span,
+.mobile-safari-site.theme-dark .mobile-safari-article small {
+    color: #c5a3bc;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-description,
+.mobile-safari-site.theme-dark .mobile-safari-article {
+    border-color: #49404a;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-description,
+.mobile-safari-site.theme-dark .mobile-safari-article p {
+    color: #b9adb8;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-header p {
+    color: #bda9ba;
+}
+
+.mobile-safari-site.theme-video {
+    background: #fff;
+    color: #252525;
+}
+
+.mobile-safari-site.theme-video .mobile-safari-site-header h1 {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+.mobile-safari-site.theme-video .mobile-safari-article h2 {
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+}
+
+.mobile-safari-site.theme-video .mobile-safari-article small {
+    color: #e05b5b;
+}
+
+.mobile-safari-site.theme-pin {
+    background: #fff8f6;
+    color: #382d2e;
+}
+
+.mobile-safari-site.theme-pin .mobile-safari-site-header h1 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
+.mobile-safari-site.theme-pin .mobile-safari-article {
+    padding: 20px 15px;
+    margin: 13px 0;
+    border: 0;
+    border-radius: 12px;
+    background: #f4e7e4;
+}
+
+.mobile-safari-site.theme-twitch {
+    background: #f8f5ff;
+    color: #352b48;
+}
+
+.mobile-safari-site.theme-twitch .mobile-safari-site-header h1 {
+    color: #7954b8;
+}
+
+.mobile-safari-site.theme-twitch .mobile-safari-article small {
+    color: #8b65c8;
+}
+
+/* History and tabs */
+
+.mobile-safari-panel {
+    min-height: 100%;
+    padding: 15px 18px 25px;
+}
+
+.mobile-safari-panel > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.mobile-safari-panel > header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.mobile-safari-panel > header button {
+    border: 0;
+    background: transparent;
+    color: #96798a;
+    font-size: 12px;
+}
+
+.mobile-safari-panel-caption {
+    margin-bottom: 12px;
+    color: #ad91a1;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.mobile-safari-empty {
+    padding: 30px 0;
+    color: #a3979d;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.mobile-safari-tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.mobile-safari-tab-card {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e9dfe5;
+    border-radius: 12px;
+    background: #f4eef2;
+    color: #554650;
+    text-align: left;
+}
+
+.mobile-safari-tab-card.active {
+    border: 2px solid #b38da5;
+}
+
+.mobile-safari-tab-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 125px;
+    padding: 10px;
+    background: #fffafc;
+}
+
+.mobile-safari-tab-preview > span {
+    color: #b18ca3;
+    font-size: 23px;
+}
+
+.mobile-safari-tab-preview strong {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.mobile-safari-tab-preview small {
+    color: #a3979d;
+    font-size: 8px;
+}
+
+.mobile-safari-tab-title {
+    display: block;
+    overflow: hidden;
+    padding: 10px;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-safari-tab-close {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #e7dce4;
+    color: #795f70;
+    font-size: 15px;
+}
+
+/* Error page */
+
+.mobile-safari-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 25px;
+    text-align: center;
+}
+
+.mobile-safari-error > span {
+    color: #b69aaa;
+    font-size: 37px;
+}
+
+.mobile-safari-error h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.mobile-safari-error p {
+    color: #a3979d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mobile-safari-error button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 20px;
+    background: #eadde5;
+    color: #795f70;
+    font-size: 10px;
+}
+
+/* Toolbar */
+
+.mobile-safari-toolbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-height: 49px;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e9dfe5;
+    background: #faf8f7;
+}
+
+.mobile-safari-toolbar button {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    color: #856c7d;
+    font-size: 22px;
+}
+
+.mobile-safari-toolbar button:disabled {
+    opacity: 0.3;
+}
+
+.mobile-safari-toolbar button span {
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid currentColor;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+/* Dark mode */
+
+.dark-mode .mobile-safari-screen {
+    background: #201c22;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-address {
+    border-color: #443642;
+    background: #302832;
+}
+
+.dark-mode .mobile-safari-address input {
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-bookmark > span {
+    border-color: #493b47;
+    background: #382e38;
+    color: #e5c8dc;
+}
+
+.dark-mode .mobile-safari-bookmark small,
+.dark-mode .mobile-safari-welcome p {
+    color: #ad9aa8;
+}
+
+.dark-mode .mobile-safari-recent button,
+.dark-mode .mobile-safari-history-list button {
+    border-color: #403640;
+}
+
+.dark-mode .mobile-safari-recent-icon,
+.dark-mode .mobile-safari-history-icon {
+    background: #382e38;
+    color: #d3aec5;
+}
+
+.dark-mode .mobile-safari-recent small,
+.dark-mode .mobile-safari-history-list small {
+    color: #ad9aa8;
+}
+
+.dark-mode .mobile-safari-toolbar {
+    border-color: #443642;
+    background: #201c22;
+}
+
+.dark-mode .mobile-safari-toolbar button {
+    color: #c7a8bc;
+}
+
+.dark-mode .mobile-safari-panel > header button {
+    color: #c7a8bc;
+}
+
+.dark-mode .mobile-safari-tab-card {
+    border-color: #493b47;
+    background: #302832;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-tab-preview {
+    background: #29232b;
+}
+
+.dark-mode .mobile-safari-tab-close {
+    background: #493b47;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-error p {
+    color: #ad9aa8;
+}
+
+.dark-mode .mobile-safari-error button {
+    background: #493b47;
+    color: #eee5eb;
+}
+
+
+/* =========================================
+   MOBILE SAFARI — VELVET ARCHIVE
+========================================= */
+
+.mobile-safari-screen {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #faf8f7;
+    color: #393239;
+}
+
+.mobile-safari-topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 19px 8px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mobile-safari-address {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 39px;
+    margin: 4px 14px 10px;
+    padding: 0 11px;
+    border: 1px solid #e8dfe4;
+    border-radius: 11px;
+    background: #f0eaee;
+    color: #947f8d;
+}
+
+.mobile-safari-address > span {
+    font-size: 17px;
+}
+
+.mobile-safari-address input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #51434c;
+    font-size: 11px;
+}
+
+.mobile-safari-address input::placeholder {
+    color: #a99ba4;
+}
+
+.mobile-safari-address button {
+    border: 0;
+    background: transparent;
+    color: #795f70;
+    font-size: 16px;
+}
+
+.mobile-safari-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.mobile-safari-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Start page */
+
+.mobile-safari-home {
+    padding: 19px 19px 28px;
+}
+
+.mobile-safari-welcome {
+    padding: 15px 0 25px;
+}
+
+.mobile-safari-welcome > span {
+    color: #ad91a1;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.mobile-safari-welcome h1 {
+    margin: 14px 0 8px;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.mobile-safari-welcome h1 i {
+    color: #bd8da9;
+    font-style: normal;
+}
+
+.mobile-safari-welcome p {
+    color: #a3979d;
+    font-size: 11px;
+}
+
+.mobile-safari-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 13px;
+}
+
+.mobile-safari-section-title h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.mobile-safari-section-title > span {
+    color: #bd8da9;
+}
+
+.mobile-safari-section-title button {
+    border: 0;
+    background: transparent;
+    color: #a88a9b;
+    font-size: 10px;
+}
+
+.mobile-safari-bookmarks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mobile-safari-bookmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.mobile-safari-bookmark > span {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    border: 1px solid #eadfe6;
+    border-radius: 15px;
+    background: #f1e8ed;
+    color: #795f70;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.mobile-safari-bookmark small {
+    overflow: hidden;
+    max-width: 100%;
+    color: #8e7d87;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-safari-recent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-safari-recent button,
+.mobile-safari-history-list button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 4px;
+    border: 0;
+    border-bottom: 1px solid #eee7eb;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.mobile-safari-recent-icon,
+.mobile-safari-history-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f0e7ed;
+    color: #97798b;
+    font-size: 16px;
+}
+
+.mobile-safari-recent button > span:nth-child(2),
+.mobile-safari-history-list button > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-safari-recent strong,
+.mobile-safari-history-list strong {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-safari-recent small,
+.mobile-safari-history-list small {
+    color: #a3979d;
+    font-size: 9px;
+}
+
+.mobile-safari-recent i,
+.mobile-safari-history-list i {
+    color: #b6a4af;
+    font-size: 17px;
+    font-style: normal;
+}
+
+/* Website pages */
+
+.mobile-safari-site {
+    min-height: 100%;
+    padding: 0 20px 30px;
+    background: #fffafc;
+    color: #493c44;
+}
+
+.mobile-safari-site-header {
+    padding: 34px 0 27px;
+    text-align: center;
+}
+
+.mobile-safari-site-header > span {
+    color: #ae8b9e;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.mobile-safari-site-header h1 {
+    margin: 13px 0 7px;
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 400;
+}
+
+.mobile-safari-site-header p {
+    margin: 0;
+    color: #a48f9b;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.mobile-safari-site-description {
+    padding: 13px 0;
+    border-top: 1px solid #eee3e9;
+    border-bottom: 1px solid #eee3e9;
+    color: #9e8795;
+    font-size: 10px;
+    text-align: center;
+}
+
+.mobile-safari-site-content {
+    padding-top: 10px;
+}
+
+.mobile-safari-article {
+    padding: 22px 0;
+    border-bottom: 1px solid #eee6eb;
+}
+
+.mobile-safari-article > span {
+    color: #ad8ca0;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+.mobile-safari-article h2 {
+    margin: 11px 0;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 400;
+}
+
+.mobile-safari-article p {
+    color: #766b72;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.mobile-safari-article small {
+    display: inline-block;
+    margin-top: 5px;
+    color: #b28fa2;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.mobile-safari-site-footer {
+    padding: 30px 0 10px;
+    color: #b69aaa;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Site themes */
+
+.mobile-safari-site.theme-dark {
+    background: #222126;
+    color: #eee8ed;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-header > span,
+.mobile-safari-site.theme-dark .mobile-safari-article > span,
+.mobile-safari-site.theme-dark .mobile-safari-article small {
+    color: #c5a3bc;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-description,
+.mobile-safari-site.theme-dark .mobile-safari-article {
+    border-color: #49404a;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-description,
+.mobile-safari-site.theme-dark .mobile-safari-article p {
+    color: #b9adb8;
+}
+
+.mobile-safari-site.theme-dark .mobile-safari-site-header p {
+    color: #bda9ba;
+}
+
+.mobile-safari-site.theme-video {
+    background: #fff;
+    color: #252525;
+}
+
+.mobile-safari-site.theme-video .mobile-safari-site-header h1 {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+.mobile-safari-site.theme-video .mobile-safari-article h2 {
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+}
+
+.mobile-safari-site.theme-video .mobile-safari-article small {
+    color: #e05b5b;
+}
+
+.mobile-safari-site.theme-pin {
+    background: #fff8f6;
+    color: #382d2e;
+}
+
+.mobile-safari-site.theme-pin .mobile-safari-site-header h1 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
+.mobile-safari-site.theme-pin .mobile-safari-article {
+    padding: 20px 15px;
+    margin: 13px 0;
+    border: 0;
+    border-radius: 12px;
+    background: #f4e7e4;
+}
+
+.mobile-safari-site.theme-twitch {
+    background: #f8f5ff;
+    color: #352b48;
+}
+
+.mobile-safari-site.theme-twitch .mobile-safari-site-header h1 {
+    color: #7954b8;
+}
+
+.mobile-safari-site.theme-twitch .mobile-safari-article small {
+    color: #8b65c8;
+}
+
+/* History and tabs */
+
+.mobile-safari-panel {
+    min-height: 100%;
+    padding: 15px 18px 25px;
+}
+
+.mobile-safari-panel > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.mobile-safari-panel > header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.mobile-safari-panel > header button {
+    border: 0;
+    background: transparent;
+    color: #96798a;
+    font-size: 12px;
+}
+
+.mobile-safari-panel-caption {
+    margin-bottom: 12px;
+    color: #ad91a1;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.mobile-safari-empty {
+    padding: 30px 0;
+    color: #a3979d;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.mobile-safari-tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.mobile-safari-tab-card {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e9dfe5;
+    border-radius: 12px;
+    background: #f4eef2;
+    color: #554650;
+    text-align: left;
+}
+
+.mobile-safari-tab-card.active {
+    border: 2px solid #b38da5;
+}
+
+.mobile-safari-tab-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 125px;
+    padding: 10px;
+    background: #fffafc;
+}
+
+.mobile-safari-tab-preview > span {
+    color: #b18ca3;
+    font-size: 23px;
+}
+
+.mobile-safari-tab-preview strong {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.mobile-safari-tab-preview small {
+    color: #a3979d;
+    font-size: 8px;
+}
+
+.mobile-safari-tab-title {
+    display: block;
+    overflow: hidden;
+    padding: 10px;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-safari-tab-close {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #e7dce4;
+    color: #795f70;
+    font-size: 15px;
+}
+
+/* Error page */
+
+.mobile-safari-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 25px;
+    text-align: center;
+}
+
+.mobile-safari-error > span {
+    color: #b69aaa;
+    font-size: 37px;
+}
+
+.mobile-safari-error h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.mobile-safari-error p {
+    color: #a3979d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mobile-safari-error button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 20px;
+    background: #eadde5;
+    color: #795f70;
+    font-size: 10px;
+}
+
+/* Toolbar */
+
+.mobile-safari-toolbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-height: 49px;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e9dfe5;
+    background: #faf8f7;
+}
+
+.mobile-safari-toolbar button {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    color: #856c7d;
+    font-size: 22px;
+}
+
+.mobile-safari-toolbar button:disabled {
+    opacity: 0.3;
+}
+
+.mobile-safari-toolbar button span {
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid currentColor;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+/* Dark mode */
+
+.dark-mode .mobile-safari-screen {
+    background: #201c22;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-address {
+    border-color: #443642;
+    background: #302832;
+}
+
+.dark-mode .mobile-safari-address input {
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-bookmark > span {
+    border-color: #493b47;
+    background: #382e38;
+    color: #e5c8dc;
+}
+
+.dark-mode .mobile-safari-bookmark small,
+.dark-mode .mobile-safari-welcome p {
+    color: #ad9aa8;
+}
+
+.dark-mode .mobile-safari-recent button,
+.dark-mode .mobile-safari-history-list button {
+    border-color: #403640;
+}
+
+.dark-mode .mobile-safari-recent-icon,
+.dark-mode .mobile-safari-history-icon {
+    background: #382e38;
+    color: #d3aec5;
+}
+
+.dark-mode .mobile-safari-recent small,
+.dark-mode .mobile-safari-history-list small {
+    color: #ad9aa8;
+}
+
+.dark-mode .mobile-safari-toolbar {
+    border-color: #443642;
+    background: #201c22;
+}
+
+.dark-mode .mobile-safari-toolbar button {
+    color: #c7a8bc;
+}
+
+.dark-mode .mobile-safari-panel > header button {
+    color: #c7a8bc;
+}
+
+.dark-mode .mobile-safari-tab-card {
+    border-color: #493b47;
+    background: #302832;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-tab-preview {
+    background: #29232b;
+}
+
+.dark-mode .mobile-safari-tab-close {
+    background: #493b47;
+    color: #eee5eb;
+}
+
+.dark-mode .mobile-safari-error p {
+    color: #ad9aa8;
+}
+
+.dark-mode .mobile-safari-error button {
+    background: #493b47;
+    color: #eee5eb;
+}

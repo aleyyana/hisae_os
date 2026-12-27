@@ -58,6 +58,14 @@ import {
 } from "./apps/musicMobile.js";
 
 
+import {
+    renderMobileSafari,
+    handleMobileSafariClick,
+    handleMobileSafariSubmit,
+    handleMobileSafariInput,
+    resetMobileSafari
+} from "./apps/safariMobile.js";
+
 
 const MOBILE_APPS = [
     { id: "messages", name: "Messages", icon: "💬", color: "#e9c6d6" },
@@ -65,7 +73,7 @@ const MOBILE_APPS = [
     { id: "camera", name: "Camera", icon: "📷", color: "#e6d9d2" },
     { id: "photos", name: "Photos", icon: "🌷", color: "#f0d7df" },
     { id: "mail", name: "Mail", icon: "✉", color: "#d9d2e8" },
-    { id: "pinterest", name: "Pinterest", icon: "📌", color: "#e8c3c5" },
+    { id: "netflix", name: "Netflix", icon: "🎬", color: "#e8c3c5" },
     { id: "discord", name: "Discord", icon: "🎮", color: "#d6d3e9" },
     { id: "calendar", name: "Calendar", icon: "📅", color: "#eee0d5" },
     { id: "notes", name: "Notes", icon: "📝", color: "#eee4c9" },
@@ -303,6 +311,10 @@ function mobileRenderAppScreen(appId) {
     return renderMobileMusic();
     }
 
+    if (appId === "safari") {
+    return renderMobileSafari();
+    }
+
 
     return `
         <section class="mobile-app-screen">
@@ -423,6 +435,11 @@ export function initMobile(container) {
             handleMobileMusicClick(event, refresh)
         ) return; 
 
+        if (
+            activeMobileApp === "safari" &&
+            handleMobileSafariClick(event, refresh)
+        ) return;
+
         // Open an application
         const appButton = event.target.closest("[data-mobile-app]");
 
@@ -494,13 +511,21 @@ export function initMobile(container) {
         if (activeMobileApp === "music") {
             handleMobileMusicInput(event);
         }
+        if (activeMobileApp === "safari") {
+            handleMobileSafariInput(event);
+        }
     });
 
     root.addEventListener("submit", (event) => {
-    if (
-        activeMobileApp === "discord" &&
-        handleMobileDiscordSubmit(event, refresh)
-    ) return;
+        if (
+            activeMobileApp === "discord" &&
+            handleMobileDiscordSubmit(event, refresh)
+        ) return;
+
+            if (
+            activeMobileApp === "safari" &&
+            handleMobileSafariSubmit(event, refresh)
+        ) return;
     });
 
     refresh();
