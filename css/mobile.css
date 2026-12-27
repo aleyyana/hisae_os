@@ -6541,3 +6541,636 @@ body.mobile-mode .hisae-mobile {
     background: #493b47;
     color: #eee5eb;
 }
+
+
+/* =========================================
+   NETFLIX MOBILE
+========================================= */
+
+.mobile-netflix {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #101010;
+    color: #fff;
+    font-family: inherit;
+}
+
+.mobile-netflix button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.netflix-header {
+    height: 58px;
+    min-height: 58px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101010;
+    z-index: 5;
+}
+
+.netflix-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e50914;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.netflix-logo {
+    font-size: 27px;
+    font-weight: 1000;
+}
+
+.netflix-profile {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: #873e55;
+    font-weight: 700;
+}
+
+.netflix-main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+}
+
+.netflix-main::-webkit-scrollbar {
+    display: none;
+}
+
+/* FEATURED */
+
+.netflix-featured {
+    height: 390px;
+    min-height: 350px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 25px 20px;
+    background-size: cover !important;
+    overflow: hidden;
+}
+
+.netflix-featured-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, #101010 0%, transparent 85%),
+        linear-gradient(to right, #10101070, transparent);
+}
+
+.netflix-featured-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.netflix-featured-label {
+    color: #ff6670;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.netflix-featured h1 {
+    max-width: 290px;
+    margin: 10px 0;
+    font-size: 35px;
+    line-height: 1.05;
+}
+
+.netflix-featured p {
+    margin-bottom: 17px;
+    color: #ddd;
+    font-size: 12px;
+}
+
+.netflix-featured-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.netflix-featured-actions button {
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 19px;
+    background: #fff;
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.netflix-featured-actions button:last-child {
+    background: #5559;
+    color: #fff;
+}
+
+/* SECTIONS */
+
+.netflix-section {
+    margin: 22px 0 26px;
+    padding-left: 16px;
+}
+
+.netflix-section h2,
+.netflix-search-screen h2 {
+    margin: 0 0 13px;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.netflix-horizontal-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-right: 16px;
+    scrollbar-width: none;
+}
+
+.netflix-horizontal-list::-webkit-scrollbar {
+    display: none;
+}
+
+.netflix-card,
+.netflix-continue-card {
+    flex: 0 0 125px;
+    width: 125px;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.netflix-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 5px;
+    background-size: cover !important;
+}
+
+.netflix-poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        #000b,
+        transparent 65%
+    );
+}
+
+.netflix-poster-decoration {
+    font-size: 45px;
+    opacity: .7;
+}
+
+.netflix-poster-title {
+    position: absolute;
+    z-index: 1;
+    left: 8px;
+    right: 8px;
+    bottom: 20px;
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.1;
+    text-align: center;
+    text-shadow: 0 2px 6px #000;
+}
+
+.netflix-poster-year {
+    position: absolute;
+    z-index: 1;
+    bottom: 7px;
+    left: 8px;
+    font-size: 9px;
+}
+
+.netflix-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 7px;
+}
+
+.netflix-card-info strong,
+.netflix-continue-card strong {
+    font-size: 11px;
+}
+
+.netflix-card-info span,
+.netflix-continue-card small {
+    color: #999;
+    font-size: 10px;
+}
+
+.netflix-continue-card .netflix-poster {
+    aspect-ratio: 16 / 10;
+}
+
+.netflix-continue-card .netflix-poster-title {
+    font-size: 12px;
+}
+
+.netflix-progress,
+.netflix-player-progress {
+    width: 100%;
+    height: 3px;
+    margin: 6px 0;
+    background: #555;
+}
+
+.netflix-progress span,
+.netflix-player-progress span {
+    display: block;
+    height: 100%;
+    background: #e50914;
+}
+
+/* SEARCH AND LIST */
+
+.netflix-search-screen,
+.netflix-list-screen {
+    padding: 20px 16px;
+}
+
+.netflix-search-screen h1,
+.netflix-list-screen h1 {
+    margin: 5px 0 18px;
+    font-size: 25px;
+}
+
+.netflix-list-screen > p {
+    margin: -8px 0 20px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.netflix-search-input {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    margin-bottom: 18px;
+    border-radius: 5px;
+    background: #292929;
+}
+
+.netflix-search-input span {
+    font-size: 23px;
+}
+
+.netflix-search-input input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font-size: 13px;
+}
+
+.netflix-categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 25px;
+    scrollbar-width: none;
+}
+
+.netflix-categories button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid #555;
+    border-radius: 20px;
+    background: transparent;
+    font-size: 11px;
+}
+
+.netflix-categories button.active {
+    border-color: #fff;
+    background: #fff;
+    color: #111;
+}
+
+.netflix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+}
+
+.netflix-grid .netflix-card {
+    width: 100%;
+}
+
+.netflix-empty {
+    color: #999;
+    font-size: 13px;
+}
+
+/* DETAILS */
+
+.netflix-details-screen {
+    padding-bottom: 30px;
+}
+
+.netflix-details-poster {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+}
+
+.netflix-details-poster .netflix-poster-title {
+    font-size: 30px;
+    bottom: 30px;
+}
+
+.netflix-back {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    left: 12px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 30px;
+    background: #0009;
+}
+
+.netflix-details-content {
+    padding: 20px;
+}
+
+.netflix-details-tag {
+    color: #e50914;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.netflix-details-content h1 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+.netflix-metadata,
+.netflix-genre {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.netflix-description {
+    margin: 18px 0;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.netflix-play-button,
+.netflix-list-button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 9px;
+    border: 0;
+    border-radius: 5px;
+    background: #fff;
+    color: #111 !important;
+    font-weight: 750;
+}
+
+.netflix-list-button {
+    background: #333;
+    color: #fff !important;
+}
+
+.netflix-more-info {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    margin-top: 25px;
+    font-size: 11px;
+}
+
+.netflix-more-info span {
+    color: #999;
+}
+
+/* PLAYER */
+
+.netflix-player-screen {
+    flex: 1;
+    min-height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover !important;
+}
+
+.netflix-player-back {
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #0008;
+}
+
+.netflix-player-center {
+    text-align: center;
+}
+
+.netflix-player-center > span {
+    font-size: 65px;
+}
+
+.netflix-player-center h2 {
+    font-size: 23px;
+}
+
+.netflix-player-center p {
+    color: #ddd;
+    font-size: 11px;
+}
+
+.netflix-player-center button {
+    margin-top: 15px;
+    padding: 11px 25px;
+    border: 0;
+    border-radius: 5px;
+    background: #fff;
+    color: #111;
+    font-weight: 750;
+}
+
+.netflix-player-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+}
+
+.netflix-player-progress {
+    flex: 1;
+}
+
+/* BOTTOM NAV */
+
+.netflix-bottom-nav {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #101010;
+    border-top: 1px solid #292929;
+}
+
+.netflix-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: #999;
+    font-size: 10px;
+}
+
+.netflix-bottom-nav button span {
+    font-size: 22px;
+}
+
+.netflix-bottom-nav button.active {
+    color: #fff;
+}
+
+
+/* CAMERA */
+
+.mobile-camera {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+    color: white;
+}
+
+.mobile-camera-preview {
+    position: absolute;
+    inset: 0;
+}
+
+.mobile-camera-preview > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.camera-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, transparent 33.2%, #ffffff45 33.3%, transparent 33.5%, transparent 66.5%, #ffffff45 66.6%, transparent 66.8%),
+        linear-gradient(to bottom, transparent 33.2%, #ffffff45 33.3%, transparent 33.5%, transparent 66.5%, #ffffff45 66.6%, transparent 66.8%);
+    pointer-events: none;
+}
+
+.mobile-camera-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 22px;
+    font-size: 24px;
+}
+
+.mobile-camera-bottom {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding: 20px 15px 35px;
+    background: linear-gradient(transparent, #000 30%);
+}
+
+.camera-modes {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    font-size: 11px;
+}
+
+.camera-modes strong {
+    color: #f5c542;
+}
+
+.camera-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.camera-thumbnail {
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    border: 2px solid white;
+    border-radius: 7px;
+}
+
+.camera-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-shutter {
+    width: 72px;
+    height: 72px;
+    border: 5px solid white;
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 50%;
+    background: white;
+}
+
+.camera-flip {
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: #333;
+    color: white;
+    font-size: 30px;
+}

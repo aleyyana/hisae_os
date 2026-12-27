@@ -66,6 +66,19 @@ import {
     resetMobileSafari
 } from "./apps/safariMobile.js";
 
+import {
+    renderMobileNetflix,
+    handleMobileNetflixClick,
+    handleMobileNetflixInput,
+    resetMobileNetflix
+} from "./apps/netflix.js";
+
+import {
+    renderMobileCamera,
+    handleMobileCameraClick,
+    resetMobileCamera
+} from "./apps/camera.js";
+
 
 const MOBILE_APPS = [
     { id: "messages", name: "Messages", icon: "💬", color: "#e9c6d6" },
@@ -315,6 +328,13 @@ function mobileRenderAppScreen(appId) {
     return renderMobileSafari();
     }
 
+    if (appId === "netflix") {
+    return renderMobileNetflix();
+    }
+
+    if (appId === "camera") {
+    return renderMobileCamera();
+    }
 
     return `
         <section class="mobile-app-screen">
@@ -375,6 +395,8 @@ export function initMobile(container) {
     resetMobileMail();
     resetMobileDiscord();
     resetMobilePhotos();
+    resetMobileNetflix();
+    resetMobileCamera();
 
 
     const refresh = () => {
@@ -438,6 +460,16 @@ export function initMobile(container) {
         if (
             activeMobileApp === "safari" &&
             handleMobileSafariClick(event, refresh)
+        ) return;
+
+        if (
+            activeMobileApp === "netflix" &&
+            handleMobileNetflixClick(event, refresh)
+        ) return;
+
+    if (
+        activeMobileApp === "camera" &&
+        handleMobileCameraClick(event)
         ) return;
 
         // Open an application
@@ -513,6 +545,9 @@ export function initMobile(container) {
         }
         if (activeMobileApp === "safari") {
             handleMobileSafariInput(event);
+        }
+        if (activeMobileApp === "netflix") {
+            handleMobileNetflixInput(event);
         }
     });
 
