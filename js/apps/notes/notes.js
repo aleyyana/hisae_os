@@ -1,11 +1,17 @@
+import { noteCategories } from "./notesData.js";
 
-import { notes, noteCategories } from "./notesData.js";
+import {
+    getNotes,
+    saveNotes
+} from "./notesStore.js";
 
 
 export function renderNotes(container) {
+    let notes = getNotes();
     let activeCategory = "all";
     let activeNoteId = notes[0]?.id ?? null;
     let searchQuery = "";
+    activeNoteId = notes[0]?.id ?? null;
 
     const escapeHTML = (value = "") => {
         return String(value).replace(/[&<>"']/g, char => ({
@@ -284,6 +290,18 @@ export function renderNotes(container) {
         }
     }
 
+function handleNotesUpdate() {
+    notes = getNotes();
+
+    if (!notes.some(note => note.id === activeNoteId)) {
+        activeNoteId = notes[0]?.id ?? null;
+    }
+
+    render();
+    }
+
+    window.addEventListener("hisae:notes-updated", handleNotesUpdate);
+
     container.addEventListener("click", handleClick);
     container.addEventListener("input", handleSearch);
 
@@ -292,5 +310,9 @@ export function renderNotes(container) {
     return () => {
         container.removeEventListener("click", handleClick);
         container.removeEventListener("input", handleSearch);
+        window.removeEventListener(
+            "hisae:notes-updated",
+            handleNotesUpdate
+        );
     };
 }

@@ -62,5 +62,27 @@ export const calendarEvents = [
         location: "Home",
         description: "Christmas day.",
         notes: "A quiet day."
+    },
+    {
+        id: "event-005",
+        title: "New Year's Eve",
+        date: "2026-12-31",
+        startTime: null,
+        endTime: null,
+        category: "personal",
+        location: "Home",
+        description: "New Year's Eve",
+        notes: "Hoping next year will be nicer"
+    },
+    {
+        id: "event-006",
+        title: "New Year's Gala",
+        date: "2027-01-01",
+        startTime: "19:00",
+        endTime: null,
+        category: "work",
+        location: "Seoul Theater",
+        description: "Gala for the New Year",
+        notes: "Black dress to hide behind the people"
     }
 ];

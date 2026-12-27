@@ -386,6 +386,13 @@ export function initMobile(container) {
         }
     };
 
+    window.addEventListener("hisae:notes-updated", event => {
+    // Ne pas interrompre une note actuellement en cours d'édition
+    if (document.querySelector("[data-note-content]")) return;
+
+    refresh();
+    });
+
     root.addEventListener("click", event => {
 
         // Dark mode

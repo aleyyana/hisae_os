@@ -16,9 +16,10 @@ export const discordServers = [
     },
     {
         id: "community",
-        name: "hisae's room",
-        shortName: "✧",
-        description: "a cozy place for everyone",
+        name: "offlinelove's room",
+        shortName: "",
+        icon: "/assets/images/avatar.jpg",
+        description: "",
         icon: "✧",
         channels: [
             { id: "welcome", name: "welcome", type: "text" },

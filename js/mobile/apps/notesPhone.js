@@ -1,29 +1,15 @@
 
+import { noteCategories } from "../../apps/notes/notesData.js";
+
 import {
-    noteCategories,
-    notes as desktopNotes
-} from "../../apps/notes/notesData.js";
+    getNotes,
+    saveNotes
+} from "../../apps/notes/notesStore.js";
 
-const STORAGE_KEY = "hisae-mobile-notes";
-
-let mobileNotes = loadNotes();
+let mobileNotes = getNotes();
 let activeNoteId = null;
 let searchQuery = "";
 let activeCategory = "all";
-
-function loadNotes() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : desktopNotes.map(note => ({ ...note }));
-    } catch (error) {
-        console.warn("Could not load mobile notes:", error);
-        return desktopNotes.map(note => ({ ...note }));
-    }
-}
-
-function saveNotes() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(mobileNotes));
-}
 
 function escapeHTML(value = "") {
     return String(value).replace(/[&<>"']/g, char => ({
@@ -88,9 +74,7 @@ function renderNoteCard(note) {
             </div>
 
             <strong>${escapeHTML(note.title || "Untitled")}</strong>
-
             <p>${escapeHTML(note.preview || "")}</p>
-
             <small>${formatNoteDate(note.date)}</small>
         </button>
     `;
@@ -110,7 +94,6 @@ function renderNotesList() {
                     <h1>Notes</h1>
                     <p>${mobileNotes.length} little thoughts & ideas</p>
                 </div>
-
             </header>
 
             <div class="mobile-notes-search">
@@ -210,6 +193,7 @@ function renderNoteEditor() {
 
             <div class="mobile-note-editor-footer">
                 <label for="mobile-note-category">Move to</label>
+
                 <select id="mobile-note-category" data-note-category-select>
                     ${noteCategories.map(category => `
                         <option
@@ -248,11 +232,7 @@ function saveActiveNote(root) {
     note.category = categorySelect.value;
     note.date = new Date().toISOString().slice(0, 10);
 
-    saveNotes();
-}
-
-function openNote(noteId) {
-    activeNoteId = noteId;
+    saveNotes(mobileNotes);
 }
 
 function createNote() {
@@ -268,15 +248,17 @@ function createNote() {
 
     mobileNotes.unshift(note);
     activeNoteId = note.id;
-    saveNotes();
+
+    saveNotes(mobileNotes);
 }
 
 export function handleMobileNotesClick(event, root, refresh) {
     const target = event.target;
 
-
     const noteButton = target.closest("[data-note-open]");
+
     if (noteButton) {
+        mobileNotes = getNotes();
         activeNoteId = noteButton.dataset.noteOpen;
         refresh();
         return true;
@@ -298,15 +280,18 @@ export function handleMobileNotesClick(event, root, refresh) {
 
     if (target.closest("[data-note-pin]")) {
         const note = mobileNotes.find(item => item.id === activeNoteId);
+
         if (note) {
             note.pinned = !note.pinned;
-            saveNotes();
+            saveNotes(mobileNotes);
             refresh();
         }
+
         return true;
     }
 
     const categoryButton = target.closest("[data-note-category]");
+
     if (categoryButton) {
         activeCategory = categoryButton.dataset.noteCategory;
         refresh();
@@ -317,17 +302,19 @@ export function handleMobileNotesClick(event, root, refresh) {
 }
 
 export function handleMobileNotesInput(event, root) {
-    if (event.target.matches("[data-note-search]")) {
-        searchQuery = event.target.value;
-        const cursor = event.target.selectionStart;
-        const refreshList = root.querySelector(".mobile-notes-list");
+    if (!event.target.matches("[data-note-search]")) return;
 
-        if (refreshList) {
-            refreshList.outerHTML = renderNotesList();
-            const input = root.querySelector("[data-note-search]");
-            input?.focus();
-            input?.setSelectionRange(cursor, cursor);
-        }
+    searchQuery = event.target.value;
+
+    const cursor = event.target.selectionStart;
+    const refreshList = root.querySelector(".mobile-notes-list");
+
+    if (refreshList) {
+        refreshList.outerHTML = renderNotesList();
+
+        const input = root.querySelector("[data-note-search]");
+        input?.focus();
+        input?.setSelectionRange(cursor, cursor);
     }
 }
 
@@ -335,5 +322,5 @@ export function resetMobileNotes() {
     activeNoteId = null;
     searchQuery = "";
     activeCategory = "all";
-    mobileNotes = loadNotes();
+    mobileNotes = getNotes();
 }

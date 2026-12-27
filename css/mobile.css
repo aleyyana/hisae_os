@@ -7904,3 +7904,35 @@ body.mobile-mode .hisae-mobile {
 .hisae-toast {
     pointer-events: auto;
 }
+
+/* =========================================
+   MOBILE NOTES — SCROLL FIX
+========================================= */
+
+.mobile-notes,
+.mobile-notes-screen {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-notes-content,
+.mobile-notes-list,
+.mobile-note-view {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Si le texte de la note est trop long */
+.mobile-note-content,
+.mobile-note-body,
+.mobile-note-editor {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    -webkit-overflow-scrolling: touch;
+}

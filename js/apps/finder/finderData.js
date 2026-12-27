@@ -48,12 +48,14 @@ export const finderData = {
                         children: [
                             {
                                 id: "diary-entry",
-                                name: "Dear Diary.txt",
+                                name: "Dear Nagisa.txt",
                                 type: "file",
                                 extension: "txt",
                                 modified: "Today",
                                 size: "1 KB",
-                                content: "A little space for your thoughts, memories and secrets. ♡"
+                                content: `
+                                   for the sinner, I have preached. And I'm sorry Nagisa, I wasn't able to protect your heart.
+                                `
                             }
                         ]
                     },
