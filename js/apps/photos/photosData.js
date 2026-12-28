@@ -60,7 +60,7 @@ export const photos = [
     {
         id: "photo-002",
         name: "coffee-break.jpg",
-        src: "/assets/images/finder/dailyLife/hisae_2.jpg",
+        src: "/assets/image/finder/dailyLife/hisae_2.jpg",
         album: "daily-life",
         date: "2026-12-16",
         location: "Tokyo, Japan",
