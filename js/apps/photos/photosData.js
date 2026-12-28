@@ -48,7 +48,7 @@ export const photos = [
     {
         id: "photo-001",
         name: "airpods.jpg",
-        src: "/assets/images/finder/dailyLife/hisae_1.jpg",
+        src: "/assets/music/singles/spark.png",
         album: "daily-life",
         date: "2026-12-18",
         location: "Seoul, South Korea",
