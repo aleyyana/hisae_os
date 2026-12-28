@@ -138,7 +138,7 @@ export const finderData = {
                                 category: "image",
                                 modified: "December 18, 2026",
                                 size: "2.4 MB",
-                                src: "/assets/images/finder/dailyLife/hisae_2.jpg",
+                                src: "/assets/images/finder/dailylife/hisae_2.jpg",
                                 alt: "A quiet morning at home",
                                 caption: "A slow morning ♡"
                             },
@@ -150,7 +150,7 @@ export const finderData = {
                                 category: "image",
                                 modified: "December 16, 2026",
                                 size: "1.9 MB",
-                                src: "/assets/images/finder/dailyLife/hisae_3.jpg",
+                                src: "/assets/images/finder/dailylife/hisae_3.jpg",
                                 alt: "Coffee on a table",
                                 caption: "Coffee break"
                             }
