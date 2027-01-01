@@ -10,11 +10,19 @@ export const musicLibrary = {
         },
         {
             id: "album-002",
+            title: "My reckless abandon",
+            artist: "Bella Kay",
+            year: 2026,
+            cover: "/assets/music/albums/my-reckless-abandon.jpg",
+            tracks: ["track-004", "track-005"]
+        },
+        {
+            id: "album-003",
             title: "spilling my guts",
             artist: "Alyssa Grace",
-            year: 2025,
+            year: 2026,
             cover: "/assets/music/albums/spilling-my-guts.jpg",
-            tracks: ["track-004", "track-005"]
+            tracks: ["track-006", "track-007"]
         }
     ],
 
@@ -25,7 +33,7 @@ export const musicLibrary = {
             artist: "Hisae",
             year: 2026,
             cover: "/assets/music/singles/spark.png",
-            track: "track-006"
+            track: "track-008"
         }
     ],
 
@@ -55,7 +63,7 @@ export const musicTracks = [
         album: "WILDCHILD",
         duration: "2:41",
         src: "/assets/music/albums/cry-wolf.mp3",
-        cover: "/assets/music/albums/WILDCHILD.jpg"
+        cover: "/assets/music/albums/wildchild.jpg"
     },
     {
         id: "track-002",
@@ -64,7 +72,7 @@ export const musicTracks = [
         album: "WILDCHILD",
         duration: "3:19",
         src: "/assets/music/albums/same-stars.mp3",
-        cover: "/assets/music/albums/WILDCHILD.jpg"
+        cover: "/assets/music/albums/wildchild.jpg"
     },
     {
         id: "track-003",
@@ -73,32 +81,52 @@ export const musicTracks = [
         album: "WILDCHILD",
         duration: "3:07",
         src: "/assets/music/albums/fine-place-to-die.mp3",
-        cover: "/assets/music/albums/WILDCHILD.jpg"
+        cover: "/assets/music/albums/wildchild.jpg"
     },
     {
         id: "track-004",
-        title: "bloodstream",
-        artist: "Alyssa Grace",
-        album: "splilling my guts",
-        duration: "0:00",
-        src: "/assets/music/albums/after-the-rain.mp3",
-        cover: "/assets/music/albums/after-the-rain.jpg"
+        title: "iloveitiloveit",
+        artist: "Bella Kay",
+        album: "My reckless abandon",
+        duration: "3:03",
+        src: "/assets/music/albums/iloveitiloveit.mp3",
+        cover: "/assets/music/albums/my-reckless-abandon.jpg"
     },
     {
         id: "track-005",
-        title: "Almost Home",
-        artist: "Hisae",
-        album: "After the Rain",
-        duration: "0:00",
-        src: "/assets/music/albums/almost-home.mp3",
-        cover: "/assets/music/albums/after-the-rain.jpg"
+        title: "i deserve better",
+        artist: "Bella Kay",
+        album: "My reckless abandon",
+        duration: "3:17",
+        src: "/assets/music/albums/i-deserve-better.mp3",
+        cover: "/assets/music/albums/my-reckless-abandon.jpg"
     },
     {
         id: "track-006",
+        title:"bloodstream",
+        artist: "Alyssa Grace",
+        album: "spilling my guts",
+        duration: "3:45",
+        src: "/assets/music/albums/bloodstream.mp3",
+        cover: "/assets/music/albums/spilling-my-guts.jpg"
+
+    },
+        {
+        id: "track-007",
+        title:"bloodstream",
+        artist: "Alyssa Grace",
+        album: "spilling my guts",
+        duration: "3:45",
+        src: "/assets/music/albums/bloodstream.mp3",
+        cover: "/assets/music/albums/spilling-my-guts.jpg"
+
+    },
+    {
+        id: "track-008",
         title: "Spark",
         artist: "Hisae",
         album: "Single",
-        duration: "3:20",
+        duration: "3:21",
         src: "/assets/music/singles/spark.mp3",
         cover: "/assets/music/singles/spark.png"
     }
