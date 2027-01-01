@@ -42,15 +42,15 @@ export const musicLibrary = {
             id: "playlist-001",
             title: "late night thoughts",
             description: "For the quiet hours.",
-            cover: "/assets/music/playlists/late-night.jpg",
-            tracks: ["track-001", "track-004", "track-006"]
+            cover: "/assets/music/playlists/late-night-thoughts.jpg",
+            tracks: ["track-001", "track-004"]
         },
         {
             id: "playlist-002",
             title: "soft mornings",
             description: "Slow mornings and warm coffee.",
-            cover: "/assets/music/playlists/soft-mornings.jpg",
-            tracks: ["track-002", "track-005"]
+            cover: "/assets/music/playlists/about-you.jpg",
+            tracks: ["track-002", "track-005", "track-006", "track-007", "track-003"]
         }
     ]
 };
@@ -113,11 +113,11 @@ export const musicTracks = [
     },
         {
         id: "track-007",
-        title:"bloodstream",
+        title:"spilling guts",
         artist: "Alyssa Grace",
         album: "spilling my guts",
-        duration: "3:45",
-        src: "/assets/music/albums/bloodstream.mp3",
+        duration: "3:35",
+        src: "/assets/music/albums/spilling-my-guts.mp3",
         cover: "/assets/music/albums/spilling-my-guts.jpg"
 
     },
