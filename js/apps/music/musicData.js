@@ -106,7 +106,7 @@ export const musicTracks = [
         title:"bloodstream",
         artist: "Alyssa Grace",
         album: "spilling my guts",
-        duration: "3:45",
+        duration: "2:57",
         src: "/assets/music/albums/bloodstream.mp3",
         cover: "/assets/music/albums/spilling-my-guts.jpg"
 
