@@ -325,9 +325,19 @@ function renderFileViewer() {
             </div>
         `;
     } else if (file.content !== undefined) {
+        const rawContent = String(file.content ?? "");
+
+        // Detect HTML content
+        const containsHTML = /<\/?[a-z][\s\S]*?>/i.test(rawContent);
+
+        // Render HTML or display plain text
+        const renderedContent = containsHTML
+            ? rawContent
+            : escapeHTML(rawContent).replace(/\r?\n/g, "<br>");
+
         content = `
             <article class="files-text-content">
-                ${escapeHTML(file.content).replace(/\n/g, "<br>")}
+                ${renderedContent}
             </article>
         `;
     } else {

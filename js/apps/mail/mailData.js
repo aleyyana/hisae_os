@@ -88,7 +88,7 @@ export const emails = [
     {
         id: "mail-004",
         folder: "inbox",
-        sender: "Mom",
+        sender: "Mother",
         senderEmail: "unknown.sender@gmail.com",
         recipient: "offlinelove@gmail.com",
         subject: "Can we talk?",
@@ -177,7 +177,7 @@ export const emails = [
         folder: "drafts",
         sender: "Hisae",
         senderEmail: "offlinelove@gmail.com",
-        recipient: "mom@example.com",
+        recipient: "mother@example.com",
         subject: "Re:",
         preview: "I don't think there's anything left to say...",
         date: "2026-11-30",

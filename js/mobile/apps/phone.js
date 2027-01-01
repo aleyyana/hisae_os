@@ -2,12 +2,9 @@
 import { phoneContacts } from "../../shared/contactsData.js";
 
 const phoneInitialRecents = [
-    { contactId: "yuna", type: "incoming", date: "Today", time: "14:32" },
-    { contactId: "daniel", type: "outgoing", date: "Today", time: "11:08" },
+    { contactId: "contact-001", type: "incoming", date: "Today", time: "14:32" },
+    { contactId: "contact-003", type: "outgoing", date: "2 days ago", time: "11:08" },
     { contactId: "contact-004", type: "missed", date: "Yesterday", time: "21:46" },
-    { contactId: "sora", type: "incoming", date: "Yesterday", time: "18:20" },
-    { contactId: "minji", type: "outgoing", date: "Dec 24", time: "16:05" },
-    { contactId: "valentina", type: "incoming", date: "Dec 23", time: "09:12" },
 ];
 
 let phoneActiveTab = "favorites";
@@ -32,10 +29,31 @@ function getPhoneContact(id) {
 }
 
 function phoneAvatar(contact, large = false) {
+    const hasAvatar = Boolean(contact.avatar);
+
     return `
         <div class="phone-avatar ${large ? "large" : ""}"
              style="--avatar-color:${contact.color}">
-            ${phoneEscape(contact.initials)}
+
+            ${
+                hasAvatar
+                    ? `
+                        <img
+                            src="${phoneEscape(contact.avatar)}"
+                            alt="${phoneEscape(contact.name)}"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <span class="phone-avatar-fallback">
+                            ${phoneEscape(contact.initials)}
+                        </span>
+                    `
+                    : `
+                        <span class="phone-avatar-fallback">
+                            ${phoneEscape(contact.initials)}
+                        </span>
+                    `
+            }
+
         </div>
     `;
 }
