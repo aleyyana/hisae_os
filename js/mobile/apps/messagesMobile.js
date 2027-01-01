@@ -1,8 +1,6 @@
 
-import {
-    messageContacts,
-    conversations
-} from "../../apps/messages/messagesData.js";
+import { messageContacts } from "../../shared/contactsData.js";
+import { conversations } from "../../apps/messages/messagesData.js";
 
 let activeMessageConversation = null;
 let messageSearchQuery = "";

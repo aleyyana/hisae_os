@@ -290,6 +290,72 @@ const icons = {
     </svg>
     `,
 
+    contacts: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <defs>
+            <linearGradient id="contacts-bg" x1="10" y1="5" x2="90" y2="100">
+                <stop offset="0%" stop-color="#80515B"/>
+                <stop offset="100%" stop-color="#3C252E"/>
+            </linearGradient>
+
+            <linearGradient id="contacts-book" x1="20" y1="15" x2="80" y2="90">
+                <stop offset="0%" stop-color="#F0DDD0"/>
+                <stop offset="100%" stop-color="#C5A982"/>
+            </linearGradient>
+        </defs>
+
+        <rect x="3" y="3" width="94" height="94" rx="25"
+            fill="url(#contacts-bg)"/>
+
+        <rect x="3.75" y="3.75" width="92.5" height="92.5" rx="24.25"
+            stroke="#D8BDA4" stroke-opacity=".35" stroke-width="1.5"/>
+
+        <rect x="19" y="19" width="62" height="65" rx="9"
+            fill="#A9797D"
+            stroke="#E9DDD0" stroke-opacity=".55" stroke-width="1.5"/>
+
+        <rect x="25" y="15" width="53" height="70" rx="8"
+            fill="url(#contacts-book)"
+            stroke="#F4E9DC" stroke-width="1.5"/>
+
+        <path d="M33 21V79"
+            stroke="#A9797D" stroke-opacity=".65" stroke-width="1.5"/>
+
+        <path d="M29 25V75"
+            stroke="#F4E9DC" stroke-opacity=".7" stroke-width="1.5"
+            stroke-dasharray="3 4"/>
+
+        <circle cx="54" cy="39" r="10" fill="#80515B"/>
+
+        <path
+            d="M36 67C36 57.5 43.5 51 54 51C64.5 51 72 57.5 72 67V70H36V67Z"
+            fill="#80515B"/>
+
+        <path d="M74 25H84C87 25 89 27 89 30V38H78C76 38 74 36 74 34V25Z"
+            fill="#D8BDA4"/>
+
+        <path d="M78 44H89V54H78C75.8 54 74 52.2 74 50V48C74 45.8 75.8 44 78 44Z"
+            fill="#B98F91"/>
+
+        <path d="M78 60H89V69C89 72 87 74 84 74H74V65C74 62 76 60 78 60Z"
+            fill="#C5A982"/>
+
+        <path
+            d="M81.5 27L83 30.2L86.5 30.6L84 33L84.6 36.5L81.5 34.8L78.4 36.5L79 33L76.5 30.6L80 30.2Z"
+            fill="#80515B"/>
+
+        <circle cx="81.5" cy="48" r="2.5" fill="#F4E9DC"/>
+        <circle cx="85.5" cy="48" r="2.5" fill="#F4E9DC"/>
+
+        <path d="M77.5 54C77.5 51.5 79 50.5 81.5 50.5C84 50.5 85 52 85 54"
+            stroke="#F4E9DC" stroke-width="2" stroke-linecap="round"/>
+
+        <path d="M43 85V94L49 90L55 94V85"
+            fill="#B98F91"
+            stroke="#E9DDD0" stroke-width="1"
+            stroke-linejoin="round"/>
+    </svg>
+
+    `
 
 
 };
@@ -306,6 +372,7 @@ const applications = [
     { id: "discord", name: "Discord" },
     { id: "safari", name: "Safari" },
     { id: "trash", name: "Trash" },
+    { id: "contacts", name: "Contacts" }
 ];
 
 

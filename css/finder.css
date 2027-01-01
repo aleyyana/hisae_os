@@ -856,3 +856,59 @@
     object-fit: cover;
 }
 
+
+/* =========================================
+   TEXT READER — SPACING FIX
+========================================= */
+
+.text-reader-body {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+
+    white-space: normal !important;
+    line-height: 1.65 !important;
+}
+
+/* Reset des espacements */
+
+.text-reader-body h2,
+.text-reader-body h3,
+.text-reader-body p {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* Titres */
+
+.text-reader-body h2 {
+    margin: 20px 0 12px !important;
+}
+
+.text-reader-body h3 {
+    margin: 18px 0 8px !important;
+}
+
+/* Paragraphes */
+
+.text-reader-body p {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+}
+
+/* Premier élément du document */
+
+.text-reader-body > :first-child {
+    margin-top: 0 !important;
+}
+
+.hidden-text .secret {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hidden-text:hover .secret {
+    opacity: 1;
+}

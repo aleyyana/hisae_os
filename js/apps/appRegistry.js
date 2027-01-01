@@ -134,5 +134,17 @@ export const appRegistry = {
         maximizable: true
     },
 
+    contacts: {
+        id: "contacts",
+        name: "Contacts",
+        icon: "contacts",
+        width: 850,
+        height: 600,
+        minWidth: 650,
+        minHeight: 450,
+        resizable: true,
+        minimizable: true,
+        maximizable: true
+    }
+}
 
-};

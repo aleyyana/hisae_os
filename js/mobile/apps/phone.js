@@ -1,69 +1,13 @@
 
-const phoneContacts = [
-    {
-        id: "hisae",
-        name: "Hisae Kitagawa",
-        number: "+81 90 1234 5678",
-        initials: "H",
-        color: "#9b7185",
-        favorite: true
-    },
-    {
-        id: "yuna",
-        name: "Yuna Kim",
-        number: "+81 80 2345 6789",
-        initials: "Y",
-        color: "#a6a0c8",
-        favorite: true
-    },
-    {
-        id: "minji",
-        name: "Minji Park",
-        number: "+81 70 3456 7890",
-        initials: "M",
-        color: "#8b9e91",
-        favorite: true
-    },
-    {
-        id: "sora",
-        name: "Sora Lee",
-        number: "+81 90 4567 8901",
-        initials: "S",
-        color: "#bd927e",
-        favorite: false
-    },
-    {
-        id: "daniel",
-        name: "Daniel Park",
-        number: "+81 80 5678 9012",
-        initials: "D",
-        color: "#7f91ad",
-        favorite: false
-    },
-    {
-        id: "rina",
-        name: "Rina Choi",
-        number: "+81 70 6789 0123",
-        initials: "R",
-        color: "#b78b9d",
-        favorite: false
-    },
-    {
-        id: "mom",
-        name: "Mom",
-        number: "+81 90 0000 0000",
-        initials: "M",
-        color: "#777",
-        favorite: false
-    }
-];
+import { phoneContacts } from "../../shared/contactsData.js";
 
 const phoneInitialRecents = [
     { contactId: "yuna", type: "incoming", date: "Today", time: "14:32" },
     { contactId: "daniel", type: "outgoing", date: "Today", time: "11:08" },
-    { contactId: "mom", type: "missed", date: "Yesterday", time: "21:46" },
+    { contactId: "contact-004", type: "missed", date: "Yesterday", time: "21:46" },
     { contactId: "sora", type: "incoming", date: "Yesterday", time: "18:20" },
-    { contactId: "minji", type: "outgoing", date: "Dec 24", time: "16:05" }
+    { contactId: "minji", type: "outgoing", date: "Dec 24", time: "16:05" },
+    { contactId: "valentina", type: "incoming", date: "Dec 23", time: "09:12" },
 ];
 
 let phoneActiveTab = "favorites";

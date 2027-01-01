@@ -16,6 +16,13 @@ import { renderDiscord } from "../apps/discord/discord.js";
 import { renderTrash } from "../components/trash/trash.js";
 import { renderSafari } from "../apps/safari/safari.js";
 
+import {
+    renderContacts,
+    handleContactsClick,
+    handleContactsInput,
+    resetContacts
+} from "../apps/contacts/contacts.js";
+
 class WindowManager {
 
     constructor() {
@@ -37,6 +44,7 @@ class WindowManager {
     }
 
 
+
 renderApp(appId, container) {
     const renderers = {
         finder: renderFinder,
@@ -49,6 +57,25 @@ renderApp(appId, container) {
         discord: renderDiscord,
         trash: renderTrash,
         safari: renderSafari,
+
+        // CONTACTS
+        contacts: (container) => {
+            resetContacts();
+
+            const refresh = () => {
+                container.innerHTML = renderContacts();
+            };
+
+            refresh();
+
+            container.addEventListener("click", event => {
+                handleContactsClick(event, refresh);
+            });
+
+            container.addEventListener("input", event => {
+                handleContactsInput(container, event, refresh);
+            });
+        }
     };
 
     const renderer = renderers[appId];
@@ -76,6 +103,7 @@ renderApp(appId, container) {
         </div>
     `;
 }
+
 
 
     /* =====================================

@@ -1,12 +1,14 @@
+
 /**
  * HISAE OS — Text Reader
- * Read-only document viewer
+ * HTML document viewer
  */
 
 export function renderTextReader(item, container, onClose) {
     const content = document.createElement("div");
     content.className = "text-reader";
 
+    // TOOLBAR
     const toolbar = document.createElement("div");
     toolbar.className = "viewer-toolbar";
 
@@ -30,22 +32,40 @@ export function renderTextReader(item, container, onClose) {
     fileInfo.append(fileName, fileDate);
     toolbar.append(closeButton, fileInfo);
 
+    // DOCUMENT PAPER
     const paper = document.createElement("article");
     paper.className = "text-reader-paper";
 
     const documentTitle = document.createElement("h1");
     documentTitle.className = "text-reader-title";
-    documentTitle.textContent = item.title || item.name.replace(/\.[^.]+$/, "");
+    documentTitle.textContent =
+        item.title || item.name.replace(/\.[^.]+$/, "");
 
     const documentDate = document.createElement("p");
     documentDate.className = "text-reader-date";
-    documentDate.textContent = item.documentDate || item.modified || "";
+    documentDate.textContent =
+        item.documentDate || item.modified || "";
 
+    // DOCUMENT CONTENT
     const documentBody = document.createElement("div");
     documentBody.className = "text-reader-body";
-    documentBody.textContent = item.content || "This document is empty.";
 
-    paper.append(documentTitle, documentDate, documentBody);
+    const fileContent = item.content?.trim();
+
+    if (fileContent) {
+        // Interpret HTML tags inside finderData.js
+        documentBody.innerHTML = fileContent;
+    } else {
+        documentBody.textContent = "This document is empty.";
+    }
+
+    // ASSEMBLE
+    paper.append(
+        documentTitle,
+        documentDate,
+        documentBody
+    );
+
     content.append(toolbar, paper);
 
     container.replaceChildren(content);

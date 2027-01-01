@@ -24,6 +24,7 @@ import "../css/trash.css";
 import "../css/safari.css";
 import "../css/mobile.css";
 import "../css/filesPhone.css"
+import "../css/contacts.css";
 
 // MOBILE
 import { renderMobile, initMobile } from "./mobile/mobile.js";
@@ -149,6 +150,10 @@ document.addEventListener("hisae:open-app", event => {
 
     if (appId === "photos") {
         window.windowManager?.openWindow("photos");
+    }
+
+    if (appId === "contacts") {
+        window.windowManager?.openWindow("contacts");
     }
 
 });
