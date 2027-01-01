@@ -64,16 +64,11 @@ export const notes = [
         pinned: false,
         preview: "Details and things to check before answering",
         content: `
-            <li>She cut all contact with her family. </li>
-            <li>The name that she will give you isn't the one on her passport and ID Card. </li>
-            <li>She has two cats, Milio and Neon. </li>
-            <li>She's a huge romantist but love failed her four times already.</li>
-            <li>Even with all her trauma, she trust easily and get fucked up each time.</li>
-            <li>Her Real Name is Nagisa. Only his brother can call her like that.</li>
-            <li>She has burn almost all of her childhood pictures except the one her dad took for the last time.</li>
-            <li>She ran away from Japan to escape her mother's prison</li>
-            <li>She speaks japanese, korean, english and a little bit of danish.</li>
-            <li>She ran away from Japan to escape her mother's prison</li>
+            <li>If the brand is cruelty-free</li>
+            <li>Check if the brand values the streamer or the money</li>
+            <li>Check if the brand is a good fit for my content</li>
+            <li>Check if the brand is a good fit for my audience</li>
+
         `
     },
     {
@@ -84,7 +79,7 @@ export const notes = [
         pinned: false,
         preview: "A small travel wishlist.",
         content: `
-            <p>Places I want to visit someday.</p>
+            <p>Places I want to visit (again or not) someday.</p>
             <ul>
                 <li>Kyoto — during autumn</li>
                 <li>Paris — a weekend without plans</li>
@@ -119,7 +114,12 @@ export const notes = [
         date: "2026-11-30",
         pinned: true,
         preview: "Something about her.",
-        content: `I thought I got rid of my demons, that was a huge lie`
+        content: `I thought I got rid of my demons, that was a huge lie. He's following me like a shadow, and I can't get rid of him. 
+        I thought I was free, but I'm not. I thought I was strong, but I'm not. 
+        I thought I was brave, but I'm not. I'm scared, and I don't know what to do.
+        Dad, how did you get rid of your demons? How did you get rid of him? I need your help, please.
+        
+        `
 
     }
 ];

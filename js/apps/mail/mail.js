@@ -80,8 +80,8 @@ export function renderMail(container) {
             <div class="mail-account">
                 <div class="mail-account-avatar">H</div>
                 <div class="mail-account-info">
-                    <strong>Hisae Kitagawa</strong>
-                    <span>hisae.kitagawa@gmail.com</span>
+                    <strong>Hisae</strong>
+                    <span>offlinelove@gmail.com</span>
                 </div>
                 <span class="mail-account-status"></span>
             </div>

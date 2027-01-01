@@ -5,7 +5,7 @@
 
 const NOTION_PROFILE = {
     name: "Hisae Kitagawa",
-    email: "hisae.kitagawa@gmail.com",
+    email: "offlinelove@gmail.com",
     avatar: "/assets/images/hisae-avatar.jpg",
     workspace: "hisae's workspace"
 };

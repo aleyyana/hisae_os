@@ -395,10 +395,10 @@ export function renderCalendar(container) {
 
     notify({
     app: "Calendar",
-    icon: "31",
+    icon: "04",
     type: "calendar",
     title: "Content planning",
-    message: "You have a meeting with your manager in five minutes"
+    message: "Don't forget to make the video fdor the collaboration with Genshin Impact."
 });
 
     function handleKeydown(event) {

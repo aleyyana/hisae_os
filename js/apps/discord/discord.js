@@ -88,9 +88,9 @@ export function renderDiscord(container) {
 
             <div class="discord-rail-bottom">
                 <div class="discord-user-mini">
-                    ${renderAvatar(getMember("hisae"))}
+                    ${renderAvatar(getMember("offlinelove"))}
                 </div>
-                <span class="discord-user-mini-name">hisae</span>
+                <span class="discord-user-mini-name">offlinelove</span>
             </div>
         </aside>
     `;
@@ -150,9 +150,9 @@ export function renderDiscord(container) {
                 ` : ""}
 
                 <div class="discord-channel-user">
-                    ${renderAvatar(getMember("hisae"))}
+                    ${renderAvatar(getMember("offlinelove"))}
                     <div class="discord-channel-user-info">
-                        <strong>hisae</strong>
+                        <strong>offlinelove</strong>
                         <span>Online</span>
                     </div>
                     <span class="discord-user-settings">⚙</span>
@@ -163,10 +163,10 @@ export function renderDiscord(container) {
 
     const renderMembers = () => {
         const serverMembers = activeServerId === "friends"
-            ? ["hisae", "yuna", "minji", "sora"]
+            ? ["offlinelove", "spicymoonlight", "lovewithus"]
             : activeServerId === "community"
-                ? ["hisae", "rina", "yuna", "minji"]
-                : ["hisae", "daniel", "rina"];
+                ? ["offlinelove", "spicymoonlight", "lovewithus", "member_205"]
+                : ["offlinelove"];
 
         const members = serverMembers.map(getMember);
         const online = members.filter(member => member.status !== "offline");

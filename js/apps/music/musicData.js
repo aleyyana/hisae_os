@@ -108,7 +108,7 @@ export const musicTracks = [
         album: "spilling my guts",
         duration: "2:57",
         src: "/assets/music/albums/bloodstream.mp3",
-        cover: "/assets/music/albums/spilling-my-guts.jpg"
+        cover: "/assets/music/albums/sgiupilling-my-guts.jpg"
 
     },
         {

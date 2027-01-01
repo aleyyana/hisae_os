@@ -100,44 +100,45 @@ export const conversations = [
         messages: [
             {
                 id: "msg-007",
-                sender: "contact-002",
+                sender: "me",
                 date: "2026-12-18",
-                time: "18:21",
+                time: "02:21",
                 type: "text",
-                content: "did you see the pictures i sent you?"
+                content: "i miss you dad",
             },
             {
                 id: "msg-008",
-                sender: "me",
+                sender: "me", 
                 date: "2026-12-18",
-                time: "18:23",
+                time: "02:21",
                 type: "text",
-                content: "YES the second one is so pretty"
+                content: "i feel like the world is moving too fast and i can't keep up",
             },
             {
                 id: "msg-009",
-                sender: "contact-002",
+                sender: "me", 
                 date: "2026-12-18",
-                time: "18:24",
+                time: "02:22",
                 type: "text",
-                content: "i knew you'd like it hahaha"
+                content: "Can't you just come back to hug me please",
             },
             {
                 id: "msg-010",
-                sender: "contact-002",
+                sender: "me", 
                 date: "2026-12-18",
-                time: "18:25",
+                time: "02:23",
                 type: "text",
-                content: "we should go there together next time"
+                content: "I'm sorry I didn't see your pain.",
             },
             {
                 id: "msg-011",
-                sender: "me",
+                sender: "me", 
                 date: "2026-12-18",
-                time: "18:27",
+                time: "02:24",
                 type: "text",
-                content: "it's a date ♡"
-            }
+                content: "Rest assured, I'll make you proud.",
+            },
+
         ]
     },
     {

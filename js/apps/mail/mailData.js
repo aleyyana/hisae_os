@@ -13,9 +13,9 @@ export const emails = [
     {
         id: "mail-001",
         folder: "inbox",
-        sender: "Daniel Park",
-        senderEmail: "daniel@studio-management.kr",
-        recipient: "hisae.kitagawa@gmail.com",
+        sender: "Sakura Mashiro",
+        senderEmail: "sakura@studio-management.kr",
+        recipient: "offlinelove@gmail.com",
         subject: "January campaign — final brief",
         preview: "Hi Hisae! I've attached the final campaign brief...",
         date: "2026-12-19",
@@ -37,15 +37,15 @@ export const emails = [
             </ul>
             <p>Could you have a look at the attached documents and let me know if everything looks good?</p>
             <p>The first draft will be due on January 8th.</p>
-            <p>Best,<br>Daniel</p>
+            <p>Best,<br>Sakura</p>
         `
     },
     {
         id: "mail-002",
         folder: "inbox",
-        sender: "Yuna Kim",
-        senderEmail: "yuna.kim@gmail.com",
-        recipient: "hisae.kitagawa@gmail.com",
+        sender: "Valentina",
+        senderEmail: "valentina.moonlight@gmail.com",
+        recipient: "offlinelove@gmail.com",
         subject: "photos from yesterday ♡",
         preview: "I finally sent you the pictures haha",
         date: "2026-12-19",
@@ -69,7 +69,7 @@ export const emails = [
         folder: "inbox",
         sender: "Olive Young Global",
         senderEmail: "partnership@oliveyoung.com",
-        recipient: "hisae.kitagawa@gmail.com",
+        recipient: "offlinelove@gmail.com",
         subject: "Partnership opportunity",
         preview: "We would love to discuss a potential collaboration...",
         date: "2026-12-18",
@@ -90,7 +90,7 @@ export const emails = [
         folder: "inbox",
         sender: "Mom",
         senderEmail: "unknown.sender@gmail.com",
-        recipient: "hisae.kitagawa@gmail.com",
+        recipient: "offlinelove@gmail.com",
         subject: "Can we talk?",
         preview: "I know it's been a long time...",
         date: "2026-11-29",
@@ -111,7 +111,7 @@ export const emails = [
         folder: "inbox",
         sender: "Studio Lumière",
         senderEmail: "hello@studiolumiere.kr",
-        recipient: "hisae.kitagawa@gmail.com",
+        recipient: "offlinelove@gmail.com",
         subject: "Photoshoot confirmation — December 21",
         preview: "Your booking is confirmed for Monday...",
         date: "2026-12-17",
@@ -133,9 +133,9 @@ export const emails = [
     {
         id: "mail-006",
         folder: "sent",
-        sender: "Hisae Kitagawa",
-        senderEmail: "hisae.kitagawa@gmail.com",
-        recipient: "daniel@studio-management.kr",
+        sender: "Hisae",
+        senderEmail: "offlinelove@gmail.com",
+        recipient: "sakura@studio-management.kr",
         subject: "Re: January campaign — final brief",
         preview: "Everything looks good to me, thank you!",
         date: "2026-12-19",
@@ -144,7 +144,7 @@ export const emails = [
         starred: false,
         attachments: [],
         body: `
-            <p>Hi Daniel,</p>
+            <p>Hi Sakura,</p>
             <p>Everything looks good to me, thank you!</p>
             <p>I'll go through the references this weekend and start preparing some ideas for the first draft.</p>
             <p>Have a lovely evening ♡</p>
@@ -154,8 +154,8 @@ export const emails = [
     {
         id: "mail-007",
         folder: "sent",
-        sender: "Hisae Kitagawa",
-        senderEmail: "hisae.kitagawa@gmail.com",
+        sender: "Hisae",
+        senderEmail: "offlinelove@gmail.com",
         recipient: "partnership@oliveyoung.com",
         subject: "Re: Partnership opportunity",
         preview: "Thank you so much for reaching out...",
@@ -175,8 +175,8 @@ export const emails = [
     {
         id: "mail-008",
         folder: "drafts",
-        sender: "Hisae Kitagawa",
-        senderEmail: "hisae.kitagawa@gmail.com",
+        sender: "Hisae",
+        senderEmail: "offlinelove@gmail.com",
         recipient: "mom@example.com",
         subject: "Re:",
         preview: "I don't think there's anything left to say...",
@@ -195,7 +195,7 @@ export const emails = [
         folder: "archive",
         sender: "Maison de Fleur",
         senderEmail: "press@maisondefleur.jp",
-        recipient: "hisae.kitagawa@gmail.com",
+        recipient: "offlinelove@gmail.com",
         subject: "Thank you for attending our event",
         preview: "It was a pleasure having you with us...",
         date: "2026-10-28",
@@ -216,7 +216,7 @@ export const emails = [
         folder: "spam",
         sender: "Account Security",
         senderEmail: "security-alert@unknown-mail.net",
-        recipient: "hisae.kitagawa@gmail.com",
+        recipient: "offlinelove@gmail.com",
         subject: "Unusual sign-in attempt",
         preview: "We detected an unusual sign-in attempt...",
         date: "2026-12-14",
