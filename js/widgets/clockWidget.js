@@ -1,11 +1,16 @@
 
+/* =========================================
+   HISAE OS — CLOCK WIDGET
+   Seoul, South Korea
+========================================= */
+
 export function createClockWidget() {
 
     return `
         <div class="clock-widget">
 
             <span class="widget-eyebrow">
-                HISAE'S LOCAL TIME
+                SEOUL'S LOCAL TIME
             </span>
 
             <div class="clock-time" data-clock-time>
@@ -31,16 +36,22 @@ export function initClockWidget(container) {
 
         const now = new Date();
 
-        timeElement.textContent = now.toLocaleTimeString("fr-FR", {
+        const time = now.toLocaleTimeString("fr-FR", {
+            timeZone: "Asia/Seoul",
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hour12: false
         });
 
-        dateElement.textContent = now.toLocaleDateString("fr-FR", {
+        const date = now.toLocaleDateString("en-US", {
+            timeZone: "Asia/Seoul",
             weekday: "long",
             day: "numeric",
             month: "long"
         });
+
+        timeElement.textContent = time;
+        dateElement.textContent = date;
 
     }
 

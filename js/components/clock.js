@@ -1,6 +1,7 @@
 
 /* =========================================
    HISAE OS — CLOCK
+   Seoul, South Korea
 ========================================= */
 
 export function initClock() {
@@ -14,11 +15,13 @@ export function initClock() {
         const now = new Date();
 
         const time = now.toLocaleTimeString("fr-FR", {
+            timeZone: "Asia/Seoul",
             hour: "2-digit",
             minute: "2-digit"
         });
 
-        const date = now.toLocaleDateString("fr-FR", {
+        const date = now.toLocaleDateString("en-US", {
+            timeZone: "Asia/Seoul",
             weekday: "short",
             day: "numeric",
             month: "short"
