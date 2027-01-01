@@ -50,7 +50,7 @@
             rgba(34, 16, 17, 0.20),
             rgba(34, 16, 17, 0.42)
         ),
-        url("../assets/wallpaper/wallpaper-red.jpg");
+        url("/dist/assets/wallpapers/wallpaper-red.jpg");
 
     background-size: cover;
     background-position: center;
@@ -129,7 +129,7 @@
     padding: 20px 20px 22px;
     overflow-y: auto;
     background:
-        url("../assets/wallpapers/wallpaper-red.jpg");
+        url("/dist/assets/wallpapers/wallpaper-red.jpg");
 
     background-size: cover;
     background-position: center;
@@ -986,7 +986,7 @@ body.mobile-mode .hisae-mobile {
 /* Home screen */
 
 .hisae-mobile.dark-mode .mobile-home-screen {
-    background: url("../assets/wallpapers/wallpaper-red.jpg");
+    background: url("/dist/assets/wallpapers/wallpaper-red.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
